@@ -10,7 +10,7 @@ import type { AggregateInstanceEventStreamBindings, EventStreamLength, HandlerEv
 import { file_github_com_dogmatiq_protobuf_metricsgrpc_sample_eventstream } from "./sample_eventstream_pb.js";
 import type { HandlerCommandsFailing, HandlerCommandsHandled, HandlerCommandsReady, HandlerDeadlinesCanceled, HandlerDeadlinesFailing, HandlerDeadlinesHandled, HandlerDeadlinesReady, HandlerDeadlinesScheduled, HandlerEventsFailing, HandlerEventsHandled, HandlerEventsRecorded, ProcessInstancesEnded } from "./sample_handler_pb.js";
 import { file_github_com_dogmatiq_protobuf_metricsgrpc_sample_handler } from "./sample_handler_pb.js";
-import type { ProcessInstanceQueueBindings, QueueCommandsFailing, QueueCommandsReady, QueueCommandsRemoved, QueueDeadlinesFailing, QueueDeadlinesReady, QueueDeadlinesRemoved, QueueDeadlinesScheduled } from "./sample_queue_pb.js";
+import type { ProcessInstanceQueueBindings, QueueCommandsFailing, QueueCommandsOrphaned, QueueCommandsReady, QueueCommandsRemoved, QueueDeadlinesFailing, QueueDeadlinesOrphaned, QueueDeadlinesReady, QueueDeadlinesRemoved, QueueDeadlinesScheduled } from "./sample_queue_pb.js";
 import { file_github_com_dogmatiq_protobuf_metricsgrpc_sample_queue } from "./sample_queue_pb.js";
 import type { UUID } from "../uuidpb/uuid_pb.js";
 import { file_github_com_dogmatiq_protobuf_uuidpb_uuid } from "../uuidpb/uuid_pb.js";
@@ -20,7 +20,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file github.com/dogmatiq/protobuf/metricsgrpc/metrics.proto.
  */
 export const file_github_com_dogmatiq_protobuf_metricsgrpc_metrics: GenFile = /*@__PURE__*/
-  fileDesc("CjZnaXRodWIuY29tL2RvZ21hdGlxL3Byb3RvYnVmL21ldHJpY3NncnBjL21ldHJpY3MucHJvdG8SFmRvZ21hLm1ldHJpY3MudjFhbHBoYTEiGQoXV2F0Y2hOb2RlTWV0cmljc1JlcXVlc3QiHAoaV2F0Y2hDbHVzdGVyTWV0cmljc1JlcXVlc3QigxMKFFdhdGNoTWV0cmljc1Jlc3BvbnNlEkkKCHByZWFtYmxlGAEgASgLMjUuZG9nbWEubWV0cmljcy52MWFscGhhMS5XYXRjaE1ldHJpY3NSZXNwb25zZS5QcmVhbWJsZUgAEkUKBnNhbXBsZRgCIAEoCzIzLmRvZ21hLm1ldHJpY3MudjFhbHBoYTEuV2F0Y2hNZXRyaWNzUmVzcG9uc2UuU2FtcGxlSAAasAEKCFByZWFtYmxlEiMKAmlkGAEgASgLMhcuZG9nbWEucHJvdG9idWYudjEuVVVJRBIrCgpjbHVzdGVyX2lkGAIgASgLMhcuZG9nbWEucHJvdG9idWYudjEuVVVJRBI3CgthcHBsaWNhdGlvbhgDIAEoCzIiLmRvZ21hLmNvbmZpZy52MWFscGhhMS5BcHBsaWNhdGlvbhIZChFzdXBwb3J0ZWRfbWV0cmljcxgEIAMoCRqaEAoGU2FtcGxlEhcKCHJldmlzaW9uGAEgASgMQgWqAQIIAhJwCihhZ2dyZWdhdGVfaW5zdGFuY2VfZXZlbnRfc3RyZWFtX2JpbmRpbmdzGAIgASgLMjwuZG9nbWEubWV0cmljcy52MWFscGhhMS5BZ2dyZWdhdGVJbnN0YW5jZUV2ZW50U3RyZWFtQmluZGluZ3NIABJIChNldmVudF9zdHJlYW1fbGVuZ3RoGAMgASgLMikuZG9nbWEubWV0cmljcy52MWFscGhhMS5FdmVudFN0cmVhbUxlbmd0aEgAElIKGGhhbmRsZXJfY29tbWFuZHNfZmFpbGluZxgEIAEoCzIuLmRvZ21hLm1ldHJpY3MudjFhbHBoYTEuSGFuZGxlckNvbW1hbmRzRmFpbGluZ0gAElIKGGhhbmRsZXJfY29tbWFuZHNfaGFuZGxlZBgFIAEoCzIuLmRvZ21hLm1ldHJpY3MudjFhbHBoYTEuSGFuZGxlckNvbW1hbmRzSGFuZGxlZEgAEk4KFmhhbmRsZXJfY29tbWFuZHNfcmVhZHkYBiABKAsyLC5kb2dtYS5tZXRyaWNzLnYxYWxwaGExLkhhbmRsZXJDb21tYW5kc1JlYWR5SAASVgoaaGFuZGxlcl9kZWFkbGluZXNfY2FuY2VsZWQYByABKAsyMC5kb2dtYS5tZXRyaWNzLnYxYWxwaGExLkhhbmRsZXJEZWFkbGluZXNDYW5jZWxlZEgAElQKGWhhbmRsZXJfZGVhZGxpbmVzX2ZhaWxpbmcYCCABKAsyLy5kb2dtYS5tZXRyaWNzLnYxYWxwaGExLkhhbmRsZXJEZWFkbGluZXNGYWlsaW5nSAASVAoZaGFuZGxlcl9kZWFkbGluZXNfaGFuZGxlZBgJIAEoCzIvLmRvZ21hLm1ldHJpY3MudjFhbHBoYTEuSGFuZGxlckRlYWRsaW5lc0hhbmRsZWRIABJQChdoYW5kbGVyX2RlYWRsaW5lc19yZWFkeRgKIAEoCzItLmRvZ21hLm1ldHJpY3MudjFhbHBoYTEuSGFuZGxlckRlYWRsaW5lc1JlYWR5SAASWAobaGFuZGxlcl9kZWFkbGluZXNfc2NoZWR1bGVkGAsgASgLMjEuZG9nbWEubWV0cmljcy52MWFscGhhMS5IYW5kbGVyRGVhZGxpbmVzU2NoZWR1bGVkSAASUQoYaGFuZGxlcl9ldmVudF9zdHJlYW1fbGFnGAwgASgLMi0uZG9nbWEubWV0cmljcy52MWFscGhhMS5IYW5kbGVyRXZlbnRTdHJlYW1MYWdIABJdCh5oYW5kbGVyX2V2ZW50X3N0cmVhbV9zdGFsZW5lc3MYDSABKAsyMy5kb2dtYS5tZXRyaWNzLnYxYWxwaGExLkhhbmRsZXJFdmVudFN0cmVhbVN0YWxlbmVzc0gAEk4KFmhhbmRsZXJfZXZlbnRzX2ZhaWxpbmcYDiABKAsyLC5kb2dtYS5tZXRyaWNzLnYxYWxwaGExLkhhbmRsZXJFdmVudHNGYWlsaW5nSAASTgoWaGFuZGxlcl9ldmVudHNfaGFuZGxlZBgPIAEoCzIsLmRvZ21hLm1ldHJpY3MudjFhbHBoYTEuSGFuZGxlckV2ZW50c0hhbmRsZWRIABJQChdoYW5kbGVyX2V2ZW50c19yZWNvcmRlZBgQIAEoCzItLmRvZ21hLm1ldHJpY3MudjFhbHBoYTEuSGFuZGxlckV2ZW50c1JlY29yZGVkSAASXwofcHJvY2Vzc19pbnN0YW5jZV9xdWV1ZV9iaW5kaW5ncxgRIAEoCzI0LmRvZ21hLm1ldHJpY3MudjFhbHBoYTEuUHJvY2Vzc0luc3RhbmNlUXVldWVCaW5kaW5nc0gAElAKF3Byb2Nlc3NfaW5zdGFuY2VzX2VuZGVkGBIgASgLMi0uZG9nbWEubWV0cmljcy52MWFscGhhMS5Qcm9jZXNzSW5zdGFuY2VzRW5kZWRIABJOChZxdWV1ZV9jb21tYW5kc19mYWlsaW5nGBMgASgLMiwuZG9nbWEubWV0cmljcy52MWFscGhhMS5RdWV1ZUNvbW1hbmRzRmFpbGluZ0gAEkoKFHF1ZXVlX2NvbW1hbmRzX3JlYWR5GBQgASgLMiouZG9nbWEubWV0cmljcy52MWFscGhhMS5RdWV1ZUNvbW1hbmRzUmVhZHlIABJOChZxdWV1ZV9jb21tYW5kc19yZW1vdmVkGBUgASgLMiwuZG9nbWEubWV0cmljcy52MWFscGhhMS5RdWV1ZUNvbW1hbmRzUmVtb3ZlZEgAElAKF3F1ZXVlX2RlYWRsaW5lc19mYWlsaW5nGBYgASgLMi0uZG9nbWEubWV0cmljcy52MWFscGhhMS5RdWV1ZURlYWRsaW5lc0ZhaWxpbmdIABJMChVxdWV1ZV9kZWFkbGluZXNfcmVhZHkYFyABKAsyKy5kb2dtYS5tZXRyaWNzLnYxYWxwaGExLlF1ZXVlRGVhZGxpbmVzUmVhZHlIABJQChdxdWV1ZV9kZWFkbGluZXNfcmVtb3ZlZBgYIAEoCzItLmRvZ21hLm1ldHJpY3MudjFhbHBoYTEuUXVldWVEZWFkbGluZXNSZW1vdmVkSAASVAoZcXVldWVfZGVhZGxpbmVzX3NjaGVkdWxlZBgZIAEoCzIvLmRvZ21hLm1ldHJpY3MudjFhbHBoYTEuUXVldWVEZWFkbGluZXNTY2hlZHVsZWRIAEIICgZtZXRyaWNCCQoHcGF5bG9hZDL8AQoKTWV0cmljc0FQSRJzChBXYXRjaE5vZGVNZXRyaWNzEi8uZG9nbWEubWV0cmljcy52MWFscGhhMS5XYXRjaE5vZGVNZXRyaWNzUmVxdWVzdBosLmRvZ21hLm1ldHJpY3MudjFhbHBoYTEuV2F0Y2hNZXRyaWNzUmVzcG9uc2UwARJ5ChNXYXRjaENsdXN0ZXJNZXRyaWNzEjIuZG9nbWEubWV0cmljcy52MWFscGhhMS5XYXRjaENsdXN0ZXJNZXRyaWNzUmVxdWVzdBosLmRvZ21hLm1ldHJpY3MudjFhbHBoYTEuV2F0Y2hNZXRyaWNzUmVzcG9uc2UwAUIqWihnaXRodWIuY29tL2RvZ21hdGlxL3Byb3RvYnVmL21ldHJpY3NncnBjYghlZGl0aW9uc3DpBw", [file_github_com_dogmatiq_protobuf_configpb_config, file_github_com_dogmatiq_protobuf_metricsgrpc_sample_eventstream, file_github_com_dogmatiq_protobuf_metricsgrpc_sample_handler, file_github_com_dogmatiq_protobuf_metricsgrpc_sample_queue, file_github_com_dogmatiq_protobuf_uuidpb_uuid]);
+  fileDesc("CjZnaXRodWIuY29tL2RvZ21hdGlxL3Byb3RvYnVmL21ldHJpY3NncnBjL21ldHJpY3MucHJvdG8SFmRvZ21hLm1ldHJpY3MudjFhbHBoYTEiGQoXV2F0Y2hOb2RlTWV0cmljc1JlcXVlc3QiHAoaV2F0Y2hDbHVzdGVyTWV0cmljc1JlcXVlc3QiqRQKFFdhdGNoTWV0cmljc1Jlc3BvbnNlEkkKCHByZWFtYmxlGAEgASgLMjUuZG9nbWEubWV0cmljcy52MWFscGhhMS5XYXRjaE1ldHJpY3NSZXNwb25zZS5QcmVhbWJsZUgAEkUKBnNhbXBsZRgCIAEoCzIzLmRvZ21hLm1ldHJpY3MudjFhbHBoYTEuV2F0Y2hNZXRyaWNzUmVzcG9uc2UuU2FtcGxlSAAasAEKCFByZWFtYmxlEiMKAmlkGAEgASgLMhcuZG9nbWEucHJvdG9idWYudjEuVVVJRBIrCgpjbHVzdGVyX2lkGAIgASgLMhcuZG9nbWEucHJvdG9idWYudjEuVVVJRBI3CgthcHBsaWNhdGlvbhgDIAEoCzIiLmRvZ21hLmNvbmZpZy52MWFscGhhMS5BcHBsaWNhdGlvbhIZChFzdXBwb3J0ZWRfbWV0cmljcxgEIAMoCRrAEQoGU2FtcGxlEhcKCHJldmlzaW9uGAEgASgMQgWqAQIIAhJwCihhZ2dyZWdhdGVfaW5zdGFuY2VfZXZlbnRfc3RyZWFtX2JpbmRpbmdzGAIgASgLMjwuZG9nbWEubWV0cmljcy52MWFscGhhMS5BZ2dyZWdhdGVJbnN0YW5jZUV2ZW50U3RyZWFtQmluZGluZ3NIABJIChNldmVudF9zdHJlYW1fbGVuZ3RoGAMgASgLMikuZG9nbWEubWV0cmljcy52MWFscGhhMS5FdmVudFN0cmVhbUxlbmd0aEgAElIKGGhhbmRsZXJfY29tbWFuZHNfZmFpbGluZxgEIAEoCzIuLmRvZ21hLm1ldHJpY3MudjFhbHBoYTEuSGFuZGxlckNvbW1hbmRzRmFpbGluZ0gAElIKGGhhbmRsZXJfY29tbWFuZHNfaGFuZGxlZBgFIAEoCzIuLmRvZ21hLm1ldHJpY3MudjFhbHBoYTEuSGFuZGxlckNvbW1hbmRzSGFuZGxlZEgAEk4KFmhhbmRsZXJfY29tbWFuZHNfcmVhZHkYBiABKAsyLC5kb2dtYS5tZXRyaWNzLnYxYWxwaGExLkhhbmRsZXJDb21tYW5kc1JlYWR5SAASVgoaaGFuZGxlcl9kZWFkbGluZXNfY2FuY2VsZWQYByABKAsyMC5kb2dtYS5tZXRyaWNzLnYxYWxwaGExLkhhbmRsZXJEZWFkbGluZXNDYW5jZWxlZEgAElQKGWhhbmRsZXJfZGVhZGxpbmVzX2ZhaWxpbmcYCCABKAsyLy5kb2dtYS5tZXRyaWNzLnYxYWxwaGExLkhhbmRsZXJEZWFkbGluZXNGYWlsaW5nSAASVAoZaGFuZGxlcl9kZWFkbGluZXNfaGFuZGxlZBgJIAEoCzIvLmRvZ21hLm1ldHJpY3MudjFhbHBoYTEuSGFuZGxlckRlYWRsaW5lc0hhbmRsZWRIABJQChdoYW5kbGVyX2RlYWRsaW5lc19yZWFkeRgKIAEoCzItLmRvZ21hLm1ldHJpY3MudjFhbHBoYTEuSGFuZGxlckRlYWRsaW5lc1JlYWR5SAASWAobaGFuZGxlcl9kZWFkbGluZXNfc2NoZWR1bGVkGAsgASgLMjEuZG9nbWEubWV0cmljcy52MWFscGhhMS5IYW5kbGVyRGVhZGxpbmVzU2NoZWR1bGVkSAASUQoYaGFuZGxlcl9ldmVudF9zdHJlYW1fbGFnGAwgASgLMi0uZG9nbWEubWV0cmljcy52MWFscGhhMS5IYW5kbGVyRXZlbnRTdHJlYW1MYWdIABJdCh5oYW5kbGVyX2V2ZW50X3N0cmVhbV9zdGFsZW5lc3MYDSABKAsyMy5kb2dtYS5tZXRyaWNzLnYxYWxwaGExLkhhbmRsZXJFdmVudFN0cmVhbVN0YWxlbmVzc0gAEk4KFmhhbmRsZXJfZXZlbnRzX2ZhaWxpbmcYDiABKAsyLC5kb2dtYS5tZXRyaWNzLnYxYWxwaGExLkhhbmRsZXJFdmVudHNGYWlsaW5nSAASTgoWaGFuZGxlcl9ldmVudHNfaGFuZGxlZBgPIAEoCzIsLmRvZ21hLm1ldHJpY3MudjFhbHBoYTEuSGFuZGxlckV2ZW50c0hhbmRsZWRIABJQChdoYW5kbGVyX2V2ZW50c19yZWNvcmRlZBgQIAEoCzItLmRvZ21hLm1ldHJpY3MudjFhbHBoYTEuSGFuZGxlckV2ZW50c1JlY29yZGVkSAASXwofcHJvY2Vzc19pbnN0YW5jZV9xdWV1ZV9iaW5kaW5ncxgRIAEoCzI0LmRvZ21hLm1ldHJpY3MudjFhbHBoYTEuUHJvY2Vzc0luc3RhbmNlUXVldWVCaW5kaW5nc0gAElAKF3Byb2Nlc3NfaW5zdGFuY2VzX2VuZGVkGBIgASgLMi0uZG9nbWEubWV0cmljcy52MWFscGhhMS5Qcm9jZXNzSW5zdGFuY2VzRW5kZWRIABJOChZxdWV1ZV9jb21tYW5kc19mYWlsaW5nGBMgASgLMiwuZG9nbWEubWV0cmljcy52MWFscGhhMS5RdWV1ZUNvbW1hbmRzRmFpbGluZ0gAElAKF3F1ZXVlX2NvbW1hbmRzX29ycGhhbmVkGBQgASgLMi0uZG9nbWEubWV0cmljcy52MWFscGhhMS5RdWV1ZUNvbW1hbmRzT3JwaGFuZWRIABJKChRxdWV1ZV9jb21tYW5kc19yZWFkeRgVIAEoCzIqLmRvZ21hLm1ldHJpY3MudjFhbHBoYTEuUXVldWVDb21tYW5kc1JlYWR5SAASTgoWcXVldWVfY29tbWFuZHNfcmVtb3ZlZBgWIAEoCzIsLmRvZ21hLm1ldHJpY3MudjFhbHBoYTEuUXVldWVDb21tYW5kc1JlbW92ZWRIABJQChdxdWV1ZV9kZWFkbGluZXNfZmFpbGluZxgXIAEoCzItLmRvZ21hLm1ldHJpY3MudjFhbHBoYTEuUXVldWVEZWFkbGluZXNGYWlsaW5nSAASUgoYcXVldWVfZGVhZGxpbmVzX29ycGhhbmVkGBggASgLMi4uZG9nbWEubWV0cmljcy52MWFscGhhMS5RdWV1ZURlYWRsaW5lc09ycGhhbmVkSAASTAoVcXVldWVfZGVhZGxpbmVzX3JlYWR5GBkgASgLMisuZG9nbWEubWV0cmljcy52MWFscGhhMS5RdWV1ZURlYWRsaW5lc1JlYWR5SAASUAoXcXVldWVfZGVhZGxpbmVzX3JlbW92ZWQYGiABKAsyLS5kb2dtYS5tZXRyaWNzLnYxYWxwaGExLlF1ZXVlRGVhZGxpbmVzUmVtb3ZlZEgAElQKGXF1ZXVlX2RlYWRsaW5lc19zY2hlZHVsZWQYGyABKAsyLy5kb2dtYS5tZXRyaWNzLnYxYWxwaGExLlF1ZXVlRGVhZGxpbmVzU2NoZWR1bGVkSABCCAoGbWV0cmljQgkKB3BheWxvYWQy/AEKCk1ldHJpY3NBUEkScwoQV2F0Y2hOb2RlTWV0cmljcxIvLmRvZ21hLm1ldHJpY3MudjFhbHBoYTEuV2F0Y2hOb2RlTWV0cmljc1JlcXVlc3QaLC5kb2dtYS5tZXRyaWNzLnYxYWxwaGExLldhdGNoTWV0cmljc1Jlc3BvbnNlMAESeQoTV2F0Y2hDbHVzdGVyTWV0cmljcxIyLmRvZ21hLm1ldHJpY3MudjFhbHBoYTEuV2F0Y2hDbHVzdGVyTWV0cmljc1JlcXVlc3QaLC5kb2dtYS5tZXRyaWNzLnYxYWxwaGExLldhdGNoTWV0cmljc1Jlc3BvbnNlMAFCKlooZ2l0aHViLmNvbS9kb2dtYXRpcS9wcm90b2J1Zi9tZXRyaWNzZ3JwY2IIZWRpdGlvbnNw6Qc", [file_github_com_dogmatiq_protobuf_configpb_config, file_github_com_dogmatiq_protobuf_metricsgrpc_sample_eventstream, file_github_com_dogmatiq_protobuf_metricsgrpc_sample_handler, file_github_com_dogmatiq_protobuf_metricsgrpc_sample_queue, file_github_com_dogmatiq_protobuf_uuidpb_uuid]);
 
 /**
  * WatchNodeMetricsRequest is the input to the MetricsAPI.WatchNodeMetrics
@@ -309,37 +309,49 @@ export type WatchMetricsResponse_Sample = Message<"dogma.metrics.v1alpha1.WatchM
     case: "queueCommandsFailing";
   } | {
     /**
-     * @generated from field: dogma.metrics.v1alpha1.QueueCommandsReady queue_commands_ready = 20;
+     * @generated from field: dogma.metrics.v1alpha1.QueueCommandsOrphaned queue_commands_orphaned = 20;
+     */
+    value: QueueCommandsOrphaned;
+    case: "queueCommandsOrphaned";
+  } | {
+    /**
+     * @generated from field: dogma.metrics.v1alpha1.QueueCommandsReady queue_commands_ready = 21;
      */
     value: QueueCommandsReady;
     case: "queueCommandsReady";
   } | {
     /**
-     * @generated from field: dogma.metrics.v1alpha1.QueueCommandsRemoved queue_commands_removed = 21;
+     * @generated from field: dogma.metrics.v1alpha1.QueueCommandsRemoved queue_commands_removed = 22;
      */
     value: QueueCommandsRemoved;
     case: "queueCommandsRemoved";
   } | {
     /**
-     * @generated from field: dogma.metrics.v1alpha1.QueueDeadlinesFailing queue_deadlines_failing = 22;
+     * @generated from field: dogma.metrics.v1alpha1.QueueDeadlinesFailing queue_deadlines_failing = 23;
      */
     value: QueueDeadlinesFailing;
     case: "queueDeadlinesFailing";
   } | {
     /**
-     * @generated from field: dogma.metrics.v1alpha1.QueueDeadlinesReady queue_deadlines_ready = 23;
+     * @generated from field: dogma.metrics.v1alpha1.QueueDeadlinesOrphaned queue_deadlines_orphaned = 24;
+     */
+    value: QueueDeadlinesOrphaned;
+    case: "queueDeadlinesOrphaned";
+  } | {
+    /**
+     * @generated from field: dogma.metrics.v1alpha1.QueueDeadlinesReady queue_deadlines_ready = 25;
      */
     value: QueueDeadlinesReady;
     case: "queueDeadlinesReady";
   } | {
     /**
-     * @generated from field: dogma.metrics.v1alpha1.QueueDeadlinesRemoved queue_deadlines_removed = 24;
+     * @generated from field: dogma.metrics.v1alpha1.QueueDeadlinesRemoved queue_deadlines_removed = 26;
      */
     value: QueueDeadlinesRemoved;
     case: "queueDeadlinesRemoved";
   } | {
     /**
-     * @generated from field: dogma.metrics.v1alpha1.QueueDeadlinesScheduled queue_deadlines_scheduled = 25;
+     * @generated from field: dogma.metrics.v1alpha1.QueueDeadlinesScheduled queue_deadlines_scheduled = 27;
      */
     value: QueueDeadlinesScheduled;
     case: "queueDeadlinesScheduled";
@@ -360,6 +372,24 @@ export const WatchMetricsResponse_SampleSchema: GenMessage<WatchMetricsResponse_
  * An engine may run as a cluster, which is a set of running instances of the
  * engine that share the work of one application between them. Each instance is
  * called a node, in that context.
+ *
+ * # Delivery states
+ *
+ * Each command or deadline that is waiting to be delivered is in one delivery
+ * state, which is the first of these that applies to it:
+ *
+ *   - Orphaned: the application does not have a handler with a route to
+ *     receive it. A deadline can only be received by the process handler that
+ *     scheduled it, even if other handlers have a route for its message type.
+ *   - Failing: an attempt to deliver it has failed.
+ *   - Scheduled: it is a deadline whose scheduled time is in the future.
+ *   - Ready: any other message, including one that the engine is attempting
+ *     to deliver, or is delaying for a reason of its own.
+ *
+ * Metrics that expose counts of waiting commands or deadlines are split along
+ * these boundaries. Each is suffixed with the name of the delivery state it
+ * represents. Any given message exists in exactly one of these states, so
+ * summing the metrics across states gives the total number of waiting messages.
  *
  * @generated from service dogma.metrics.v1alpha1.MetricsAPI
  */

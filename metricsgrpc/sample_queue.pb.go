@@ -21,12 +21,9 @@ const (
 )
 
 // QueueDeadlinesScheduled is the number of deadlines in a single logical queue
-// that are scheduled for a time that has not come yet, and that have not had a
-// failed delivery attempt.
+// that are in the "scheduled" delivery state.
 //
-// Each deadline in the queue is counted in exactly one of
-// QueueDeadlinesScheduled, QueueDeadlinesReady and QueueDeadlinesFailing, so
-// the number of deadlines in the queue is the total of the three.
+// See the MetricsAPI documentation for a description of the delivery states.
 type QueueDeadlinesScheduled struct {
 	state                   protoimpl.MessageState `protogen:"opaque.v1"`
 	xxx_hidden_Subject      *QueueSubject          `protobuf:"bytes,1,opt,name=subject"`
@@ -113,9 +110,9 @@ type QueueDeadlinesScheduled_builder struct {
 
 	// Subject identifies the queue.
 	Subject *QueueSubject
-	// CurrentCount is the number of deadlines in the queue that are scheduled for
-	// a time that has not come yet. It is absent when the engine has stopped
-	// reporting this metric for the subject.
+	// CurrentCount is the number of deadlines in the queue that are waiting for
+	// their scheduled time. It is absent when the engine has stopped reporting
+	// this metric for the subject.
 	CurrentCount *uint64
 }
 
@@ -132,15 +129,9 @@ func (b0 QueueDeadlinesScheduled_builder) Build() *QueueDeadlinesScheduled {
 }
 
 // QueueCommandsReady is the number of commands in a single logical queue that
-// have not had a failed delivery attempt.
+// are in the "ready" delivery state.
 //
-// A command is still ready while the engine attempts to deliver it, and while
-// the engine delays it for a reason of its own, such as to deliver messages of
-// higher priority first.
-//
-// Each command in the queue is counted in either QueueCommandsReady or
-// QueueCommandsFailing, so the number of commands in the queue is the total of
-// the two.
+// See the MetricsAPI documentation for a description of the delivery states.
 type QueueCommandsReady struct {
 	state                   protoimpl.MessageState `protogen:"opaque.v1"`
 	xxx_hidden_Subject      *QueueSubject          `protobuf:"bytes,1,opt,name=subject"`
@@ -246,16 +237,9 @@ func (b0 QueueCommandsReady_builder) Build() *QueueCommandsReady {
 }
 
 // QueueDeadlinesReady is the number of deadlines in a single logical queue that
-// are scheduled for a time that has come, and that have not had a failed
-// delivery attempt.
+// are in the "ready" delivery state.
 //
-// A deadline is still ready while the engine attempts to deliver it, and while
-// the engine delays it for a reason of its own, such as to deliver messages of
-// higher priority first.
-//
-// Each deadline in the queue is counted in exactly one of
-// QueueDeadlinesScheduled, QueueDeadlinesReady and QueueDeadlinesFailing, so
-// the number of deadlines in the queue is the total of the three.
+// See the MetricsAPI documentation for a description of the delivery states.
 type QueueDeadlinesReady struct {
 	state                   protoimpl.MessageState `protogen:"opaque.v1"`
 	xxx_hidden_Subject      *QueueSubject          `protobuf:"bytes,1,opt,name=subject"`
@@ -342,10 +326,9 @@ type QueueDeadlinesReady_builder struct {
 
 	// Subject identifies the queue.
 	Subject *QueueSubject
-	// CurrentCount is the number of deadlines in the queue that are scheduled for
-	// a time that has come, and that have not had a failed delivery attempt. It
-	// is absent when the engine has stopped reporting this metric for the
-	// subject.
+	// CurrentCount is the number of deadlines in the queue whose scheduled time
+	// has been reached, and that have not had a failed delivery attempt. It is
+	// absent when the engine has stopped reporting this metric for the subject.
 	CurrentCount *uint64
 }
 
@@ -362,14 +345,9 @@ func (b0 QueueDeadlinesReady_builder) Build() *QueueDeadlinesReady {
 }
 
 // QueueCommandsFailing is the number of commands in a single logical queue that
-// have had at least one failed delivery attempt.
+// are in the "failing" delivery state.
 //
-// A command stays failing for as long as it is in the queue, whether or not its
-// next delivery attempt is due, and while that attempt is in progress.
-//
-// Each command in the queue is counted in either QueueCommandsReady or
-// QueueCommandsFailing, so the number of commands in the queue is the total of
-// the two.
+// See the MetricsAPI documentation for a description of the delivery states.
 type QueueCommandsFailing struct {
 	state                   protoimpl.MessageState `protogen:"opaque.v1"`
 	xxx_hidden_Subject      *QueueSubject          `protobuf:"bytes,1,opt,name=subject"`
@@ -475,14 +453,9 @@ func (b0 QueueCommandsFailing_builder) Build() *QueueCommandsFailing {
 }
 
 // QueueDeadlinesFailing is the number of deadlines in a single logical queue
-// that have had at least one failed delivery attempt.
+// that are in the "failing" delivery state.
 //
-// A deadline stays failing for as long as it is in the queue, whether or not
-// its next delivery attempt is due, and while that attempt is in progress.
-//
-// Each deadline in the queue is counted in exactly one of
-// QueueDeadlinesScheduled, QueueDeadlinesReady and QueueDeadlinesFailing, so
-// the number of deadlines in the queue is the total of the three.
+// See the MetricsAPI documentation for a description of the delivery states.
 type QueueDeadlinesFailing struct {
 	state                   protoimpl.MessageState `protogen:"opaque.v1"`
 	xxx_hidden_Subject      *QueueSubject          `protobuf:"bytes,1,opt,name=subject"`
@@ -587,6 +560,224 @@ func (b0 QueueDeadlinesFailing_builder) Build() *QueueDeadlinesFailing {
 	return m0
 }
 
+// QueueCommandsOrphaned is the number of commands in a single logical queue
+// that are in the "orphaned" delivery state. Each command type has its own
+// count.
+//
+// See the MetricsAPI documentation for a description of the delivery states.
+type QueueCommandsOrphaned struct {
+	state                   protoimpl.MessageState   `protogen:"opaque.v1"`
+	xxx_hidden_Subject      *QueueMessageTypeSubject `protobuf:"bytes,1,opt,name=subject"`
+	xxx_hidden_CurrentCount uint64                   `protobuf:"varint,2,opt,name=current_count,json=currentCount"`
+	XXX_raceDetectHookData  protoimpl.RaceDetectHookData
+	XXX_presence            [1]uint32
+	unknownFields           protoimpl.UnknownFields
+	sizeCache               protoimpl.SizeCache
+}
+
+func (x *QueueCommandsOrphaned) Reset() {
+	*x = QueueCommandsOrphaned{}
+	mi := &file_github_com_dogmatiq_protobuf_metricsgrpc_sample_queue_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *QueueCommandsOrphaned) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*QueueCommandsOrphaned) ProtoMessage() {}
+
+func (x *QueueCommandsOrphaned) ProtoReflect() protoreflect.Message {
+	mi := &file_github_com_dogmatiq_protobuf_metricsgrpc_sample_queue_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *QueueCommandsOrphaned) GetSubject() *QueueMessageTypeSubject {
+	if x != nil {
+		return x.xxx_hidden_Subject
+	}
+	return nil
+}
+
+func (x *QueueCommandsOrphaned) GetCurrentCount() uint64 {
+	if x != nil {
+		return x.xxx_hidden_CurrentCount
+	}
+	return 0
+}
+
+func (x *QueueCommandsOrphaned) SetSubject(v *QueueMessageTypeSubject) {
+	x.xxx_hidden_Subject = v
+}
+
+func (x *QueueCommandsOrphaned) SetCurrentCount(v uint64) {
+	x.xxx_hidden_CurrentCount = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 2)
+}
+
+func (x *QueueCommandsOrphaned) HasSubject() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_Subject != nil
+}
+
+func (x *QueueCommandsOrphaned) HasCurrentCount() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *QueueCommandsOrphaned) ClearSubject() {
+	x.xxx_hidden_Subject = nil
+}
+
+func (x *QueueCommandsOrphaned) ClearCurrentCount() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_CurrentCount = 0
+}
+
+type QueueCommandsOrphaned_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// Subject identifies the queue and the type of command that is counted.
+	Subject *QueueMessageTypeSubject
+	// CurrentCount is the number of commands in the queue that can't be
+	// delivered, because the application does not have a handler for them. It is
+	// absent when the engine has stopped reporting this metric for the subject.
+	CurrentCount *uint64
+}
+
+func (b0 QueueCommandsOrphaned_builder) Build() *QueueCommandsOrphaned {
+	m0 := &QueueCommandsOrphaned{}
+	b, x := &b0, m0
+	_, _ = b, x
+	x.xxx_hidden_Subject = b.Subject
+	if b.CurrentCount != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 2)
+		x.xxx_hidden_CurrentCount = *b.CurrentCount
+	}
+	return m0
+}
+
+// QueueDeadlinesOrphaned is the number of deadlines in a single logical queue
+// that are in the "orphaned" delivery state. Each deadline type has its own
+// count.
+//
+// See the MetricsAPI documentation for a description of the delivery states.
+type QueueDeadlinesOrphaned struct {
+	state                   protoimpl.MessageState   `protogen:"opaque.v1"`
+	xxx_hidden_Subject      *QueueMessageTypeSubject `protobuf:"bytes,1,opt,name=subject"`
+	xxx_hidden_CurrentCount uint64                   `protobuf:"varint,2,opt,name=current_count,json=currentCount"`
+	XXX_raceDetectHookData  protoimpl.RaceDetectHookData
+	XXX_presence            [1]uint32
+	unknownFields           protoimpl.UnknownFields
+	sizeCache               protoimpl.SizeCache
+}
+
+func (x *QueueDeadlinesOrphaned) Reset() {
+	*x = QueueDeadlinesOrphaned{}
+	mi := &file_github_com_dogmatiq_protobuf_metricsgrpc_sample_queue_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *QueueDeadlinesOrphaned) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*QueueDeadlinesOrphaned) ProtoMessage() {}
+
+func (x *QueueDeadlinesOrphaned) ProtoReflect() protoreflect.Message {
+	mi := &file_github_com_dogmatiq_protobuf_metricsgrpc_sample_queue_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *QueueDeadlinesOrphaned) GetSubject() *QueueMessageTypeSubject {
+	if x != nil {
+		return x.xxx_hidden_Subject
+	}
+	return nil
+}
+
+func (x *QueueDeadlinesOrphaned) GetCurrentCount() uint64 {
+	if x != nil {
+		return x.xxx_hidden_CurrentCount
+	}
+	return 0
+}
+
+func (x *QueueDeadlinesOrphaned) SetSubject(v *QueueMessageTypeSubject) {
+	x.xxx_hidden_Subject = v
+}
+
+func (x *QueueDeadlinesOrphaned) SetCurrentCount(v uint64) {
+	x.xxx_hidden_CurrentCount = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 2)
+}
+
+func (x *QueueDeadlinesOrphaned) HasSubject() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_Subject != nil
+}
+
+func (x *QueueDeadlinesOrphaned) HasCurrentCount() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *QueueDeadlinesOrphaned) ClearSubject() {
+	x.xxx_hidden_Subject = nil
+}
+
+func (x *QueueDeadlinesOrphaned) ClearCurrentCount() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_CurrentCount = 0
+}
+
+type QueueDeadlinesOrphaned_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// Subject identifies the queue and the type of deadline that is counted.
+	Subject *QueueMessageTypeSubject
+	// CurrentCount is the number of deadlines in the queue that can't be
+	// delivered to the handler that scheduled them. It is absent when the engine
+	// has stopped reporting this metric for the subject.
+	CurrentCount *uint64
+}
+
+func (b0 QueueDeadlinesOrphaned_builder) Build() *QueueDeadlinesOrphaned {
+	m0 := &QueueDeadlinesOrphaned{}
+	b, x := &b0, m0
+	_, _ = b, x
+	x.xxx_hidden_Subject = b.Subject
+	if b.CurrentCount != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 2)
+		x.xxx_hidden_CurrentCount = *b.CurrentCount
+	}
+	return m0
+}
+
 // QueueCommandsRemoved is the cumulative count of the commands that have been
 // removed from a single logical queue, because they were delivered or for any
 // other reason.
@@ -602,7 +793,7 @@ type QueueCommandsRemoved struct {
 
 func (x *QueueCommandsRemoved) Reset() {
 	*x = QueueCommandsRemoved{}
-	mi := &file_github_com_dogmatiq_protobuf_metricsgrpc_sample_queue_proto_msgTypes[5]
+	mi := &file_github_com_dogmatiq_protobuf_metricsgrpc_sample_queue_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -614,7 +805,7 @@ func (x *QueueCommandsRemoved) String() string {
 func (*QueueCommandsRemoved) ProtoMessage() {}
 
 func (x *QueueCommandsRemoved) ProtoReflect() protoreflect.Message {
-	mi := &file_github_com_dogmatiq_protobuf_metricsgrpc_sample_queue_proto_msgTypes[5]
+	mi := &file_github_com_dogmatiq_protobuf_metricsgrpc_sample_queue_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -709,7 +900,7 @@ type QueueDeadlinesRemoved struct {
 
 func (x *QueueDeadlinesRemoved) Reset() {
 	*x = QueueDeadlinesRemoved{}
-	mi := &file_github_com_dogmatiq_protobuf_metricsgrpc_sample_queue_proto_msgTypes[6]
+	mi := &file_github_com_dogmatiq_protobuf_metricsgrpc_sample_queue_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -721,7 +912,7 @@ func (x *QueueDeadlinesRemoved) String() string {
 func (*QueueDeadlinesRemoved) ProtoMessage() {}
 
 func (x *QueueDeadlinesRemoved) ProtoReflect() protoreflect.Message {
-	mi := &file_github_com_dogmatiq_protobuf_metricsgrpc_sample_queue_proto_msgTypes[6]
+	mi := &file_github_com_dogmatiq_protobuf_metricsgrpc_sample_queue_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -821,7 +1012,7 @@ type ProcessInstanceQueueBindings struct {
 
 func (x *ProcessInstanceQueueBindings) Reset() {
 	*x = ProcessInstanceQueueBindings{}
-	mi := &file_github_com_dogmatiq_protobuf_metricsgrpc_sample_queue_proto_msgTypes[7]
+	mi := &file_github_com_dogmatiq_protobuf_metricsgrpc_sample_queue_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -833,7 +1024,7 @@ func (x *ProcessInstanceQueueBindings) String() string {
 func (*ProcessInstanceQueueBindings) ProtoMessage() {}
 
 func (x *ProcessInstanceQueueBindings) ProtoReflect() protoreflect.Message {
-	mi := &file_github_com_dogmatiq_protobuf_metricsgrpc_sample_queue_proto_msgTypes[7]
+	mi := &file_github_com_dogmatiq_protobuf_metricsgrpc_sample_queue_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -933,6 +1124,12 @@ const file_github_com_dogmatiq_protobuf_metricsgrpc_sample_queue_proto_rawDesc =
 	"\rcurrent_count\x18\x02 \x01(\x04B\x05\xaa\x01\x02\b\x01R\fcurrentCount\"\x83\x01\n" +
 	"\x15QueueDeadlinesFailing\x12>\n" +
 	"\asubject\x18\x01 \x01(\v2$.dogma.metrics.v1alpha1.QueueSubjectR\asubject\x12*\n" +
+	"\rcurrent_count\x18\x02 \x01(\x04B\x05\xaa\x01\x02\b\x01R\fcurrentCount\"\x8e\x01\n" +
+	"\x15QueueCommandsOrphaned\x12I\n" +
+	"\asubject\x18\x01 \x01(\v2/.dogma.metrics.v1alpha1.QueueMessageTypeSubjectR\asubject\x12*\n" +
+	"\rcurrent_count\x18\x02 \x01(\x04B\x05\xaa\x01\x02\b\x01R\fcurrentCount\"\x8f\x01\n" +
+	"\x16QueueDeadlinesOrphaned\x12I\n" +
+	"\asubject\x18\x01 \x01(\v2/.dogma.metrics.v1alpha1.QueueMessageTypeSubjectR\asubject\x12*\n" +
 	"\rcurrent_count\x18\x02 \x01(\x04B\x05\xaa\x01\x02\b\x01R\fcurrentCount\"\x88\x01\n" +
 	"\x14QueueCommandsRemoved\x12>\n" +
 	"\asubject\x18\x01 \x01(\v2$.dogma.metrics.v1alpha1.QueueSubjectR\asubject\x120\n" +
@@ -944,33 +1141,38 @@ const file_github_com_dogmatiq_protobuf_metricsgrpc_sample_queue_proto_rawDesc =
 	"\asubject\x18\x01 \x01(\v2+.dogma.metrics.v1alpha1.HandlerQueueSubjectR\asubject\x12*\n" +
 	"\rcurrent_count\x18\x02 \x01(\x04B\x05\xaa\x01\x02\b\x01R\fcurrentCountB*Z(github.com/dogmatiq/protobuf/metricsgrpcb\beditionsp\xe9\a"
 
-var file_github_com_dogmatiq_protobuf_metricsgrpc_sample_queue_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
+var file_github_com_dogmatiq_protobuf_metricsgrpc_sample_queue_proto_msgTypes = make([]protoimpl.MessageInfo, 10)
 var file_github_com_dogmatiq_protobuf_metricsgrpc_sample_queue_proto_goTypes = []any{
 	(*QueueDeadlinesScheduled)(nil),      // 0: dogma.metrics.v1alpha1.QueueDeadlinesScheduled
 	(*QueueCommandsReady)(nil),           // 1: dogma.metrics.v1alpha1.QueueCommandsReady
 	(*QueueDeadlinesReady)(nil),          // 2: dogma.metrics.v1alpha1.QueueDeadlinesReady
 	(*QueueCommandsFailing)(nil),         // 3: dogma.metrics.v1alpha1.QueueCommandsFailing
 	(*QueueDeadlinesFailing)(nil),        // 4: dogma.metrics.v1alpha1.QueueDeadlinesFailing
-	(*QueueCommandsRemoved)(nil),         // 5: dogma.metrics.v1alpha1.QueueCommandsRemoved
-	(*QueueDeadlinesRemoved)(nil),        // 6: dogma.metrics.v1alpha1.QueueDeadlinesRemoved
-	(*ProcessInstanceQueueBindings)(nil), // 7: dogma.metrics.v1alpha1.ProcessInstanceQueueBindings
-	(*QueueSubject)(nil),                 // 8: dogma.metrics.v1alpha1.QueueSubject
-	(*HandlerQueueSubject)(nil),          // 9: dogma.metrics.v1alpha1.HandlerQueueSubject
+	(*QueueCommandsOrphaned)(nil),        // 5: dogma.metrics.v1alpha1.QueueCommandsOrphaned
+	(*QueueDeadlinesOrphaned)(nil),       // 6: dogma.metrics.v1alpha1.QueueDeadlinesOrphaned
+	(*QueueCommandsRemoved)(nil),         // 7: dogma.metrics.v1alpha1.QueueCommandsRemoved
+	(*QueueDeadlinesRemoved)(nil),        // 8: dogma.metrics.v1alpha1.QueueDeadlinesRemoved
+	(*ProcessInstanceQueueBindings)(nil), // 9: dogma.metrics.v1alpha1.ProcessInstanceQueueBindings
+	(*QueueSubject)(nil),                 // 10: dogma.metrics.v1alpha1.QueueSubject
+	(*QueueMessageTypeSubject)(nil),      // 11: dogma.metrics.v1alpha1.QueueMessageTypeSubject
+	(*HandlerQueueSubject)(nil),          // 12: dogma.metrics.v1alpha1.HandlerQueueSubject
 }
 var file_github_com_dogmatiq_protobuf_metricsgrpc_sample_queue_proto_depIdxs = []int32{
-	8, // 0: dogma.metrics.v1alpha1.QueueDeadlinesScheduled.subject:type_name -> dogma.metrics.v1alpha1.QueueSubject
-	8, // 1: dogma.metrics.v1alpha1.QueueCommandsReady.subject:type_name -> dogma.metrics.v1alpha1.QueueSubject
-	8, // 2: dogma.metrics.v1alpha1.QueueDeadlinesReady.subject:type_name -> dogma.metrics.v1alpha1.QueueSubject
-	8, // 3: dogma.metrics.v1alpha1.QueueCommandsFailing.subject:type_name -> dogma.metrics.v1alpha1.QueueSubject
-	8, // 4: dogma.metrics.v1alpha1.QueueDeadlinesFailing.subject:type_name -> dogma.metrics.v1alpha1.QueueSubject
-	8, // 5: dogma.metrics.v1alpha1.QueueCommandsRemoved.subject:type_name -> dogma.metrics.v1alpha1.QueueSubject
-	8, // 6: dogma.metrics.v1alpha1.QueueDeadlinesRemoved.subject:type_name -> dogma.metrics.v1alpha1.QueueSubject
-	9, // 7: dogma.metrics.v1alpha1.ProcessInstanceQueueBindings.subject:type_name -> dogma.metrics.v1alpha1.HandlerQueueSubject
-	8, // [8:8] is the sub-list for method output_type
-	8, // [8:8] is the sub-list for method input_type
-	8, // [8:8] is the sub-list for extension type_name
-	8, // [8:8] is the sub-list for extension extendee
-	0, // [0:8] is the sub-list for field type_name
+	10, // 0: dogma.metrics.v1alpha1.QueueDeadlinesScheduled.subject:type_name -> dogma.metrics.v1alpha1.QueueSubject
+	10, // 1: dogma.metrics.v1alpha1.QueueCommandsReady.subject:type_name -> dogma.metrics.v1alpha1.QueueSubject
+	10, // 2: dogma.metrics.v1alpha1.QueueDeadlinesReady.subject:type_name -> dogma.metrics.v1alpha1.QueueSubject
+	10, // 3: dogma.metrics.v1alpha1.QueueCommandsFailing.subject:type_name -> dogma.metrics.v1alpha1.QueueSubject
+	10, // 4: dogma.metrics.v1alpha1.QueueDeadlinesFailing.subject:type_name -> dogma.metrics.v1alpha1.QueueSubject
+	11, // 5: dogma.metrics.v1alpha1.QueueCommandsOrphaned.subject:type_name -> dogma.metrics.v1alpha1.QueueMessageTypeSubject
+	11, // 6: dogma.metrics.v1alpha1.QueueDeadlinesOrphaned.subject:type_name -> dogma.metrics.v1alpha1.QueueMessageTypeSubject
+	10, // 7: dogma.metrics.v1alpha1.QueueCommandsRemoved.subject:type_name -> dogma.metrics.v1alpha1.QueueSubject
+	10, // 8: dogma.metrics.v1alpha1.QueueDeadlinesRemoved.subject:type_name -> dogma.metrics.v1alpha1.QueueSubject
+	12, // 9: dogma.metrics.v1alpha1.ProcessInstanceQueueBindings.subject:type_name -> dogma.metrics.v1alpha1.HandlerQueueSubject
+	10, // [10:10] is the sub-list for method output_type
+	10, // [10:10] is the sub-list for method input_type
+	10, // [10:10] is the sub-list for extension type_name
+	10, // [10:10] is the sub-list for extension extendee
+	0,  // [0:10] is the sub-list for field type_name
 }
 
 func init() { file_github_com_dogmatiq_protobuf_metricsgrpc_sample_queue_proto_init() }
@@ -985,7 +1187,7 @@ func file_github_com_dogmatiq_protobuf_metricsgrpc_sample_queue_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_github_com_dogmatiq_protobuf_metricsgrpc_sample_queue_proto_rawDesc), len(file_github_com_dogmatiq_protobuf_metricsgrpc_sample_queue_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   8,
+			NumMessages:   10,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

@@ -197,6 +197,15 @@ func (x *WatchMetricsResponse_Sample) TryGetQueueCommandsFailing() (v *QueueComm
 	return v, false
 }
 
+// TryGetQueueCommandsOrphaned returns the QueueCommandsOrphaned value if x.Metric is set to QueueCommandsOrphaned.
+// Otherwise, ok is false and v is the zero-value.
+func (x *WatchMetricsResponse_Sample) TryGetQueueCommandsOrphaned() (v *QueueCommandsOrphaned, ok bool) {
+	if x.HasQueueCommandsOrphaned() {
+		return x.GetQueueCommandsOrphaned(), true
+	}
+	return v, false
+}
+
 // TryGetQueueCommandsReady returns the QueueCommandsReady value if x.Metric is set to QueueCommandsReady.
 // Otherwise, ok is false and v is the zero-value.
 func (x *WatchMetricsResponse_Sample) TryGetQueueCommandsReady() (v *QueueCommandsReady, ok bool) {
@@ -220,6 +229,15 @@ func (x *WatchMetricsResponse_Sample) TryGetQueueCommandsRemoved() (v *QueueComm
 func (x *WatchMetricsResponse_Sample) TryGetQueueDeadlinesFailing() (v *QueueDeadlinesFailing, ok bool) {
 	if x.HasQueueDeadlinesFailing() {
 		return x.GetQueueDeadlinesFailing(), true
+	}
+	return v, false
+}
+
+// TryGetQueueDeadlinesOrphaned returns the QueueDeadlinesOrphaned value if x.Metric is set to QueueDeadlinesOrphaned.
+// Otherwise, ok is false and v is the zero-value.
+func (x *WatchMetricsResponse_Sample) TryGetQueueDeadlinesOrphaned() (v *QueueDeadlinesOrphaned, ok bool) {
+	if x.HasQueueDeadlinesOrphaned() {
+		return x.GetQueueDeadlinesOrphaned(), true
 	}
 	return v, false
 }
@@ -508,6 +526,9 @@ func (b *WatchMetricsResponse_SampleBuilder) From(x *WatchMetricsResponse_Sample
 	if x.HasQueueCommandsFailing() {
 		b.prototype.SetQueueCommandsFailing(x.GetQueueCommandsFailing())
 	}
+	if x.HasQueueCommandsOrphaned() {
+		b.prototype.SetQueueCommandsOrphaned(x.GetQueueCommandsOrphaned())
+	}
 	if x.HasQueueCommandsReady() {
 		b.prototype.SetQueueCommandsReady(x.GetQueueCommandsReady())
 	}
@@ -516,6 +537,9 @@ func (b *WatchMetricsResponse_SampleBuilder) From(x *WatchMetricsResponse_Sample
 	}
 	if x.HasQueueDeadlinesFailing() {
 		b.prototype.SetQueueDeadlinesFailing(x.GetQueueDeadlinesFailing())
+	}
+	if x.HasQueueDeadlinesOrphaned() {
+		b.prototype.SetQueueDeadlinesOrphaned(x.GetQueueDeadlinesOrphaned())
 	}
 	if x.HasQueueDeadlinesReady() {
 		b.prototype.SetQueueDeadlinesReady(x.GetQueueDeadlinesReady())
@@ -590,6 +614,9 @@ func (b *WatchMetricsResponse_SampleBuilder) Build() *WatchMetricsResponse_Sampl
 	if b.prototype.HasQueueCommandsFailing() {
 		m.SetQueueCommandsFailing(b.prototype.GetQueueCommandsFailing())
 	}
+	if b.prototype.HasQueueCommandsOrphaned() {
+		m.SetQueueCommandsOrphaned(b.prototype.GetQueueCommandsOrphaned())
+	}
 	if b.prototype.HasQueueCommandsReady() {
 		m.SetQueueCommandsReady(b.prototype.GetQueueCommandsReady())
 	}
@@ -598,6 +625,9 @@ func (b *WatchMetricsResponse_SampleBuilder) Build() *WatchMetricsResponse_Sampl
 	}
 	if b.prototype.HasQueueDeadlinesFailing() {
 		m.SetQueueDeadlinesFailing(b.prototype.GetQueueDeadlinesFailing())
+	}
+	if b.prototype.HasQueueDeadlinesOrphaned() {
+		m.SetQueueDeadlinesOrphaned(b.prototype.GetQueueDeadlinesOrphaned())
 	}
 	if b.prototype.HasQueueDeadlinesReady() {
 		m.SetQueueDeadlinesReady(b.prototype.GetQueueDeadlinesReady())
@@ -744,6 +774,13 @@ func (b *WatchMetricsResponse_SampleBuilder) WithQueueCommandsFailing(v *QueueCo
 	return b
 }
 
+// WithQueueCommandsOrphaned configures the builder to set the QueueCommandsOrphaned field to v,
+// then returns b.
+func (b *WatchMetricsResponse_SampleBuilder) WithQueueCommandsOrphaned(v *QueueCommandsOrphaned) *WatchMetricsResponse_SampleBuilder {
+	b.prototype.SetQueueCommandsOrphaned(v)
+	return b
+}
+
 // WithQueueCommandsReady configures the builder to set the QueueCommandsReady field to v,
 // then returns b.
 func (b *WatchMetricsResponse_SampleBuilder) WithQueueCommandsReady(v *QueueCommandsReady) *WatchMetricsResponse_SampleBuilder {
@@ -762,6 +799,13 @@ func (b *WatchMetricsResponse_SampleBuilder) WithQueueCommandsRemoved(v *QueueCo
 // then returns b.
 func (b *WatchMetricsResponse_SampleBuilder) WithQueueDeadlinesFailing(v *QueueDeadlinesFailing) *WatchMetricsResponse_SampleBuilder {
 	b.prototype.SetQueueDeadlinesFailing(v)
+	return b
+}
+
+// WithQueueDeadlinesOrphaned configures the builder to set the QueueDeadlinesOrphaned field to v,
+// then returns b.
+func (b *WatchMetricsResponse_SampleBuilder) WithQueueDeadlinesOrphaned(v *QueueDeadlinesOrphaned) *WatchMetricsResponse_SampleBuilder {
+	b.prototype.SetQueueDeadlinesOrphaned(v)
 	return b
 }
 
@@ -890,9 +934,11 @@ func MustSwitch_WatchMetricsResponse_Sample_Metric(
 	caseProcessInstanceQueueBindings func(*ProcessInstanceQueueBindings),
 	caseProcessInstancesEnded func(*ProcessInstancesEnded),
 	caseQueueCommandsFailing func(*QueueCommandsFailing),
+	caseQueueCommandsOrphaned func(*QueueCommandsOrphaned),
 	caseQueueCommandsReady func(*QueueCommandsReady),
 	caseQueueCommandsRemoved func(*QueueCommandsRemoved),
 	caseQueueDeadlinesFailing func(*QueueDeadlinesFailing),
+	caseQueueDeadlinesOrphaned func(*QueueDeadlinesOrphaned),
 	caseQueueDeadlinesReady func(*QueueDeadlinesReady),
 	caseQueueDeadlinesRemoved func(*QueueDeadlinesRemoved),
 	caseQueueDeadlinesScheduled func(*QueueDeadlinesScheduled),
@@ -934,12 +980,16 @@ func MustSwitch_WatchMetricsResponse_Sample_Metric(
 		caseProcessInstancesEnded(x.GetProcessInstancesEnded())
 	case WatchMetricsResponse_Sample_QueueCommandsFailing_case:
 		caseQueueCommandsFailing(x.GetQueueCommandsFailing())
+	case WatchMetricsResponse_Sample_QueueCommandsOrphaned_case:
+		caseQueueCommandsOrphaned(x.GetQueueCommandsOrphaned())
 	case WatchMetricsResponse_Sample_QueueCommandsReady_case:
 		caseQueueCommandsReady(x.GetQueueCommandsReady())
 	case WatchMetricsResponse_Sample_QueueCommandsRemoved_case:
 		caseQueueCommandsRemoved(x.GetQueueCommandsRemoved())
 	case WatchMetricsResponse_Sample_QueueDeadlinesFailing_case:
 		caseQueueDeadlinesFailing(x.GetQueueDeadlinesFailing())
+	case WatchMetricsResponse_Sample_QueueDeadlinesOrphaned_case:
+		caseQueueDeadlinesOrphaned(x.GetQueueDeadlinesOrphaned())
 	case WatchMetricsResponse_Sample_QueueDeadlinesReady_case:
 		caseQueueDeadlinesReady(x.GetQueueDeadlinesReady())
 	case WatchMetricsResponse_Sample_QueueDeadlinesRemoved_case:
@@ -975,9 +1025,11 @@ func Switch_WatchMetricsResponse_Sample_Metric(
 	caseProcessInstanceQueueBindings func(*ProcessInstanceQueueBindings),
 	caseProcessInstancesEnded func(*ProcessInstancesEnded),
 	caseQueueCommandsFailing func(*QueueCommandsFailing),
+	caseQueueCommandsOrphaned func(*QueueCommandsOrphaned),
 	caseQueueCommandsReady func(*QueueCommandsReady),
 	caseQueueCommandsRemoved func(*QueueCommandsRemoved),
 	caseQueueDeadlinesFailing func(*QueueDeadlinesFailing),
+	caseQueueDeadlinesOrphaned func(*QueueDeadlinesOrphaned),
 	caseQueueDeadlinesReady func(*QueueDeadlinesReady),
 	caseQueueDeadlinesRemoved func(*QueueDeadlinesRemoved),
 	caseQueueDeadlinesScheduled func(*QueueDeadlinesScheduled),
@@ -1020,12 +1072,16 @@ func Switch_WatchMetricsResponse_Sample_Metric(
 		caseProcessInstancesEnded(x.GetProcessInstancesEnded())
 	case WatchMetricsResponse_Sample_QueueCommandsFailing_case:
 		caseQueueCommandsFailing(x.GetQueueCommandsFailing())
+	case WatchMetricsResponse_Sample_QueueCommandsOrphaned_case:
+		caseQueueCommandsOrphaned(x.GetQueueCommandsOrphaned())
 	case WatchMetricsResponse_Sample_QueueCommandsReady_case:
 		caseQueueCommandsReady(x.GetQueueCommandsReady())
 	case WatchMetricsResponse_Sample_QueueCommandsRemoved_case:
 		caseQueueCommandsRemoved(x.GetQueueCommandsRemoved())
 	case WatchMetricsResponse_Sample_QueueDeadlinesFailing_case:
 		caseQueueDeadlinesFailing(x.GetQueueDeadlinesFailing())
+	case WatchMetricsResponse_Sample_QueueDeadlinesOrphaned_case:
+		caseQueueDeadlinesOrphaned(x.GetQueueDeadlinesOrphaned())
 	case WatchMetricsResponse_Sample_QueueDeadlinesReady_case:
 		caseQueueDeadlinesReady(x.GetQueueDeadlinesReady())
 	case WatchMetricsResponse_Sample_QueueDeadlinesRemoved_case:
@@ -1062,9 +1118,11 @@ func MustMap_WatchMetricsResponse_Sample_Metric[T any](
 	caseProcessInstanceQueueBindings func(*ProcessInstanceQueueBindings) T,
 	caseProcessInstancesEnded func(*ProcessInstancesEnded) T,
 	caseQueueCommandsFailing func(*QueueCommandsFailing) T,
+	caseQueueCommandsOrphaned func(*QueueCommandsOrphaned) T,
 	caseQueueCommandsReady func(*QueueCommandsReady) T,
 	caseQueueCommandsRemoved func(*QueueCommandsRemoved) T,
 	caseQueueDeadlinesFailing func(*QueueDeadlinesFailing) T,
+	caseQueueDeadlinesOrphaned func(*QueueDeadlinesOrphaned) T,
 	caseQueueDeadlinesReady func(*QueueDeadlinesReady) T,
 	caseQueueDeadlinesRemoved func(*QueueDeadlinesRemoved) T,
 	caseQueueDeadlinesScheduled func(*QueueDeadlinesScheduled) T,
@@ -1106,12 +1164,16 @@ func MustMap_WatchMetricsResponse_Sample_Metric[T any](
 		return caseProcessInstancesEnded(x.GetProcessInstancesEnded())
 	case WatchMetricsResponse_Sample_QueueCommandsFailing_case:
 		return caseQueueCommandsFailing(x.GetQueueCommandsFailing())
+	case WatchMetricsResponse_Sample_QueueCommandsOrphaned_case:
+		return caseQueueCommandsOrphaned(x.GetQueueCommandsOrphaned())
 	case WatchMetricsResponse_Sample_QueueCommandsReady_case:
 		return caseQueueCommandsReady(x.GetQueueCommandsReady())
 	case WatchMetricsResponse_Sample_QueueCommandsRemoved_case:
 		return caseQueueCommandsRemoved(x.GetQueueCommandsRemoved())
 	case WatchMetricsResponse_Sample_QueueDeadlinesFailing_case:
 		return caseQueueDeadlinesFailing(x.GetQueueDeadlinesFailing())
+	case WatchMetricsResponse_Sample_QueueDeadlinesOrphaned_case:
+		return caseQueueDeadlinesOrphaned(x.GetQueueDeadlinesOrphaned())
 	case WatchMetricsResponse_Sample_QueueDeadlinesReady_case:
 		return caseQueueDeadlinesReady(x.GetQueueDeadlinesReady())
 	case WatchMetricsResponse_Sample_QueueDeadlinesRemoved_case:
@@ -1148,9 +1210,11 @@ func Map_WatchMetricsResponse_Sample_Metric[T any](
 	caseProcessInstanceQueueBindings func(*ProcessInstanceQueueBindings) T,
 	caseProcessInstancesEnded func(*ProcessInstancesEnded) T,
 	caseQueueCommandsFailing func(*QueueCommandsFailing) T,
+	caseQueueCommandsOrphaned func(*QueueCommandsOrphaned) T,
 	caseQueueCommandsReady func(*QueueCommandsReady) T,
 	caseQueueCommandsRemoved func(*QueueCommandsRemoved) T,
 	caseQueueDeadlinesFailing func(*QueueDeadlinesFailing) T,
+	caseQueueDeadlinesOrphaned func(*QueueDeadlinesOrphaned) T,
 	caseQueueDeadlinesReady func(*QueueDeadlinesReady) T,
 	caseQueueDeadlinesRemoved func(*QueueDeadlinesRemoved) T,
 	caseQueueDeadlinesScheduled func(*QueueDeadlinesScheduled) T,
@@ -1193,12 +1257,16 @@ func Map_WatchMetricsResponse_Sample_Metric[T any](
 		return caseProcessInstancesEnded(x.GetProcessInstancesEnded())
 	case WatchMetricsResponse_Sample_QueueCommandsFailing_case:
 		return caseQueueCommandsFailing(x.GetQueueCommandsFailing())
+	case WatchMetricsResponse_Sample_QueueCommandsOrphaned_case:
+		return caseQueueCommandsOrphaned(x.GetQueueCommandsOrphaned())
 	case WatchMetricsResponse_Sample_QueueCommandsReady_case:
 		return caseQueueCommandsReady(x.GetQueueCommandsReady())
 	case WatchMetricsResponse_Sample_QueueCommandsRemoved_case:
 		return caseQueueCommandsRemoved(x.GetQueueCommandsRemoved())
 	case WatchMetricsResponse_Sample_QueueDeadlinesFailing_case:
 		return caseQueueDeadlinesFailing(x.GetQueueDeadlinesFailing())
+	case WatchMetricsResponse_Sample_QueueDeadlinesOrphaned_case:
+		return caseQueueDeadlinesOrphaned(x.GetQueueDeadlinesOrphaned())
 	case WatchMetricsResponse_Sample_QueueDeadlinesReady_case:
 		return caseQueueDeadlinesReady(x.GetQueueDeadlinesReady())
 	case WatchMetricsResponse_Sample_QueueDeadlinesRemoved_case:

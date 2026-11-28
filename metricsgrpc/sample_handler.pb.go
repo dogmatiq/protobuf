@@ -20,21 +20,10 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-// HandlerCommandsReady is the number of commands of one type that are ready to
-// be delivered to one handler. The engine sends it only for aggregate and
-// integration handlers.
+// HandlerCommandsReady is the number of commands of a specific type that are in
+// the "ready" delivery state.
 //
-// A command is ready if it is waiting to be delivered and has not had a failed
-// delivery attempt. It is still ready while the engine attempts to deliver it,
-// and while the engine delays it for a reason of its own, such as to deliver
-// messages of higher priority first.
-//
-// Each command of that type that is waiting to be delivered to the handler is
-// counted in either HandlerCommandsReady or HandlerCommandsFailing, so the
-// number of those commands is the total of the two.
-//
-// The number of the handler's ready commands is the total across the types of
-// command.
+// See the MetricsAPI documentation for a description of the delivery states.
 type HandlerCommandsReady struct {
 	state                   protoimpl.MessageState     `protogen:"opaque.v1"`
 	xxx_hidden_Subject      *HandlerMessageTypeSubject `protobuf:"bytes,1,opt,name=subject"`
@@ -121,10 +110,9 @@ type HandlerCommandsReady_builder struct {
 
 	// Subject identifies the handler and the type of command that is counted.
 	Subject *HandlerMessageTypeSubject
-	// CurrentCount is the number of commands of one type that are waiting to be
-	// delivered to the handler, and that have not had a failed delivery attempt.
-	// It is absent when the engine has stopped reporting this metric for the
-	// subject.
+	// CurrentCount is the number of commands that are waiting to be delivered,
+	// and that have not had a failed delivery attempt. It is absent when the
+	// engine has stopped reporting this metric for the subject.
 	CurrentCount *uint64
 }
 
@@ -140,20 +128,10 @@ func (b0 HandlerCommandsReady_builder) Build() *HandlerCommandsReady {
 	return m0
 }
 
-// HandlerCommandsFailing is the number of commands of one type whose delivery
-// to one handler is failing. The engine sends it only for aggregate and
-// integration handlers.
+// HandlerCommandsFailing is the number of commands of a specific type that are
+// in the "failing" delivery state.
 //
-// A command is failing if it is waiting to be delivered and has had at least
-// one failed delivery attempt. It stays failing whether or not its next
-// delivery attempt is due, and while that attempt is in progress.
-//
-// Each command of that type that is waiting to be delivered to the handler is
-// counted in either HandlerCommandsReady or HandlerCommandsFailing, so the
-// number of those commands is the total of the two.
-//
-// The number of the handler's failing commands is the total across the types of
-// command.
+// See the MetricsAPI documentation for a description of the delivery states.
 type HandlerCommandsFailing struct {
 	state                   protoimpl.MessageState     `protogen:"opaque.v1"`
 	xxx_hidden_Subject      *HandlerMessageTypeSubject `protobuf:"bytes,1,opt,name=subject"`
@@ -240,10 +218,9 @@ type HandlerCommandsFailing_builder struct {
 
 	// Subject identifies the handler and the type of command that is counted.
 	Subject *HandlerMessageTypeSubject
-	// CurrentCount is the number of commands of one type that are waiting to be
-	// delivered to the handler, and that have had at least one failed delivery
-	// attempt. It is absent when the engine has stopped reporting this metric for
-	// the subject.
+	// CurrentCount is the number of commands that are waiting to be delivered,
+	// and that have had at least one failed delivery attempt. It is absent when
+	// the engine has stopped reporting this metric for the subject.
 	CurrentCount *uint64
 }
 
@@ -259,12 +236,8 @@ func (b0 HandlerCommandsFailing_builder) Build() *HandlerCommandsFailing {
 	return m0
 }
 
-// HandlerCommandsHandled is the cumulative count of the commands of one type
-// that one handler has handled successfully. The engine sends it only for
-// aggregate and integration handlers.
-//
-// The number of commands that the handler has handled successfully is the total
-// across the types of command.
+// HandlerCommandsHandled is the cumulative count of the commands of a specific
+// type that have been handled successfully.
 type HandlerCommandsHandled struct {
 	state                      protoimpl.MessageState     `protogen:"opaque.v1"`
 	xxx_hidden_Subject         *HandlerMessageTypeSubject `protobuf:"bytes,1,opt,name=subject"`
@@ -351,9 +324,9 @@ type HandlerCommandsHandled_builder struct {
 
 	// Subject identifies the handler and the type of command that is counted.
 	Subject *HandlerMessageTypeSubject
-	// CumulativeCount is the number of commands of one type that the handler has
-	// handled successfully. It is absent when the engine has stopped reporting
-	// this metric for the subject.
+	// CumulativeCount is the number of commands that have been handled
+	// successfully. It is absent when the engine has stopped reporting this
+	// metric for the subject.
 	CumulativeCount *uint64
 }
 
@@ -369,20 +342,11 @@ func (b0 HandlerCommandsHandled_builder) Build() *HandlerCommandsHandled {
 	return m0
 }
 
-// HandlerDeadlinesScheduled is the number of deadlines of one type for one
-// handler that are scheduled for a time that has not come yet. The engine sends
-// it only for process handlers.
+// HandlerDeadlinesScheduled is the number of deadlines of a specific type that
+// are in the "scheduled" delivery state. Each handler has its own count, even
+// when several handlers have a route for the same deadline type.
 //
-// A deadline that has had a failed delivery attempt is failing, whatever time
-// it is scheduled for.
-//
-// Each deadline of that type that is waiting to be delivered to the handler is
-// counted in exactly one of HandlerDeadlinesScheduled, HandlerDeadlinesReady
-// and HandlerDeadlinesFailing, so the number of those deadlines is the total of
-// the three.
-//
-// The number of the handler's scheduled deadlines is the total across the types
-// of deadline.
+// See the MetricsAPI documentation for a description of the delivery states.
 type HandlerDeadlinesScheduled struct {
 	state                   protoimpl.MessageState     `protogen:"opaque.v1"`
 	xxx_hidden_Subject      *HandlerMessageTypeSubject `protobuf:"bytes,1,opt,name=subject"`
@@ -469,9 +433,9 @@ type HandlerDeadlinesScheduled_builder struct {
 
 	// Subject identifies the handler and the type of deadline that is counted.
 	Subject *HandlerMessageTypeSubject
-	// CurrentCount is the number of deadlines of one type for the handler that
-	// are scheduled for a time that has not come yet. It is absent when the
-	// engine has stopped reporting this metric for the subject.
+	// CurrentCount is the number of the handler's deadlines that are waiting for
+	// their scheduled time. It is absent when the engine has stopped reporting
+	// this metric for the subject.
 	CurrentCount *uint64
 }
 
@@ -487,22 +451,11 @@ func (b0 HandlerDeadlinesScheduled_builder) Build() *HandlerDeadlinesScheduled {
 	return m0
 }
 
-// HandlerDeadlinesReady is the number of deadlines of one type that are ready
-// to be delivered to one handler. The engine sends it only for process
-// handlers.
+// HandlerDeadlinesReady is the number of deadlines of a specific type that are
+// in the "ready" delivery state. Each handler has its own count, even when
+// several handlers have a route for the same deadline type.
 //
-// A deadline is ready if it is waiting to be delivered, is scheduled for a time
-// that has come, and has not had a failed delivery attempt. It is still ready
-// while the engine attempts to deliver it, and while the engine delays it for a
-// reason of its own, such as to deliver messages of higher priority first.
-//
-// Each deadline of that type that is waiting to be delivered to the handler is
-// counted in exactly one of HandlerDeadlinesScheduled, HandlerDeadlinesReady
-// and HandlerDeadlinesFailing, so the number of those deadlines is the total of
-// the three.
-//
-// The number of the handler's ready deadlines is the total across the types of
-// deadline.
+// See the MetricsAPI documentation for a description of the delivery states.
 type HandlerDeadlinesReady struct {
 	state                   protoimpl.MessageState     `protogen:"opaque.v1"`
 	xxx_hidden_Subject      *HandlerMessageTypeSubject `protobuf:"bytes,1,opt,name=subject"`
@@ -589,10 +542,9 @@ type HandlerDeadlinesReady_builder struct {
 
 	// Subject identifies the handler and the type of deadline that is counted.
 	Subject *HandlerMessageTypeSubject
-	// CurrentCount is the number of deadlines of one type for the handler that
-	// are scheduled for a time that has come, and that have not had a failed
-	// delivery attempt. It is absent when the engine has stopped reporting this
-	// metric for the subject.
+	// CurrentCount is the number of the handler's deadlines whose scheduled time
+	// has been reached, and that have not had a failed delivery attempt. It is
+	// absent when the engine has stopped reporting this metric for the subject.
 	CurrentCount *uint64
 }
 
@@ -608,20 +560,11 @@ func (b0 HandlerDeadlinesReady_builder) Build() *HandlerDeadlinesReady {
 	return m0
 }
 
-// HandlerDeadlinesFailing is the number of deadlines of one type whose delivery
-// to one handler is failing. The engine sends it only for process handlers.
+// HandlerDeadlinesFailing is the number of deadlines of a specific type that
+// are in the "failing" delivery state. Each handler has its own count, even
+// when several handlers have a route for the same deadline type.
 //
-// A deadline is failing if it is waiting to be delivered and has had at least
-// one failed delivery attempt. It stays failing whether or not its next
-// delivery attempt is due, and while that attempt is in progress.
-//
-// Each deadline of that type that is waiting to be delivered to the handler is
-// counted in exactly one of HandlerDeadlinesScheduled, HandlerDeadlinesReady
-// and HandlerDeadlinesFailing, so the number of those deadlines is the total of
-// the three.
-//
-// The number of the handler's failing deadlines is the total across the types
-// of deadline.
+// See the MetricsAPI documentation for a description of the delivery states.
 type HandlerDeadlinesFailing struct {
 	state                   protoimpl.MessageState     `protogen:"opaque.v1"`
 	xxx_hidden_Subject      *HandlerMessageTypeSubject `protobuf:"bytes,1,opt,name=subject"`
@@ -708,10 +651,9 @@ type HandlerDeadlinesFailing_builder struct {
 
 	// Subject identifies the handler and the type of deadline that is counted.
 	Subject *HandlerMessageTypeSubject
-	// CurrentCount is the number of deadlines of one type that are waiting to be
-	// delivered to the handler, and that have had at least one failed delivery
-	// attempt. It is absent when the engine has stopped reporting this metric for
-	// the subject.
+	// CurrentCount is the number of the handler's deadlines that are waiting to
+	// be delivered, and that have had at least one failed delivery attempt. It is
+	// absent when the engine has stopped reporting this metric for the subject.
 	CurrentCount *uint64
 }
 
@@ -727,12 +669,9 @@ func (b0 HandlerDeadlinesFailing_builder) Build() *HandlerDeadlinesFailing {
 	return m0
 }
 
-// HandlerDeadlinesHandled is the cumulative count of the deadlines of one type
-// that one handler has handled successfully. The engine sends it only for
-// process handlers.
-//
-// The number of deadlines that the handler has handled successfully is the
-// total across the types of deadline.
+// HandlerDeadlinesHandled is the cumulative count of the deadlines of a
+// specific type that have been handled successfully. Each handler has its own
+// count, even when several handlers have a route for the same deadline type.
 type HandlerDeadlinesHandled struct {
 	state                      protoimpl.MessageState     `protogen:"opaque.v1"`
 	xxx_hidden_Subject         *HandlerMessageTypeSubject `protobuf:"bytes,1,opt,name=subject"`
@@ -819,9 +758,9 @@ type HandlerDeadlinesHandled_builder struct {
 
 	// Subject identifies the handler and the type of deadline that is counted.
 	Subject *HandlerMessageTypeSubject
-	// CumulativeCount is the number of deadlines of one type that the handler has
-	// handled successfully. It is absent when the engine has stopped reporting
-	// this metric for the subject.
+	// CumulativeCount is the number of deadlines that the handler has handled
+	// successfully. It is absent when the engine has stopped reporting this
+	// metric for the subject.
 	CumulativeCount *uint64
 }
 
@@ -837,15 +776,12 @@ func (b0 HandlerDeadlinesHandled_builder) Build() *HandlerDeadlinesHandled {
 	return m0
 }
 
-// HandlerDeadlinesCanceled is the cumulative count of the deadlines of one type
-// for one handler that were canceled. The engine sends it only for process
-// handlers.
+// HandlerDeadlinesCanceled is the cumulative count of the deadlines of a
+// specific type that were canceled. Each handler has its own count, even when
+// several handlers have a route for the same deadline type.
 //
 // A deadline is canceled when the engine removes it before it is handled, such
 // as when the process instance that scheduled it ends.
-//
-// The number of the handler's deadlines that were canceled is the total across
-// the types of deadline.
 type HandlerDeadlinesCanceled struct {
 	state                      protoimpl.MessageState     `protogen:"opaque.v1"`
 	xxx_hidden_Subject         *HandlerMessageTypeSubject `protobuf:"bytes,1,opt,name=subject"`
@@ -932,9 +868,9 @@ type HandlerDeadlinesCanceled_builder struct {
 
 	// Subject identifies the handler and the type of deadline that is counted.
 	Subject *HandlerMessageTypeSubject
-	// CumulativeCount is the number of deadlines of one type for the handler that
-	// were canceled. It is absent when the engine has stopped reporting this
-	// metric for the subject.
+	// CumulativeCount is the number of the handler's deadlines that were
+	// canceled. It is absent when the engine has stopped reporting this metric
+	// for the subject.
 	CumulativeCount *uint64
 }
 
@@ -950,12 +886,8 @@ func (b0 HandlerDeadlinesCanceled_builder) Build() *HandlerDeadlinesCanceled {
 	return m0
 }
 
-// HandlerEventsRecorded is the cumulative count of the events of one type that
-// one handler has recorded. The engine sends it only for aggregate handlers,
-// and for integration handlers that record events.
-//
-// The number of events that the handler has recorded is the total across the
-// types of event.
+// HandlerEventsRecorded is the cumulative count of the events of a specific
+// type that have been recorded.
 type HandlerEventsRecorded struct {
 	state                      protoimpl.MessageState     `protogen:"opaque.v1"`
 	xxx_hidden_Subject         *HandlerMessageTypeSubject `protobuf:"bytes,1,opt,name=subject"`
@@ -1042,9 +974,8 @@ type HandlerEventsRecorded_builder struct {
 
 	// Subject identifies the handler and the type of event that is counted.
 	Subject *HandlerMessageTypeSubject
-	// CumulativeCount is the number of events of one type that the handler has
-	// recorded. It is absent when the engine has stopped reporting this metric
-	// for the subject.
+	// CumulativeCount is the number of events that have been recorded. It is
+	// absent when the engine has stopped reporting this metric for the subject.
 	CumulativeCount *uint64
 }
 
@@ -1060,12 +991,9 @@ func (b0 HandlerEventsRecorded_builder) Build() *HandlerEventsRecorded {
 	return m0
 }
 
-// HandlerEventsHandled is the cumulative count of the events of one type that
-// one handler has handled. The engine sends it only for process and projection
-// handlers.
-//
-// The number of events that the handler has handled is the total across the
-// types of event.
+// HandlerEventsHandled is the cumulative count of the events of a specific type
+// that have been handled. Each handler has its own count, even when several
+// handlers have a route to receive the same event type.
 type HandlerEventsHandled struct {
 	state                      protoimpl.MessageState     `protogen:"opaque.v1"`
 	xxx_hidden_Subject         *HandlerMessageTypeSubject `protobuf:"bytes,1,opt,name=subject"`
@@ -1152,9 +1080,8 @@ type HandlerEventsHandled_builder struct {
 
 	// Subject identifies the handler and the type of event that is counted.
 	Subject *HandlerMessageTypeSubject
-	// CumulativeCount is the number of events of one type that the handler has
-	// handled. It is absent when the engine has stopped reporting this metric for
-	// the subject.
+	// CumulativeCount is the number of events that the handler has handled. It is
+	// absent when the engine has stopped reporting this metric for the subject.
 	CumulativeCount *uint64
 }
 
@@ -1170,15 +1097,12 @@ func (b0 HandlerEventsHandled_builder) Build() *HandlerEventsHandled {
 	return m0
 }
 
-// HandlerEventsFailing is the number of events of one type whose delivery to
-// one handler is failing. The engine sends it only for process and projection
-// handlers.
+// HandlerEventsFailing is the number of events of a specific type whose
+// delivery is failing. Each handler has its own count, even when several
+// handlers have a route to receive the same event type.
 //
 // An event is failing if the handler has not handled it yet and it has had at
 // least one failed delivery attempt.
-//
-// The number of the handler's failing events is the total across the types of
-// event.
 type HandlerEventsFailing struct {
 	state                   protoimpl.MessageState     `protogen:"opaque.v1"`
 	xxx_hidden_Subject      *HandlerMessageTypeSubject `protobuf:"bytes,1,opt,name=subject"`
@@ -1265,10 +1189,9 @@ type HandlerEventsFailing_builder struct {
 
 	// Subject identifies the handler and the type of event that is counted.
 	Subject *HandlerMessageTypeSubject
-	// CurrentCount is the number of events of one type for the handler that
-	// haven't been handled yet, and that have had at least one failed delivery
-	// attempt. It is absent when the engine has stopped reporting this metric for
-	// the subject.
+	// CurrentCount is the number of events that the handler has not handled yet,
+	// and that have had at least one failed delivery attempt. It is absent when
+	// the engine has stopped reporting this metric for the subject.
 	CurrentCount *uint64
 }
 

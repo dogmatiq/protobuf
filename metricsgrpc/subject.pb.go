@@ -528,6 +528,105 @@ func (b0 HandlerMessageTypeSubject_builder) Build() *HandlerMessageTypeSubject {
 	return m0
 }
 
+// QueueMessageTypeSubject identifies one queue and one message type as the
+// subject of a metric.
+type QueueMessageTypeSubject struct {
+	state                    protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_QueueId       *uuidpb.UUID           `protobuf:"bytes,1,opt,name=queue_id,json=queueId"`
+	xxx_hidden_MessageTypeId *uuidpb.UUID           `protobuf:"bytes,2,opt,name=message_type_id,json=messageTypeId"`
+	unknownFields            protoimpl.UnknownFields
+	sizeCache                protoimpl.SizeCache
+}
+
+func (x *QueueMessageTypeSubject) Reset() {
+	*x = QueueMessageTypeSubject{}
+	mi := &file_github_com_dogmatiq_protobuf_metricsgrpc_subject_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *QueueMessageTypeSubject) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*QueueMessageTypeSubject) ProtoMessage() {}
+
+func (x *QueueMessageTypeSubject) ProtoReflect() protoreflect.Message {
+	mi := &file_github_com_dogmatiq_protobuf_metricsgrpc_subject_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *QueueMessageTypeSubject) GetQueueId() *uuidpb.UUID {
+	if x != nil {
+		return x.xxx_hidden_QueueId
+	}
+	return nil
+}
+
+func (x *QueueMessageTypeSubject) GetMessageTypeId() *uuidpb.UUID {
+	if x != nil {
+		return x.xxx_hidden_MessageTypeId
+	}
+	return nil
+}
+
+func (x *QueueMessageTypeSubject) SetQueueId(v *uuidpb.UUID) {
+	x.xxx_hidden_QueueId = v
+}
+
+func (x *QueueMessageTypeSubject) SetMessageTypeId(v *uuidpb.UUID) {
+	x.xxx_hidden_MessageTypeId = v
+}
+
+func (x *QueueMessageTypeSubject) HasQueueId() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_QueueId != nil
+}
+
+func (x *QueueMessageTypeSubject) HasMessageTypeId() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_MessageTypeId != nil
+}
+
+func (x *QueueMessageTypeSubject) ClearQueueId() {
+	x.xxx_hidden_QueueId = nil
+}
+
+func (x *QueueMessageTypeSubject) ClearMessageTypeId() {
+	x.xxx_hidden_MessageTypeId = nil
+}
+
+type QueueMessageTypeSubject_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// QueueId is the ID of the queue.
+	QueueId *uuidpb.UUID
+	// MessageTypeId is the ID of the message type that the messages were queued
+	// with. It can be the ID of a type that is absent from the application in
+	// WatchMetricsResponse.Preamble.application. It is required.
+	MessageTypeId *uuidpb.UUID
+}
+
+func (b0 QueueMessageTypeSubject_builder) Build() *QueueMessageTypeSubject {
+	m0 := &QueueMessageTypeSubject{}
+	b, x := &b0, m0
+	_, _ = b, x
+	x.xxx_hidden_QueueId = b.QueueId
+	x.xxx_hidden_MessageTypeId = b.MessageTypeId
+	return m0
+}
+
 var File_github_com_dogmatiq_protobuf_metricsgrpc_subject_proto protoreflect.FileDescriptor
 
 const file_github_com_dogmatiq_protobuf_metricsgrpc_subject_proto_rawDesc = "" +
@@ -551,9 +650,12 @@ const file_github_com_dogmatiq_protobuf_metricsgrpc_subject_proto_rawDesc = "" +
 	"\x19HandlerMessageTypeSubject\x128\n" +
 	"\vhandler_key\x18\x01 \x01(\v2\x17.dogma.protobuf.v1.UUIDR\n" +
 	"handlerKey\x12?\n" +
+	"\x0fmessage_type_id\x18\x02 \x01(\v2\x17.dogma.protobuf.v1.UUIDR\rmessageTypeId\"\x8e\x01\n" +
+	"\x17QueueMessageTypeSubject\x122\n" +
+	"\bqueue_id\x18\x01 \x01(\v2\x17.dogma.protobuf.v1.UUIDR\aqueueId\x12?\n" +
 	"\x0fmessage_type_id\x18\x02 \x01(\v2\x17.dogma.protobuf.v1.UUIDR\rmessageTypeIdB*Z(github.com/dogmatiq/protobuf/metricsgrpcb\beditionsp\xe9\a"
 
-var file_github_com_dogmatiq_protobuf_metricsgrpc_subject_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
+var file_github_com_dogmatiq_protobuf_metricsgrpc_subject_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
 var file_github_com_dogmatiq_protobuf_metricsgrpc_subject_proto_goTypes = []any{
 	(*QueueSubject)(nil),              // 0: dogma.metrics.v1alpha1.QueueSubject
 	(*HandlerSubject)(nil),            // 1: dogma.metrics.v1alpha1.HandlerSubject
@@ -561,23 +663,26 @@ var file_github_com_dogmatiq_protobuf_metricsgrpc_subject_proto_goTypes = []any{
 	(*HandlerEventStreamSubject)(nil), // 3: dogma.metrics.v1alpha1.HandlerEventStreamSubject
 	(*HandlerQueueSubject)(nil),       // 4: dogma.metrics.v1alpha1.HandlerQueueSubject
 	(*HandlerMessageTypeSubject)(nil), // 5: dogma.metrics.v1alpha1.HandlerMessageTypeSubject
-	(*uuidpb.UUID)(nil),               // 6: dogma.protobuf.v1.UUID
+	(*QueueMessageTypeSubject)(nil),   // 6: dogma.metrics.v1alpha1.QueueMessageTypeSubject
+	(*uuidpb.UUID)(nil),               // 7: dogma.protobuf.v1.UUID
 }
 var file_github_com_dogmatiq_protobuf_metricsgrpc_subject_proto_depIdxs = []int32{
-	6, // 0: dogma.metrics.v1alpha1.QueueSubject.queue_id:type_name -> dogma.protobuf.v1.UUID
-	6, // 1: dogma.metrics.v1alpha1.HandlerSubject.handler_key:type_name -> dogma.protobuf.v1.UUID
-	6, // 2: dogma.metrics.v1alpha1.EventStreamSubject.event_stream_id:type_name -> dogma.protobuf.v1.UUID
-	6, // 3: dogma.metrics.v1alpha1.HandlerEventStreamSubject.handler_key:type_name -> dogma.protobuf.v1.UUID
-	6, // 4: dogma.metrics.v1alpha1.HandlerEventStreamSubject.event_stream_id:type_name -> dogma.protobuf.v1.UUID
-	6, // 5: dogma.metrics.v1alpha1.HandlerQueueSubject.handler_key:type_name -> dogma.protobuf.v1.UUID
-	6, // 6: dogma.metrics.v1alpha1.HandlerQueueSubject.queue_id:type_name -> dogma.protobuf.v1.UUID
-	6, // 7: dogma.metrics.v1alpha1.HandlerMessageTypeSubject.handler_key:type_name -> dogma.protobuf.v1.UUID
-	6, // 8: dogma.metrics.v1alpha1.HandlerMessageTypeSubject.message_type_id:type_name -> dogma.protobuf.v1.UUID
-	9, // [9:9] is the sub-list for method output_type
-	9, // [9:9] is the sub-list for method input_type
-	9, // [9:9] is the sub-list for extension type_name
-	9, // [9:9] is the sub-list for extension extendee
-	0, // [0:9] is the sub-list for field type_name
+	7,  // 0: dogma.metrics.v1alpha1.QueueSubject.queue_id:type_name -> dogma.protobuf.v1.UUID
+	7,  // 1: dogma.metrics.v1alpha1.HandlerSubject.handler_key:type_name -> dogma.protobuf.v1.UUID
+	7,  // 2: dogma.metrics.v1alpha1.EventStreamSubject.event_stream_id:type_name -> dogma.protobuf.v1.UUID
+	7,  // 3: dogma.metrics.v1alpha1.HandlerEventStreamSubject.handler_key:type_name -> dogma.protobuf.v1.UUID
+	7,  // 4: dogma.metrics.v1alpha1.HandlerEventStreamSubject.event_stream_id:type_name -> dogma.protobuf.v1.UUID
+	7,  // 5: dogma.metrics.v1alpha1.HandlerQueueSubject.handler_key:type_name -> dogma.protobuf.v1.UUID
+	7,  // 6: dogma.metrics.v1alpha1.HandlerQueueSubject.queue_id:type_name -> dogma.protobuf.v1.UUID
+	7,  // 7: dogma.metrics.v1alpha1.HandlerMessageTypeSubject.handler_key:type_name -> dogma.protobuf.v1.UUID
+	7,  // 8: dogma.metrics.v1alpha1.HandlerMessageTypeSubject.message_type_id:type_name -> dogma.protobuf.v1.UUID
+	7,  // 9: dogma.metrics.v1alpha1.QueueMessageTypeSubject.queue_id:type_name -> dogma.protobuf.v1.UUID
+	7,  // 10: dogma.metrics.v1alpha1.QueueMessageTypeSubject.message_type_id:type_name -> dogma.protobuf.v1.UUID
+	11, // [11:11] is the sub-list for method output_type
+	11, // [11:11] is the sub-list for method input_type
+	11, // [11:11] is the sub-list for extension type_name
+	11, // [11:11] is the sub-list for extension extendee
+	0,  // [0:11] is the sub-list for field type_name
 }
 
 func init() { file_github_com_dogmatiq_protobuf_metricsgrpc_subject_proto_init() }
@@ -591,7 +696,7 @@ func file_github_com_dogmatiq_protobuf_metricsgrpc_subject_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_github_com_dogmatiq_protobuf_metricsgrpc_subject_proto_rawDesc), len(file_github_com_dogmatiq_protobuf_metricsgrpc_subject_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   6,
+			NumMessages:   7,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

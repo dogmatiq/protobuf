@@ -15,6 +15,24 @@ import "github.com/dogmatiq/protobuf/uuidpb/uuid.proto";
 // An engine may run as a cluster, which is a set of running instances of the
 // engine that share the work of one application between them. Each instance is
 // called a node, in that context.
+//
+// # Delivery states
+//
+// Each command or deadline that is waiting to be delivered is in one delivery
+// state, which is the first of these that applies to it:
+//
+//   - Orphaned: the application does not have a handler with a route to
+//     receive it. A deadline can only be received by the process handler that
+//     scheduled it, even if other handlers have a route for its message type.
+//   - Failing: an attempt to deliver it has failed.
+//   - Scheduled: it is a deadline whose scheduled time is in the future.
+//   - Ready: any other message, including one that the engine is attempting
+//     to deliver, or is delaying for a reason of its own.
+//
+// Metrics that expose counts of waiting commands or deadlines are split along
+// these boundaries. Each is suffixed with the name of the delivery state it
+// represents. Any given message exists in exactly one of these states, so
+// summing the metrics across states gives the total number of waiting messages.
 service MetricsAPI {
   // WatchNodeMetrics reports metrics about the node that serves the call, such
   // as the number of messages waiting in the queues that it owns.
@@ -161,12 +179,14 @@ message WatchMetricsResponse {
       ProcessInstanceQueueBindings process_instance_queue_bindings = 17;
       ProcessInstancesEnded        process_instances_ended         = 18;
       QueueCommandsFailing         queue_commands_failing          = 19;
-      QueueCommandsReady           queue_commands_ready            = 20;
-      QueueCommandsRemoved         queue_commands_removed          = 21;
-      QueueDeadlinesFailing        queue_deadlines_failing         = 22;
-      QueueDeadlinesReady          queue_deadlines_ready           = 23;
-      QueueDeadlinesRemoved        queue_deadlines_removed         = 24;
-      QueueDeadlinesScheduled      queue_deadlines_scheduled       = 25;
+      QueueCommandsOrphaned        queue_commands_orphaned         = 20;
+      QueueCommandsReady           queue_commands_ready            = 21;
+      QueueCommandsRemoved         queue_commands_removed          = 22;
+      QueueDeadlinesFailing        queue_deadlines_failing         = 23;
+      QueueDeadlinesOrphaned       queue_deadlines_orphaned        = 24;
+      QueueDeadlinesReady          queue_deadlines_ready           = 25;
+      QueueDeadlinesRemoved        queue_deadlines_removed         = 26;
+      QueueDeadlinesScheduled      queue_deadlines_scheduled       = 27;
     }
   }
 

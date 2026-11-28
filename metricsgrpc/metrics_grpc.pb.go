@@ -33,6 +33,24 @@ const (
 // An engine may run as a cluster, which is a set of running instances of the
 // engine that share the work of one application between them. Each instance is
 // called a node, in that context.
+//
+// # Delivery states
+//
+// Each command or deadline that is waiting to be delivered is in one delivery
+// state, which is the first of these that applies to it:
+//
+//   - Orphaned: the application does not have a handler with a route to
+//     receive it. A deadline can only be received by the process handler that
+//     scheduled it, even if other handlers have a route for its message type.
+//   - Failing: an attempt to deliver it has failed.
+//   - Scheduled: it is a deadline whose scheduled time is in the future.
+//   - Ready: any other message, including one that the engine is attempting
+//     to deliver, or is delaying for a reason of its own.
+//
+// Metrics that expose counts of waiting commands or deadlines are split along
+// these boundaries. Each is suffixed with the name of the delivery state it
+// represents. Any given message exists in exactly one of these states, so
+// summing the metrics across states gives the total number of waiting messages.
 type MetricsAPIClient interface {
 	// WatchNodeMetrics reports metrics about the node that serves the call, such
 	// as the number of messages waiting in the queues that it owns.
@@ -130,6 +148,24 @@ type MetricsAPI_WatchClusterMetricsClient = grpc.ServerStreamingClient[WatchMetr
 // An engine may run as a cluster, which is a set of running instances of the
 // engine that share the work of one application between them. Each instance is
 // called a node, in that context.
+//
+// # Delivery states
+//
+// Each command or deadline that is waiting to be delivered is in one delivery
+// state, which is the first of these that applies to it:
+//
+//   - Orphaned: the application does not have a handler with a route to
+//     receive it. A deadline can only be received by the process handler that
+//     scheduled it, even if other handlers have a route for its message type.
+//   - Failing: an attempt to deliver it has failed.
+//   - Scheduled: it is a deadline whose scheduled time is in the future.
+//   - Ready: any other message, including one that the engine is attempting
+//     to deliver, or is delaying for a reason of its own.
+//
+// Metrics that expose counts of waiting commands or deadlines are split along
+// these boundaries. Each is suffixed with the name of the delivery state it
+// represents. Any given message exists in exactly one of these states, so
+// summing the metrics across states gives the total number of waiting messages.
 type MetricsAPIServer interface {
 	// WatchNodeMetrics reports metrics about the node that serves the call, such
 	// as the number of messages waiting in the queues that it owns.

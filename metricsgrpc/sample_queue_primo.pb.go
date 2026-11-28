@@ -281,6 +281,114 @@ func (b *QueueDeadlinesFailingBuilder) WithCurrentCount(v uint64) *QueueDeadline
 	return b
 }
 
+type QueueCommandsOrphanedBuilder struct {
+	prototype QueueCommandsOrphaned
+}
+
+// NewQueueCommandsOrphanedBuilder returns a builder that constructs [QueueCommandsOrphaned] messages.
+func NewQueueCommandsOrphanedBuilder() *QueueCommandsOrphanedBuilder {
+	return &QueueCommandsOrphanedBuilder{}
+}
+
+// From configures the builder to use x as the prototype for new messages,
+// then returns b.
+//
+// It performs a shallow copy of x, such that any changes made via the builder
+// do not modify x. It does not make a copy of the field values themselves.
+func (b *QueueCommandsOrphanedBuilder) From(x *QueueCommandsOrphaned) *QueueCommandsOrphanedBuilder {
+	proto.Reset(&b.prototype)
+	if x.HasSubject() {
+		b.prototype.SetSubject(x.GetSubject())
+	}
+	if x.HasCurrentCount() {
+		b.prototype.SetCurrentCount(x.GetCurrentCount())
+	}
+	return b
+}
+
+// Build returns a new [QueueCommandsOrphaned] containing the values configured via the builder.
+//
+// Each call returns a new message, such that future changes to the builder do
+// not modify previously constructed messages.
+func (b *QueueCommandsOrphanedBuilder) Build() *QueueCommandsOrphaned {
+	m := &QueueCommandsOrphaned{}
+	if b.prototype.HasSubject() {
+		m.SetSubject(b.prototype.GetSubject())
+	}
+	if b.prototype.HasCurrentCount() {
+		m.SetCurrentCount(b.prototype.GetCurrentCount())
+	}
+	return m
+}
+
+// WithSubject configures the builder to set the Subject field to v,
+// then returns b.
+func (b *QueueCommandsOrphanedBuilder) WithSubject(v *QueueMessageTypeSubject) *QueueCommandsOrphanedBuilder {
+	b.prototype.SetSubject(v)
+	return b
+}
+
+// WithCurrentCount configures the builder to set the CurrentCount field to v,
+// then returns b.
+func (b *QueueCommandsOrphanedBuilder) WithCurrentCount(v uint64) *QueueCommandsOrphanedBuilder {
+	b.prototype.SetCurrentCount(v)
+	return b
+}
+
+type QueueDeadlinesOrphanedBuilder struct {
+	prototype QueueDeadlinesOrphaned
+}
+
+// NewQueueDeadlinesOrphanedBuilder returns a builder that constructs [QueueDeadlinesOrphaned] messages.
+func NewQueueDeadlinesOrphanedBuilder() *QueueDeadlinesOrphanedBuilder {
+	return &QueueDeadlinesOrphanedBuilder{}
+}
+
+// From configures the builder to use x as the prototype for new messages,
+// then returns b.
+//
+// It performs a shallow copy of x, such that any changes made via the builder
+// do not modify x. It does not make a copy of the field values themselves.
+func (b *QueueDeadlinesOrphanedBuilder) From(x *QueueDeadlinesOrphaned) *QueueDeadlinesOrphanedBuilder {
+	proto.Reset(&b.prototype)
+	if x.HasSubject() {
+		b.prototype.SetSubject(x.GetSubject())
+	}
+	if x.HasCurrentCount() {
+		b.prototype.SetCurrentCount(x.GetCurrentCount())
+	}
+	return b
+}
+
+// Build returns a new [QueueDeadlinesOrphaned] containing the values configured via the builder.
+//
+// Each call returns a new message, such that future changes to the builder do
+// not modify previously constructed messages.
+func (b *QueueDeadlinesOrphanedBuilder) Build() *QueueDeadlinesOrphaned {
+	m := &QueueDeadlinesOrphaned{}
+	if b.prototype.HasSubject() {
+		m.SetSubject(b.prototype.GetSubject())
+	}
+	if b.prototype.HasCurrentCount() {
+		m.SetCurrentCount(b.prototype.GetCurrentCount())
+	}
+	return m
+}
+
+// WithSubject configures the builder to set the Subject field to v,
+// then returns b.
+func (b *QueueDeadlinesOrphanedBuilder) WithSubject(v *QueueMessageTypeSubject) *QueueDeadlinesOrphanedBuilder {
+	b.prototype.SetSubject(v)
+	return b
+}
+
+// WithCurrentCount configures the builder to set the CurrentCount field to v,
+// then returns b.
+func (b *QueueDeadlinesOrphanedBuilder) WithCurrentCount(v uint64) *QueueDeadlinesOrphanedBuilder {
+	b.prototype.SetCurrentCount(v)
+	return b
+}
+
 type QueueCommandsRemovedBuilder struct {
 	prototype QueueCommandsRemoved
 }
@@ -821,6 +929,152 @@ func (x *QueueDeadlinesFailing) Format(f fmt.State, verb rune) {
 // AsString() and GoString() are called even when x is nil, since some message
 // types handle a nil receiver themselves. If either method panics, the panic is
 // formatted the same way the fmt package formats a panicking String() method.
+func (x *QueueCommandsOrphaned) Format(f fmt.State, verb rune) {
+	format := fmt.FormatString(f, verb)
+
+	if verb == 's' || verb == 'q' {
+		if s, ok := any(x).(interface {
+			AsString() string
+		}); ok {
+			result, ok := func() (result string, ok bool) {
+				defer func() {
+					if r := recover(); r != nil {
+						result = fmt.Sprintf("%%!%c(PANIC=AsString method: %v)", verb, r)
+					}
+				}()
+				return s.AsString(), true
+			}()
+			if ok {
+				fmt.Fprintf(f, format, result)
+			} else if x == nil {
+				fmt.Fprint(f, "<nil>")
+			} else {
+				fmt.Fprint(f, result)
+			}
+			return
+		}
+	}
+
+	if verb == 'v' && f.Flag('#') {
+		if s, ok := any(x).(interface {
+			GoString() string
+		}); ok {
+			result, ok := func() (result string, ok bool) {
+				defer func() {
+					if r := recover(); r != nil {
+						result = fmt.Sprintf("%%!%c(PANIC=GoString method: %v)", verb, r)
+					}
+				}()
+				return s.GoString(), true
+			}()
+			if ok {
+				fmt.Fprintf(f, fmt.FormatString(f, 's'), result)
+			} else if x == nil {
+				fmt.Fprint(f, "<nil>")
+			} else {
+				fmt.Fprint(f, result)
+			}
+			return
+		}
+	} else {
+		switch verb {
+		case 'v', 's', 'x', 'X', 'q':
+			fmt.Fprintf(f, format, x.String())
+			return
+		}
+	}
+
+	type realType = QueueCommandsOrphaned
+	type QueueCommandsOrphaned realType
+	fmt.Fprintf(f, format, (*QueueCommandsOrphaned)(x))
+}
+
+// Format formats x according to the given [fmt] verb.
+//
+// It implements [fmt.Formatter], taking precedence over the String() method
+// generated by the Protocol Buffers compiler.
+//
+// For the %s and %q verbs it uses the string returned by x.AsString() if x
+// provides such a method. For the %#v verb it uses the string returned by
+// x.GoString() if x provides such a method. Otherwise it formats x as though this
+// method were not defined.
+//
+// AsString() and GoString() are called even when x is nil, since some message
+// types handle a nil receiver themselves. If either method panics, the panic is
+// formatted the same way the fmt package formats a panicking String() method.
+func (x *QueueDeadlinesOrphaned) Format(f fmt.State, verb rune) {
+	format := fmt.FormatString(f, verb)
+
+	if verb == 's' || verb == 'q' {
+		if s, ok := any(x).(interface {
+			AsString() string
+		}); ok {
+			result, ok := func() (result string, ok bool) {
+				defer func() {
+					if r := recover(); r != nil {
+						result = fmt.Sprintf("%%!%c(PANIC=AsString method: %v)", verb, r)
+					}
+				}()
+				return s.AsString(), true
+			}()
+			if ok {
+				fmt.Fprintf(f, format, result)
+			} else if x == nil {
+				fmt.Fprint(f, "<nil>")
+			} else {
+				fmt.Fprint(f, result)
+			}
+			return
+		}
+	}
+
+	if verb == 'v' && f.Flag('#') {
+		if s, ok := any(x).(interface {
+			GoString() string
+		}); ok {
+			result, ok := func() (result string, ok bool) {
+				defer func() {
+					if r := recover(); r != nil {
+						result = fmt.Sprintf("%%!%c(PANIC=GoString method: %v)", verb, r)
+					}
+				}()
+				return s.GoString(), true
+			}()
+			if ok {
+				fmt.Fprintf(f, fmt.FormatString(f, 's'), result)
+			} else if x == nil {
+				fmt.Fprint(f, "<nil>")
+			} else {
+				fmt.Fprint(f, result)
+			}
+			return
+		}
+	} else {
+		switch verb {
+		case 'v', 's', 'x', 'X', 'q':
+			fmt.Fprintf(f, format, x.String())
+			return
+		}
+	}
+
+	type realType = QueueDeadlinesOrphaned
+	type QueueDeadlinesOrphaned realType
+	fmt.Fprintf(f, format, (*QueueDeadlinesOrphaned)(x))
+}
+
+// Format formats x according to the given [fmt] verb.
+//
+// It implements [fmt.Formatter], taking precedence over the String() method
+// generated by the Protocol Buffers compiler.
+//
+// For the %s and %q verbs it uses the string returned by x.AsString() if x
+// provides such a method. For the %#v verb it uses the string returned by
+// x.GoString() if x provides such a method. Otherwise it formats x as though this
+// method were not defined.
+//
+// AsString() and GoString() are called even when x is nil, since some message
+// types handle a nil receiver themselves. If either method panics, the panic is
+// formatted the same way the fmt package formats a panicking String() method.
 func (x *QueueCommandsRemoved) Format(f fmt.State, verb rune) {
 	format := fmt.FormatString(f, verb)
 
@@ -1104,6 +1358,38 @@ func (x *QueueDeadlinesFailing) MarshalBinary() ([]byte, error) {
 //
 // It allows [*QueueDeadlinesFailing] to implement [encoding.BinaryUnmarshaler].
 func (x *QueueDeadlinesFailing) UnmarshalBinary(data []byte) error {
+	return proto.Unmarshal(data, x)
+}
+
+// MarshalBinary returns the binary representation of the message, equivalent to
+// calling proto.Marshal(x).
+//
+// It allows [*QueueCommandsOrphaned] to implement [encoding.BinaryMarshaler].
+func (x *QueueCommandsOrphaned) MarshalBinary() ([]byte, error) {
+	return proto.Marshal(x)
+}
+
+// UnmarshalBinary populates x from its binary representation, equivalent to
+// calling proto.Unmarshal(data, x).
+//
+// It allows [*QueueCommandsOrphaned] to implement [encoding.BinaryUnmarshaler].
+func (x *QueueCommandsOrphaned) UnmarshalBinary(data []byte) error {
+	return proto.Unmarshal(data, x)
+}
+
+// MarshalBinary returns the binary representation of the message, equivalent to
+// calling proto.Marshal(x).
+//
+// It allows [*QueueDeadlinesOrphaned] to implement [encoding.BinaryMarshaler].
+func (x *QueueDeadlinesOrphaned) MarshalBinary() ([]byte, error) {
+	return proto.Marshal(x)
+}
+
+// UnmarshalBinary populates x from its binary representation, equivalent to
+// calling proto.Unmarshal(data, x).
+//
+// It allows [*QueueDeadlinesOrphaned] to implement [encoding.BinaryUnmarshaler].
+func (x *QueueDeadlinesOrphaned) UnmarshalBinary(data []byte) error {
 	return proto.Unmarshal(data, x)
 }
 

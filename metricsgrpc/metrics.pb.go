@@ -660,6 +660,15 @@ func (x *WatchMetricsResponse_Sample) GetQueueCommandsFailing() *QueueCommandsFa
 	return nil
 }
 
+func (x *WatchMetricsResponse_Sample) GetQueueCommandsOrphaned() *QueueCommandsOrphaned {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Metric.(*watchMetricsResponse_Sample_QueueCommandsOrphaned); ok {
+			return x.QueueCommandsOrphaned
+		}
+	}
+	return nil
+}
+
 func (x *WatchMetricsResponse_Sample) GetQueueCommandsReady() *QueueCommandsReady {
 	if x != nil {
 		if x, ok := x.xxx_hidden_Metric.(*watchMetricsResponse_Sample_QueueCommandsReady); ok {
@@ -682,6 +691,15 @@ func (x *WatchMetricsResponse_Sample) GetQueueDeadlinesFailing() *QueueDeadlines
 	if x != nil {
 		if x, ok := x.xxx_hidden_Metric.(*watchMetricsResponse_Sample_QueueDeadlinesFailing); ok {
 			return x.QueueDeadlinesFailing
+		}
+	}
+	return nil
+}
+
+func (x *WatchMetricsResponse_Sample) GetQueueDeadlinesOrphaned() *QueueDeadlinesOrphaned {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Metric.(*watchMetricsResponse_Sample_QueueDeadlinesOrphaned); ok {
+			return x.QueueDeadlinesOrphaned
 		}
 	}
 	return nil
@@ -865,6 +883,14 @@ func (x *WatchMetricsResponse_Sample) SetQueueCommandsFailing(v *QueueCommandsFa
 	x.xxx_hidden_Metric = &watchMetricsResponse_Sample_QueueCommandsFailing{v}
 }
 
+func (x *WatchMetricsResponse_Sample) SetQueueCommandsOrphaned(v *QueueCommandsOrphaned) {
+	if v == nil {
+		x.xxx_hidden_Metric = nil
+		return
+	}
+	x.xxx_hidden_Metric = &watchMetricsResponse_Sample_QueueCommandsOrphaned{v}
+}
+
 func (x *WatchMetricsResponse_Sample) SetQueueCommandsReady(v *QueueCommandsReady) {
 	if v == nil {
 		x.xxx_hidden_Metric = nil
@@ -887,6 +913,14 @@ func (x *WatchMetricsResponse_Sample) SetQueueDeadlinesFailing(v *QueueDeadlines
 		return
 	}
 	x.xxx_hidden_Metric = &watchMetricsResponse_Sample_QueueDeadlinesFailing{v}
+}
+
+func (x *WatchMetricsResponse_Sample) SetQueueDeadlinesOrphaned(v *QueueDeadlinesOrphaned) {
+	if v == nil {
+		x.xxx_hidden_Metric = nil
+		return
+	}
+	x.xxx_hidden_Metric = &watchMetricsResponse_Sample_QueueDeadlinesOrphaned{v}
 }
 
 func (x *WatchMetricsResponse_Sample) SetQueueDeadlinesReady(v *QueueDeadlinesReady) {
@@ -1064,6 +1098,14 @@ func (x *WatchMetricsResponse_Sample) HasQueueCommandsFailing() bool {
 	return ok
 }
 
+func (x *WatchMetricsResponse_Sample) HasQueueCommandsOrphaned() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Metric.(*watchMetricsResponse_Sample_QueueCommandsOrphaned)
+	return ok
+}
+
 func (x *WatchMetricsResponse_Sample) HasQueueCommandsReady() bool {
 	if x == nil {
 		return false
@@ -1085,6 +1127,14 @@ func (x *WatchMetricsResponse_Sample) HasQueueDeadlinesFailing() bool {
 		return false
 	}
 	_, ok := x.xxx_hidden_Metric.(*watchMetricsResponse_Sample_QueueDeadlinesFailing)
+	return ok
+}
+
+func (x *WatchMetricsResponse_Sample) HasQueueDeadlinesOrphaned() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Metric.(*watchMetricsResponse_Sample_QueueDeadlinesOrphaned)
 	return ok
 }
 
@@ -1224,6 +1274,12 @@ func (x *WatchMetricsResponse_Sample) ClearQueueCommandsFailing() {
 	}
 }
 
+func (x *WatchMetricsResponse_Sample) ClearQueueCommandsOrphaned() {
+	if _, ok := x.xxx_hidden_Metric.(*watchMetricsResponse_Sample_QueueCommandsOrphaned); ok {
+		x.xxx_hidden_Metric = nil
+	}
+}
+
 func (x *WatchMetricsResponse_Sample) ClearQueueCommandsReady() {
 	if _, ok := x.xxx_hidden_Metric.(*watchMetricsResponse_Sample_QueueCommandsReady); ok {
 		x.xxx_hidden_Metric = nil
@@ -1238,6 +1294,12 @@ func (x *WatchMetricsResponse_Sample) ClearQueueCommandsRemoved() {
 
 func (x *WatchMetricsResponse_Sample) ClearQueueDeadlinesFailing() {
 	if _, ok := x.xxx_hidden_Metric.(*watchMetricsResponse_Sample_QueueDeadlinesFailing); ok {
+		x.xxx_hidden_Metric = nil
+	}
+}
+
+func (x *WatchMetricsResponse_Sample) ClearQueueDeadlinesOrphaned() {
+	if _, ok := x.xxx_hidden_Metric.(*watchMetricsResponse_Sample_QueueDeadlinesOrphaned); ok {
 		x.xxx_hidden_Metric = nil
 	}
 }
@@ -1279,12 +1341,14 @@ const WatchMetricsResponse_Sample_HandlerEventsRecorded_case case_WatchMetricsRe
 const WatchMetricsResponse_Sample_ProcessInstanceQueueBindings_case case_WatchMetricsResponse_Sample_Metric = 17
 const WatchMetricsResponse_Sample_ProcessInstancesEnded_case case_WatchMetricsResponse_Sample_Metric = 18
 const WatchMetricsResponse_Sample_QueueCommandsFailing_case case_WatchMetricsResponse_Sample_Metric = 19
-const WatchMetricsResponse_Sample_QueueCommandsReady_case case_WatchMetricsResponse_Sample_Metric = 20
-const WatchMetricsResponse_Sample_QueueCommandsRemoved_case case_WatchMetricsResponse_Sample_Metric = 21
-const WatchMetricsResponse_Sample_QueueDeadlinesFailing_case case_WatchMetricsResponse_Sample_Metric = 22
-const WatchMetricsResponse_Sample_QueueDeadlinesReady_case case_WatchMetricsResponse_Sample_Metric = 23
-const WatchMetricsResponse_Sample_QueueDeadlinesRemoved_case case_WatchMetricsResponse_Sample_Metric = 24
-const WatchMetricsResponse_Sample_QueueDeadlinesScheduled_case case_WatchMetricsResponse_Sample_Metric = 25
+const WatchMetricsResponse_Sample_QueueCommandsOrphaned_case case_WatchMetricsResponse_Sample_Metric = 20
+const WatchMetricsResponse_Sample_QueueCommandsReady_case case_WatchMetricsResponse_Sample_Metric = 21
+const WatchMetricsResponse_Sample_QueueCommandsRemoved_case case_WatchMetricsResponse_Sample_Metric = 22
+const WatchMetricsResponse_Sample_QueueDeadlinesFailing_case case_WatchMetricsResponse_Sample_Metric = 23
+const WatchMetricsResponse_Sample_QueueDeadlinesOrphaned_case case_WatchMetricsResponse_Sample_Metric = 24
+const WatchMetricsResponse_Sample_QueueDeadlinesReady_case case_WatchMetricsResponse_Sample_Metric = 25
+const WatchMetricsResponse_Sample_QueueDeadlinesRemoved_case case_WatchMetricsResponse_Sample_Metric = 26
+const WatchMetricsResponse_Sample_QueueDeadlinesScheduled_case case_WatchMetricsResponse_Sample_Metric = 27
 
 func (x *WatchMetricsResponse_Sample) WhichMetric() case_WatchMetricsResponse_Sample_Metric {
 	if x == nil {
@@ -1327,12 +1391,16 @@ func (x *WatchMetricsResponse_Sample) WhichMetric() case_WatchMetricsResponse_Sa
 		return WatchMetricsResponse_Sample_ProcessInstancesEnded_case
 	case *watchMetricsResponse_Sample_QueueCommandsFailing:
 		return WatchMetricsResponse_Sample_QueueCommandsFailing_case
+	case *watchMetricsResponse_Sample_QueueCommandsOrphaned:
+		return WatchMetricsResponse_Sample_QueueCommandsOrphaned_case
 	case *watchMetricsResponse_Sample_QueueCommandsReady:
 		return WatchMetricsResponse_Sample_QueueCommandsReady_case
 	case *watchMetricsResponse_Sample_QueueCommandsRemoved:
 		return WatchMetricsResponse_Sample_QueueCommandsRemoved_case
 	case *watchMetricsResponse_Sample_QueueDeadlinesFailing:
 		return WatchMetricsResponse_Sample_QueueDeadlinesFailing_case
+	case *watchMetricsResponse_Sample_QueueDeadlinesOrphaned:
+		return WatchMetricsResponse_Sample_QueueDeadlinesOrphaned_case
 	case *watchMetricsResponse_Sample_QueueDeadlinesReady:
 		return WatchMetricsResponse_Sample_QueueDeadlinesReady_case
 	case *watchMetricsResponse_Sample_QueueDeadlinesRemoved:
@@ -1388,9 +1456,11 @@ type WatchMetricsResponse_Sample_builder struct {
 	ProcessInstanceQueueBindings         *ProcessInstanceQueueBindings
 	ProcessInstancesEnded                *ProcessInstancesEnded
 	QueueCommandsFailing                 *QueueCommandsFailing
+	QueueCommandsOrphaned                *QueueCommandsOrphaned
 	QueueCommandsReady                   *QueueCommandsReady
 	QueueCommandsRemoved                 *QueueCommandsRemoved
 	QueueDeadlinesFailing                *QueueDeadlinesFailing
+	QueueDeadlinesOrphaned               *QueueDeadlinesOrphaned
 	QueueDeadlinesReady                  *QueueDeadlinesReady
 	QueueDeadlinesRemoved                *QueueDeadlinesRemoved
 	QueueDeadlinesScheduled              *QueueDeadlinesScheduled
@@ -1456,6 +1526,9 @@ func (b0 WatchMetricsResponse_Sample_builder) Build() *WatchMetricsResponse_Samp
 	if b.QueueCommandsFailing != nil {
 		x.xxx_hidden_Metric = &watchMetricsResponse_Sample_QueueCommandsFailing{b.QueueCommandsFailing}
 	}
+	if b.QueueCommandsOrphaned != nil {
+		x.xxx_hidden_Metric = &watchMetricsResponse_Sample_QueueCommandsOrphaned{b.QueueCommandsOrphaned}
+	}
 	if b.QueueCommandsReady != nil {
 		x.xxx_hidden_Metric = &watchMetricsResponse_Sample_QueueCommandsReady{b.QueueCommandsReady}
 	}
@@ -1464,6 +1537,9 @@ func (b0 WatchMetricsResponse_Sample_builder) Build() *WatchMetricsResponse_Samp
 	}
 	if b.QueueDeadlinesFailing != nil {
 		x.xxx_hidden_Metric = &watchMetricsResponse_Sample_QueueDeadlinesFailing{b.QueueDeadlinesFailing}
+	}
+	if b.QueueDeadlinesOrphaned != nil {
+		x.xxx_hidden_Metric = &watchMetricsResponse_Sample_QueueDeadlinesOrphaned{b.QueueDeadlinesOrphaned}
 	}
 	if b.QueueDeadlinesReady != nil {
 		x.xxx_hidden_Metric = &watchMetricsResponse_Sample_QueueDeadlinesReady{b.QueueDeadlinesReady}
@@ -1563,28 +1639,36 @@ type watchMetricsResponse_Sample_QueueCommandsFailing struct {
 	QueueCommandsFailing *QueueCommandsFailing `protobuf:"bytes,19,opt,name=queue_commands_failing,json=queueCommandsFailing,oneof"`
 }
 
+type watchMetricsResponse_Sample_QueueCommandsOrphaned struct {
+	QueueCommandsOrphaned *QueueCommandsOrphaned `protobuf:"bytes,20,opt,name=queue_commands_orphaned,json=queueCommandsOrphaned,oneof"`
+}
+
 type watchMetricsResponse_Sample_QueueCommandsReady struct {
-	QueueCommandsReady *QueueCommandsReady `protobuf:"bytes,20,opt,name=queue_commands_ready,json=queueCommandsReady,oneof"`
+	QueueCommandsReady *QueueCommandsReady `protobuf:"bytes,21,opt,name=queue_commands_ready,json=queueCommandsReady,oneof"`
 }
 
 type watchMetricsResponse_Sample_QueueCommandsRemoved struct {
-	QueueCommandsRemoved *QueueCommandsRemoved `protobuf:"bytes,21,opt,name=queue_commands_removed,json=queueCommandsRemoved,oneof"`
+	QueueCommandsRemoved *QueueCommandsRemoved `protobuf:"bytes,22,opt,name=queue_commands_removed,json=queueCommandsRemoved,oneof"`
 }
 
 type watchMetricsResponse_Sample_QueueDeadlinesFailing struct {
-	QueueDeadlinesFailing *QueueDeadlinesFailing `protobuf:"bytes,22,opt,name=queue_deadlines_failing,json=queueDeadlinesFailing,oneof"`
+	QueueDeadlinesFailing *QueueDeadlinesFailing `protobuf:"bytes,23,opt,name=queue_deadlines_failing,json=queueDeadlinesFailing,oneof"`
+}
+
+type watchMetricsResponse_Sample_QueueDeadlinesOrphaned struct {
+	QueueDeadlinesOrphaned *QueueDeadlinesOrphaned `protobuf:"bytes,24,opt,name=queue_deadlines_orphaned,json=queueDeadlinesOrphaned,oneof"`
 }
 
 type watchMetricsResponse_Sample_QueueDeadlinesReady struct {
-	QueueDeadlinesReady *QueueDeadlinesReady `protobuf:"bytes,23,opt,name=queue_deadlines_ready,json=queueDeadlinesReady,oneof"`
+	QueueDeadlinesReady *QueueDeadlinesReady `protobuf:"bytes,25,opt,name=queue_deadlines_ready,json=queueDeadlinesReady,oneof"`
 }
 
 type watchMetricsResponse_Sample_QueueDeadlinesRemoved struct {
-	QueueDeadlinesRemoved *QueueDeadlinesRemoved `protobuf:"bytes,24,opt,name=queue_deadlines_removed,json=queueDeadlinesRemoved,oneof"`
+	QueueDeadlinesRemoved *QueueDeadlinesRemoved `protobuf:"bytes,26,opt,name=queue_deadlines_removed,json=queueDeadlinesRemoved,oneof"`
 }
 
 type watchMetricsResponse_Sample_QueueDeadlinesScheduled struct {
-	QueueDeadlinesScheduled *QueueDeadlinesScheduled `protobuf:"bytes,25,opt,name=queue_deadlines_scheduled,json=queueDeadlinesScheduled,oneof"`
+	QueueDeadlinesScheduled *QueueDeadlinesScheduled `protobuf:"bytes,27,opt,name=queue_deadlines_scheduled,json=queueDeadlinesScheduled,oneof"`
 }
 
 func (*watchMetricsResponse_Sample_AggregateInstanceEventStreamBindings) isWatchMetricsResponse_Sample_Metric() {
@@ -1627,11 +1711,15 @@ func (*watchMetricsResponse_Sample_ProcessInstancesEnded) isWatchMetricsResponse
 
 func (*watchMetricsResponse_Sample_QueueCommandsFailing) isWatchMetricsResponse_Sample_Metric() {}
 
+func (*watchMetricsResponse_Sample_QueueCommandsOrphaned) isWatchMetricsResponse_Sample_Metric() {}
+
 func (*watchMetricsResponse_Sample_QueueCommandsReady) isWatchMetricsResponse_Sample_Metric() {}
 
 func (*watchMetricsResponse_Sample_QueueCommandsRemoved) isWatchMetricsResponse_Sample_Metric() {}
 
 func (*watchMetricsResponse_Sample_QueueDeadlinesFailing) isWatchMetricsResponse_Sample_Metric() {}
+
+func (*watchMetricsResponse_Sample_QueueDeadlinesOrphaned) isWatchMetricsResponse_Sample_Metric() {}
 
 func (*watchMetricsResponse_Sample_QueueDeadlinesReady) isWatchMetricsResponse_Sample_Metric() {}
 
@@ -1645,7 +1733,7 @@ const file_github_com_dogmatiq_protobuf_metricsgrpc_metrics_proto_rawDesc = "" +
 	"\n" +
 	"6github.com/dogmatiq/protobuf/metricsgrpc/metrics.proto\x12\x16dogma.metrics.v1alpha1\x1a2github.com/dogmatiq/protobuf/configpb/config.proto\x1aAgithub.com/dogmatiq/protobuf/metricsgrpc/sample_eventstream.proto\x1a=github.com/dogmatiq/protobuf/metricsgrpc/sample_handler.proto\x1a;github.com/dogmatiq/protobuf/metricsgrpc/sample_queue.proto\x1a.github.com/dogmatiq/protobuf/uuidpb/uuid.proto\"\x19\n" +
 	"\x17WatchNodeMetricsRequest\"\x1c\n" +
-	"\x1aWatchClusterMetricsRequest\"\x93\x18\n" +
+	"\x1aWatchClusterMetricsRequest\"\xe8\x19\n" +
 	"\x14WatchMetricsResponse\x12S\n" +
 	"\bpreamble\x18\x01 \x01(\v25.dogma.metrics.v1alpha1.WatchMetricsResponse.PreambleH\x00R\bpreamble\x12M\n" +
 	"\x06sample\x18\x02 \x01(\v23.dogma.metrics.v1alpha1.WatchMetricsResponse.SampleH\x00R\x06sample\x1a\xde\x01\n" +
@@ -1654,7 +1742,7 @@ const file_github_com_dogmatiq_protobuf_metricsgrpc_metrics_proto_rawDesc = "" +
 	"\n" +
 	"cluster_id\x18\x02 \x01(\v2\x17.dogma.protobuf.v1.UUIDR\tclusterId\x12D\n" +
 	"\vapplication\x18\x03 \x01(\v2\".dogma.config.v1alpha1.ApplicationR\vapplication\x12+\n" +
-	"\x11supported_metrics\x18\x04 \x03(\tR\x10supportedMetrics\x1a\xea\x14\n" +
+	"\x11supported_metrics\x18\x04 \x03(\tR\x10supportedMetrics\x1a\xbf\x16\n" +
 	"\x06Sample\x12!\n" +
 	"\brevision\x18\x01 \x01(\fB\x05\xaa\x01\x02\b\x02R\brevision\x12\x96\x01\n" +
 	"(aggregate_instance_event_stream_bindings\x18\x02 \x01(\v2<.dogma.metrics.v1alpha1.AggregateInstanceEventStreamBindingsH\x00R$aggregateInstanceEventStreamBindings\x12[\n" +
@@ -1675,13 +1763,15 @@ const file_github_com_dogmatiq_protobuf_metricsgrpc_metrics_proto_rawDesc = "" +
 	"\x17handler_events_recorded\x18\x10 \x01(\v2-.dogma.metrics.v1alpha1.HandlerEventsRecordedH\x00R\x15handlerEventsRecorded\x12}\n" +
 	"\x1fprocess_instance_queue_bindings\x18\x11 \x01(\v24.dogma.metrics.v1alpha1.ProcessInstanceQueueBindingsH\x00R\x1cprocessInstanceQueueBindings\x12g\n" +
 	"\x17process_instances_ended\x18\x12 \x01(\v2-.dogma.metrics.v1alpha1.ProcessInstancesEndedH\x00R\x15processInstancesEnded\x12d\n" +
-	"\x16queue_commands_failing\x18\x13 \x01(\v2,.dogma.metrics.v1alpha1.QueueCommandsFailingH\x00R\x14queueCommandsFailing\x12^\n" +
-	"\x14queue_commands_ready\x18\x14 \x01(\v2*.dogma.metrics.v1alpha1.QueueCommandsReadyH\x00R\x12queueCommandsReady\x12d\n" +
-	"\x16queue_commands_removed\x18\x15 \x01(\v2,.dogma.metrics.v1alpha1.QueueCommandsRemovedH\x00R\x14queueCommandsRemoved\x12g\n" +
-	"\x17queue_deadlines_failing\x18\x16 \x01(\v2-.dogma.metrics.v1alpha1.QueueDeadlinesFailingH\x00R\x15queueDeadlinesFailing\x12a\n" +
-	"\x15queue_deadlines_ready\x18\x17 \x01(\v2+.dogma.metrics.v1alpha1.QueueDeadlinesReadyH\x00R\x13queueDeadlinesReady\x12g\n" +
-	"\x17queue_deadlines_removed\x18\x18 \x01(\v2-.dogma.metrics.v1alpha1.QueueDeadlinesRemovedH\x00R\x15queueDeadlinesRemoved\x12m\n" +
-	"\x19queue_deadlines_scheduled\x18\x19 \x01(\v2/.dogma.metrics.v1alpha1.QueueDeadlinesScheduledH\x00R\x17queueDeadlinesScheduledB\b\n" +
+	"\x16queue_commands_failing\x18\x13 \x01(\v2,.dogma.metrics.v1alpha1.QueueCommandsFailingH\x00R\x14queueCommandsFailing\x12g\n" +
+	"\x17queue_commands_orphaned\x18\x14 \x01(\v2-.dogma.metrics.v1alpha1.QueueCommandsOrphanedH\x00R\x15queueCommandsOrphaned\x12^\n" +
+	"\x14queue_commands_ready\x18\x15 \x01(\v2*.dogma.metrics.v1alpha1.QueueCommandsReadyH\x00R\x12queueCommandsReady\x12d\n" +
+	"\x16queue_commands_removed\x18\x16 \x01(\v2,.dogma.metrics.v1alpha1.QueueCommandsRemovedH\x00R\x14queueCommandsRemoved\x12g\n" +
+	"\x17queue_deadlines_failing\x18\x17 \x01(\v2-.dogma.metrics.v1alpha1.QueueDeadlinesFailingH\x00R\x15queueDeadlinesFailing\x12j\n" +
+	"\x18queue_deadlines_orphaned\x18\x18 \x01(\v2..dogma.metrics.v1alpha1.QueueDeadlinesOrphanedH\x00R\x16queueDeadlinesOrphaned\x12a\n" +
+	"\x15queue_deadlines_ready\x18\x19 \x01(\v2+.dogma.metrics.v1alpha1.QueueDeadlinesReadyH\x00R\x13queueDeadlinesReady\x12g\n" +
+	"\x17queue_deadlines_removed\x18\x1a \x01(\v2-.dogma.metrics.v1alpha1.QueueDeadlinesRemovedH\x00R\x15queueDeadlinesRemoved\x12m\n" +
+	"\x19queue_deadlines_scheduled\x18\x1b \x01(\v2/.dogma.metrics.v1alpha1.QueueDeadlinesScheduledH\x00R\x17queueDeadlinesScheduledB\b\n" +
 	"\x06metricB\t\n" +
 	"\apayload2\xfc\x01\n" +
 	"\n" +
@@ -1716,12 +1806,14 @@ var file_github_com_dogmatiq_protobuf_metricsgrpc_metrics_proto_goTypes = []any{
 	(*ProcessInstanceQueueBindings)(nil),         // 22: dogma.metrics.v1alpha1.ProcessInstanceQueueBindings
 	(*ProcessInstancesEnded)(nil),                // 23: dogma.metrics.v1alpha1.ProcessInstancesEnded
 	(*QueueCommandsFailing)(nil),                 // 24: dogma.metrics.v1alpha1.QueueCommandsFailing
-	(*QueueCommandsReady)(nil),                   // 25: dogma.metrics.v1alpha1.QueueCommandsReady
-	(*QueueCommandsRemoved)(nil),                 // 26: dogma.metrics.v1alpha1.QueueCommandsRemoved
-	(*QueueDeadlinesFailing)(nil),                // 27: dogma.metrics.v1alpha1.QueueDeadlinesFailing
-	(*QueueDeadlinesReady)(nil),                  // 28: dogma.metrics.v1alpha1.QueueDeadlinesReady
-	(*QueueDeadlinesRemoved)(nil),                // 29: dogma.metrics.v1alpha1.QueueDeadlinesRemoved
-	(*QueueDeadlinesScheduled)(nil),              // 30: dogma.metrics.v1alpha1.QueueDeadlinesScheduled
+	(*QueueCommandsOrphaned)(nil),                // 25: dogma.metrics.v1alpha1.QueueCommandsOrphaned
+	(*QueueCommandsReady)(nil),                   // 26: dogma.metrics.v1alpha1.QueueCommandsReady
+	(*QueueCommandsRemoved)(nil),                 // 27: dogma.metrics.v1alpha1.QueueCommandsRemoved
+	(*QueueDeadlinesFailing)(nil),                // 28: dogma.metrics.v1alpha1.QueueDeadlinesFailing
+	(*QueueDeadlinesOrphaned)(nil),               // 29: dogma.metrics.v1alpha1.QueueDeadlinesOrphaned
+	(*QueueDeadlinesReady)(nil),                  // 30: dogma.metrics.v1alpha1.QueueDeadlinesReady
+	(*QueueDeadlinesRemoved)(nil),                // 31: dogma.metrics.v1alpha1.QueueDeadlinesRemoved
+	(*QueueDeadlinesScheduled)(nil),              // 32: dogma.metrics.v1alpha1.QueueDeadlinesScheduled
 }
 var file_github_com_dogmatiq_protobuf_metricsgrpc_metrics_proto_depIdxs = []int32{
 	3,  // 0: dogma.metrics.v1alpha1.WatchMetricsResponse.preamble:type_name -> dogma.metrics.v1alpha1.WatchMetricsResponse.Preamble
@@ -1747,21 +1839,23 @@ var file_github_com_dogmatiq_protobuf_metricsgrpc_metrics_proto_depIdxs = []int3
 	22, // 20: dogma.metrics.v1alpha1.WatchMetricsResponse.Sample.process_instance_queue_bindings:type_name -> dogma.metrics.v1alpha1.ProcessInstanceQueueBindings
 	23, // 21: dogma.metrics.v1alpha1.WatchMetricsResponse.Sample.process_instances_ended:type_name -> dogma.metrics.v1alpha1.ProcessInstancesEnded
 	24, // 22: dogma.metrics.v1alpha1.WatchMetricsResponse.Sample.queue_commands_failing:type_name -> dogma.metrics.v1alpha1.QueueCommandsFailing
-	25, // 23: dogma.metrics.v1alpha1.WatchMetricsResponse.Sample.queue_commands_ready:type_name -> dogma.metrics.v1alpha1.QueueCommandsReady
-	26, // 24: dogma.metrics.v1alpha1.WatchMetricsResponse.Sample.queue_commands_removed:type_name -> dogma.metrics.v1alpha1.QueueCommandsRemoved
-	27, // 25: dogma.metrics.v1alpha1.WatchMetricsResponse.Sample.queue_deadlines_failing:type_name -> dogma.metrics.v1alpha1.QueueDeadlinesFailing
-	28, // 26: dogma.metrics.v1alpha1.WatchMetricsResponse.Sample.queue_deadlines_ready:type_name -> dogma.metrics.v1alpha1.QueueDeadlinesReady
-	29, // 27: dogma.metrics.v1alpha1.WatchMetricsResponse.Sample.queue_deadlines_removed:type_name -> dogma.metrics.v1alpha1.QueueDeadlinesRemoved
-	30, // 28: dogma.metrics.v1alpha1.WatchMetricsResponse.Sample.queue_deadlines_scheduled:type_name -> dogma.metrics.v1alpha1.QueueDeadlinesScheduled
-	0,  // 29: dogma.metrics.v1alpha1.MetricsAPI.WatchNodeMetrics:input_type -> dogma.metrics.v1alpha1.WatchNodeMetricsRequest
-	1,  // 30: dogma.metrics.v1alpha1.MetricsAPI.WatchClusterMetrics:input_type -> dogma.metrics.v1alpha1.WatchClusterMetricsRequest
-	2,  // 31: dogma.metrics.v1alpha1.MetricsAPI.WatchNodeMetrics:output_type -> dogma.metrics.v1alpha1.WatchMetricsResponse
-	2,  // 32: dogma.metrics.v1alpha1.MetricsAPI.WatchClusterMetrics:output_type -> dogma.metrics.v1alpha1.WatchMetricsResponse
-	31, // [31:33] is the sub-list for method output_type
-	29, // [29:31] is the sub-list for method input_type
-	29, // [29:29] is the sub-list for extension type_name
-	29, // [29:29] is the sub-list for extension extendee
-	0,  // [0:29] is the sub-list for field type_name
+	25, // 23: dogma.metrics.v1alpha1.WatchMetricsResponse.Sample.queue_commands_orphaned:type_name -> dogma.metrics.v1alpha1.QueueCommandsOrphaned
+	26, // 24: dogma.metrics.v1alpha1.WatchMetricsResponse.Sample.queue_commands_ready:type_name -> dogma.metrics.v1alpha1.QueueCommandsReady
+	27, // 25: dogma.metrics.v1alpha1.WatchMetricsResponse.Sample.queue_commands_removed:type_name -> dogma.metrics.v1alpha1.QueueCommandsRemoved
+	28, // 26: dogma.metrics.v1alpha1.WatchMetricsResponse.Sample.queue_deadlines_failing:type_name -> dogma.metrics.v1alpha1.QueueDeadlinesFailing
+	29, // 27: dogma.metrics.v1alpha1.WatchMetricsResponse.Sample.queue_deadlines_orphaned:type_name -> dogma.metrics.v1alpha1.QueueDeadlinesOrphaned
+	30, // 28: dogma.metrics.v1alpha1.WatchMetricsResponse.Sample.queue_deadlines_ready:type_name -> dogma.metrics.v1alpha1.QueueDeadlinesReady
+	31, // 29: dogma.metrics.v1alpha1.WatchMetricsResponse.Sample.queue_deadlines_removed:type_name -> dogma.metrics.v1alpha1.QueueDeadlinesRemoved
+	32, // 30: dogma.metrics.v1alpha1.WatchMetricsResponse.Sample.queue_deadlines_scheduled:type_name -> dogma.metrics.v1alpha1.QueueDeadlinesScheduled
+	0,  // 31: dogma.metrics.v1alpha1.MetricsAPI.WatchNodeMetrics:input_type -> dogma.metrics.v1alpha1.WatchNodeMetricsRequest
+	1,  // 32: dogma.metrics.v1alpha1.MetricsAPI.WatchClusterMetrics:input_type -> dogma.metrics.v1alpha1.WatchClusterMetricsRequest
+	2,  // 33: dogma.metrics.v1alpha1.MetricsAPI.WatchNodeMetrics:output_type -> dogma.metrics.v1alpha1.WatchMetricsResponse
+	2,  // 34: dogma.metrics.v1alpha1.MetricsAPI.WatchClusterMetrics:output_type -> dogma.metrics.v1alpha1.WatchMetricsResponse
+	33, // [33:35] is the sub-list for method output_type
+	31, // [31:33] is the sub-list for method input_type
+	31, // [31:31] is the sub-list for extension type_name
+	31, // [31:31] is the sub-list for extension extendee
+	0,  // [0:31] is the sub-list for field type_name
 }
 
 func init() { file_github_com_dogmatiq_protobuf_metricsgrpc_metrics_proto_init() }
@@ -1795,9 +1889,11 @@ func file_github_com_dogmatiq_protobuf_metricsgrpc_metrics_proto_init() {
 		(*watchMetricsResponse_Sample_ProcessInstanceQueueBindings)(nil),
 		(*watchMetricsResponse_Sample_ProcessInstancesEnded)(nil),
 		(*watchMetricsResponse_Sample_QueueCommandsFailing)(nil),
+		(*watchMetricsResponse_Sample_QueueCommandsOrphaned)(nil),
 		(*watchMetricsResponse_Sample_QueueCommandsReady)(nil),
 		(*watchMetricsResponse_Sample_QueueCommandsRemoved)(nil),
 		(*watchMetricsResponse_Sample_QueueDeadlinesFailing)(nil),
+		(*watchMetricsResponse_Sample_QueueDeadlinesOrphaned)(nil),
 		(*watchMetricsResponse_Sample_QueueDeadlinesReady)(nil),
 		(*watchMetricsResponse_Sample_QueueDeadlinesRemoved)(nil),
 		(*watchMetricsResponse_Sample_QueueDeadlinesScheduled)(nil),

@@ -4,7 +4,7 @@
 
 import type { GenFile, GenMessage } from "@bufbuild/protobuf/codegenv2";
 import { fileDesc, messageDesc } from "@bufbuild/protobuf/codegenv2";
-import type { HandlerQueueSubject, QueueSubject } from "./subject_pb.js";
+import type { HandlerQueueSubject, QueueMessageTypeSubject, QueueSubject } from "./subject_pb.js";
 import { file_github_com_dogmatiq_protobuf_metricsgrpc_subject } from "./subject_pb.js";
 import type { Message } from "@bufbuild/protobuf";
 
@@ -12,16 +12,13 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file github.com/dogmatiq/protobuf/metricsgrpc/sample_queue.proto.
  */
 export const file_github_com_dogmatiq_protobuf_metricsgrpc_sample_queue: GenFile = /*@__PURE__*/
-  fileDesc("CjtnaXRodWIuY29tL2RvZ21hdGlxL3Byb3RvYnVmL21ldHJpY3NncnBjL3NhbXBsZV9xdWV1ZS5wcm90bxIWZG9nbWEubWV0cmljcy52MWFscGhhMSJuChdRdWV1ZURlYWRsaW5lc1NjaGVkdWxlZBI1CgdzdWJqZWN0GAEgASgLMiQuZG9nbWEubWV0cmljcy52MWFscGhhMS5RdWV1ZVN1YmplY3QSHAoNY3VycmVudF9jb3VudBgCIAEoBEIFqgECCAEiaQoSUXVldWVDb21tYW5kc1JlYWR5EjUKB3N1YmplY3QYASABKAsyJC5kb2dtYS5tZXRyaWNzLnYxYWxwaGExLlF1ZXVlU3ViamVjdBIcCg1jdXJyZW50X2NvdW50GAIgASgEQgWqAQIIASJqChNRdWV1ZURlYWRsaW5lc1JlYWR5EjUKB3N1YmplY3QYASABKAsyJC5kb2dtYS5tZXRyaWNzLnYxYWxwaGExLlF1ZXVlU3ViamVjdBIcCg1jdXJyZW50X2NvdW50GAIgASgEQgWqAQIIASJrChRRdWV1ZUNvbW1hbmRzRmFpbGluZxI1CgdzdWJqZWN0GAEgASgLMiQuZG9nbWEubWV0cmljcy52MWFscGhhMS5RdWV1ZVN1YmplY3QSHAoNY3VycmVudF9jb3VudBgCIAEoBEIFqgECCAEibAoVUXVldWVEZWFkbGluZXNGYWlsaW5nEjUKB3N1YmplY3QYASABKAsyJC5kb2dtYS5tZXRyaWNzLnYxYWxwaGExLlF1ZXVlU3ViamVjdBIcCg1jdXJyZW50X2NvdW50GAIgASgEQgWqAQIIASJuChRRdWV1ZUNvbW1hbmRzUmVtb3ZlZBI1CgdzdWJqZWN0GAEgASgLMiQuZG9nbWEubWV0cmljcy52MWFscGhhMS5RdWV1ZVN1YmplY3QSHwoQY3VtdWxhdGl2ZV9jb3VudBgCIAEoBEIFqgECCAEibwoVUXVldWVEZWFkbGluZXNSZW1vdmVkEjUKB3N1YmplY3QYASABKAsyJC5kb2dtYS5tZXRyaWNzLnYxYWxwaGExLlF1ZXVlU3ViamVjdBIfChBjdW11bGF0aXZlX2NvdW50GAIgASgEQgWqAQIIASJ6ChxQcm9jZXNzSW5zdGFuY2VRdWV1ZUJpbmRpbmdzEjwKB3N1YmplY3QYASABKAsyKy5kb2dtYS5tZXRyaWNzLnYxYWxwaGExLkhhbmRsZXJRdWV1ZVN1YmplY3QSHAoNY3VycmVudF9jb3VudBgCIAEoBEIFqgECCAFCKlooZ2l0aHViLmNvbS9kb2dtYXRpcS9wcm90b2J1Zi9tZXRyaWNzZ3JwY2IIZWRpdGlvbnNw6Qc", [file_github_com_dogmatiq_protobuf_metricsgrpc_subject]);
+  fileDesc("CjtnaXRodWIuY29tL2RvZ21hdGlxL3Byb3RvYnVmL21ldHJpY3NncnBjL3NhbXBsZV9xdWV1ZS5wcm90bxIWZG9nbWEubWV0cmljcy52MWFscGhhMSJuChdRdWV1ZURlYWRsaW5lc1NjaGVkdWxlZBI1CgdzdWJqZWN0GAEgASgLMiQuZG9nbWEubWV0cmljcy52MWFscGhhMS5RdWV1ZVN1YmplY3QSHAoNY3VycmVudF9jb3VudBgCIAEoBEIFqgECCAEiaQoSUXVldWVDb21tYW5kc1JlYWR5EjUKB3N1YmplY3QYASABKAsyJC5kb2dtYS5tZXRyaWNzLnYxYWxwaGExLlF1ZXVlU3ViamVjdBIcCg1jdXJyZW50X2NvdW50GAIgASgEQgWqAQIIASJqChNRdWV1ZURlYWRsaW5lc1JlYWR5EjUKB3N1YmplY3QYASABKAsyJC5kb2dtYS5tZXRyaWNzLnYxYWxwaGExLlF1ZXVlU3ViamVjdBIcCg1jdXJyZW50X2NvdW50GAIgASgEQgWqAQIIASJrChRRdWV1ZUNvbW1hbmRzRmFpbGluZxI1CgdzdWJqZWN0GAEgASgLMiQuZG9nbWEubWV0cmljcy52MWFscGhhMS5RdWV1ZVN1YmplY3QSHAoNY3VycmVudF9jb3VudBgCIAEoBEIFqgECCAEibAoVUXVldWVEZWFkbGluZXNGYWlsaW5nEjUKB3N1YmplY3QYASABKAsyJC5kb2dtYS5tZXRyaWNzLnYxYWxwaGExLlF1ZXVlU3ViamVjdBIcCg1jdXJyZW50X2NvdW50GAIgASgEQgWqAQIIASJ3ChVRdWV1ZUNvbW1hbmRzT3JwaGFuZWQSQAoHc3ViamVjdBgBIAEoCzIvLmRvZ21hLm1ldHJpY3MudjFhbHBoYTEuUXVldWVNZXNzYWdlVHlwZVN1YmplY3QSHAoNY3VycmVudF9jb3VudBgCIAEoBEIFqgECCAEieAoWUXVldWVEZWFkbGluZXNPcnBoYW5lZBJACgdzdWJqZWN0GAEgASgLMi8uZG9nbWEubWV0cmljcy52MWFscGhhMS5RdWV1ZU1lc3NhZ2VUeXBlU3ViamVjdBIcCg1jdXJyZW50X2NvdW50GAIgASgEQgWqAQIIASJuChRRdWV1ZUNvbW1hbmRzUmVtb3ZlZBI1CgdzdWJqZWN0GAEgASgLMiQuZG9nbWEubWV0cmljcy52MWFscGhhMS5RdWV1ZVN1YmplY3QSHwoQY3VtdWxhdGl2ZV9jb3VudBgCIAEoBEIFqgECCAEibwoVUXVldWVEZWFkbGluZXNSZW1vdmVkEjUKB3N1YmplY3QYASABKAsyJC5kb2dtYS5tZXRyaWNzLnYxYWxwaGExLlF1ZXVlU3ViamVjdBIfChBjdW11bGF0aXZlX2NvdW50GAIgASgEQgWqAQIIASJ6ChxQcm9jZXNzSW5zdGFuY2VRdWV1ZUJpbmRpbmdzEjwKB3N1YmplY3QYASABKAsyKy5kb2dtYS5tZXRyaWNzLnYxYWxwaGExLkhhbmRsZXJRdWV1ZVN1YmplY3QSHAoNY3VycmVudF9jb3VudBgCIAEoBEIFqgECCAFCKlooZ2l0aHViLmNvbS9kb2dtYXRpcS9wcm90b2J1Zi9tZXRyaWNzZ3JwY2IIZWRpdGlvbnNw6Qc", [file_github_com_dogmatiq_protobuf_metricsgrpc_subject]);
 
 /**
  * QueueDeadlinesScheduled is the number of deadlines in a single logical queue
- * that are scheduled for a time that has not come yet, and that have not had a
- * failed delivery attempt.
+ * that are in the "scheduled" delivery state.
  *
- * Each deadline in the queue is counted in exactly one of
- * QueueDeadlinesScheduled, QueueDeadlinesReady and QueueDeadlinesFailing, so
- * the number of deadlines in the queue is the total of the three.
+ * See the MetricsAPI documentation for a description of the delivery states.
  *
  * @generated from message dogma.metrics.v1alpha1.QueueDeadlinesScheduled
  */
@@ -34,9 +31,9 @@ export type QueueDeadlinesScheduled = Message<"dogma.metrics.v1alpha1.QueueDeadl
   subject?: QueueSubject | undefined;
 
   /**
-   * CurrentCount is the number of deadlines in the queue that are scheduled for
-   * a time that has not come yet. It is absent when the engine has stopped
-   * reporting this metric for the subject.
+   * CurrentCount is the number of deadlines in the queue that are waiting for
+   * their scheduled time. It is absent when the engine has stopped reporting
+   * this metric for the subject.
    *
    * @generated from field: uint64 current_count = 2 [features.field_presence = EXPLICIT];
    */
@@ -52,15 +49,9 @@ export const QueueDeadlinesScheduledSchema: GenMessage<QueueDeadlinesScheduled> 
 
 /**
  * QueueCommandsReady is the number of commands in a single logical queue that
- * have not had a failed delivery attempt.
+ * are in the "ready" delivery state.
  *
- * A command is still ready while the engine attempts to deliver it, and while
- * the engine delays it for a reason of its own, such as to deliver messages of
- * higher priority first.
- *
- * Each command in the queue is counted in either QueueCommandsReady or
- * QueueCommandsFailing, so the number of commands in the queue is the total of
- * the two.
+ * See the MetricsAPI documentation for a description of the delivery states.
  *
  * @generated from message dogma.metrics.v1alpha1.QueueCommandsReady
  */
@@ -91,16 +82,9 @@ export const QueueCommandsReadySchema: GenMessage<QueueCommandsReady> = /*@__PUR
 
 /**
  * QueueDeadlinesReady is the number of deadlines in a single logical queue that
- * are scheduled for a time that has come, and that have not had a failed
- * delivery attempt.
+ * are in the "ready" delivery state.
  *
- * A deadline is still ready while the engine attempts to deliver it, and while
- * the engine delays it for a reason of its own, such as to deliver messages of
- * higher priority first.
- *
- * Each deadline in the queue is counted in exactly one of
- * QueueDeadlinesScheduled, QueueDeadlinesReady and QueueDeadlinesFailing, so
- * the number of deadlines in the queue is the total of the three.
+ * See the MetricsAPI documentation for a description of the delivery states.
  *
  * @generated from message dogma.metrics.v1alpha1.QueueDeadlinesReady
  */
@@ -113,10 +97,9 @@ export type QueueDeadlinesReady = Message<"dogma.metrics.v1alpha1.QueueDeadlines
   subject?: QueueSubject | undefined;
 
   /**
-   * CurrentCount is the number of deadlines in the queue that are scheduled for
-   * a time that has come, and that have not had a failed delivery attempt. It
-   * is absent when the engine has stopped reporting this metric for the
-   * subject.
+   * CurrentCount is the number of deadlines in the queue whose scheduled time
+   * has been reached, and that have not had a failed delivery attempt. It is
+   * absent when the engine has stopped reporting this metric for the subject.
    *
    * @generated from field: uint64 current_count = 2 [features.field_presence = EXPLICIT];
    */
@@ -132,14 +115,9 @@ export const QueueDeadlinesReadySchema: GenMessage<QueueDeadlinesReady> = /*@__P
 
 /**
  * QueueCommandsFailing is the number of commands in a single logical queue that
- * have had at least one failed delivery attempt.
+ * are in the "failing" delivery state.
  *
- * A command stays failing for as long as it is in the queue, whether or not its
- * next delivery attempt is due, and while that attempt is in progress.
- *
- * Each command in the queue is counted in either QueueCommandsReady or
- * QueueCommandsFailing, so the number of commands in the queue is the total of
- * the two.
+ * See the MetricsAPI documentation for a description of the delivery states.
  *
  * @generated from message dogma.metrics.v1alpha1.QueueCommandsFailing
  */
@@ -170,14 +148,9 @@ export const QueueCommandsFailingSchema: GenMessage<QueueCommandsFailing> = /*@_
 
 /**
  * QueueDeadlinesFailing is the number of deadlines in a single logical queue
- * that have had at least one failed delivery attempt.
+ * that are in the "failing" delivery state.
  *
- * A deadline stays failing for as long as it is in the queue, whether or not
- * its next delivery attempt is due, and while that attempt is in progress.
- *
- * Each deadline in the queue is counted in exactly one of
- * QueueDeadlinesScheduled, QueueDeadlinesReady and QueueDeadlinesFailing, so
- * the number of deadlines in the queue is the total of the three.
+ * See the MetricsAPI documentation for a description of the delivery states.
  *
  * @generated from message dogma.metrics.v1alpha1.QueueDeadlinesFailing
  */
@@ -205,6 +178,74 @@ export type QueueDeadlinesFailing = Message<"dogma.metrics.v1alpha1.QueueDeadlin
  */
 export const QueueDeadlinesFailingSchema: GenMessage<QueueDeadlinesFailing> = /*@__PURE__*/
   messageDesc(file_github_com_dogmatiq_protobuf_metricsgrpc_sample_queue, 4);
+
+/**
+ * QueueCommandsOrphaned is the number of commands in a single logical queue
+ * that are in the "orphaned" delivery state. Each command type has its own
+ * count.
+ *
+ * See the MetricsAPI documentation for a description of the delivery states.
+ *
+ * @generated from message dogma.metrics.v1alpha1.QueueCommandsOrphaned
+ */
+export type QueueCommandsOrphaned = Message<"dogma.metrics.v1alpha1.QueueCommandsOrphaned"> & {
+  /**
+   * Subject identifies the queue and the type of command that is counted.
+   *
+   * @generated from field: dogma.metrics.v1alpha1.QueueMessageTypeSubject subject = 1;
+   */
+  subject?: QueueMessageTypeSubject | undefined;
+
+  /**
+   * CurrentCount is the number of commands in the queue that can't be
+   * delivered, because the application does not have a handler for them. It is
+   * absent when the engine has stopped reporting this metric for the subject.
+   *
+   * @generated from field: uint64 current_count = 2 [features.field_presence = EXPLICIT];
+   */
+  currentCount: bigint;
+};
+
+/**
+ * Describes the message dogma.metrics.v1alpha1.QueueCommandsOrphaned.
+ * Use `create(QueueCommandsOrphanedSchema)` to create a new message.
+ */
+export const QueueCommandsOrphanedSchema: GenMessage<QueueCommandsOrphaned> = /*@__PURE__*/
+  messageDesc(file_github_com_dogmatiq_protobuf_metricsgrpc_sample_queue, 5);
+
+/**
+ * QueueDeadlinesOrphaned is the number of deadlines in a single logical queue
+ * that are in the "orphaned" delivery state. Each deadline type has its own
+ * count.
+ *
+ * See the MetricsAPI documentation for a description of the delivery states.
+ *
+ * @generated from message dogma.metrics.v1alpha1.QueueDeadlinesOrphaned
+ */
+export type QueueDeadlinesOrphaned = Message<"dogma.metrics.v1alpha1.QueueDeadlinesOrphaned"> & {
+  /**
+   * Subject identifies the queue and the type of deadline that is counted.
+   *
+   * @generated from field: dogma.metrics.v1alpha1.QueueMessageTypeSubject subject = 1;
+   */
+  subject?: QueueMessageTypeSubject | undefined;
+
+  /**
+   * CurrentCount is the number of deadlines in the queue that can't be
+   * delivered to the handler that scheduled them. It is absent when the engine
+   * has stopped reporting this metric for the subject.
+   *
+   * @generated from field: uint64 current_count = 2 [features.field_presence = EXPLICIT];
+   */
+  currentCount: bigint;
+};
+
+/**
+ * Describes the message dogma.metrics.v1alpha1.QueueDeadlinesOrphaned.
+ * Use `create(QueueDeadlinesOrphanedSchema)` to create a new message.
+ */
+export const QueueDeadlinesOrphanedSchema: GenMessage<QueueDeadlinesOrphaned> = /*@__PURE__*/
+  messageDesc(file_github_com_dogmatiq_protobuf_metricsgrpc_sample_queue, 6);
 
 /**
  * QueueCommandsRemoved is the cumulative count of the commands that have been
@@ -236,7 +277,7 @@ export type QueueCommandsRemoved = Message<"dogma.metrics.v1alpha1.QueueCommands
  * Use `create(QueueCommandsRemovedSchema)` to create a new message.
  */
 export const QueueCommandsRemovedSchema: GenMessage<QueueCommandsRemoved> = /*@__PURE__*/
-  messageDesc(file_github_com_dogmatiq_protobuf_metricsgrpc_sample_queue, 5);
+  messageDesc(file_github_com_dogmatiq_protobuf_metricsgrpc_sample_queue, 7);
 
 /**
  * QueueDeadlinesRemoved is the cumulative count of the deadlines that have been
@@ -268,7 +309,7 @@ export type QueueDeadlinesRemoved = Message<"dogma.metrics.v1alpha1.QueueDeadlin
  * Use `create(QueueDeadlinesRemovedSchema)` to create a new message.
  */
 export const QueueDeadlinesRemovedSchema: GenMessage<QueueDeadlinesRemoved> = /*@__PURE__*/
-  messageDesc(file_github_com_dogmatiq_protobuf_metricsgrpc_sample_queue, 6);
+  messageDesc(file_github_com_dogmatiq_protobuf_metricsgrpc_sample_queue, 8);
 
 /**
  * ProcessInstanceQueueBindings is the number of a process handler's instances
@@ -306,5 +347,5 @@ export type ProcessInstanceQueueBindings = Message<"dogma.metrics.v1alpha1.Proce
  * Use `create(ProcessInstanceQueueBindingsSchema)` to create a new message.
  */
 export const ProcessInstanceQueueBindingsSchema: GenMessage<ProcessInstanceQueueBindings> = /*@__PURE__*/
-  messageDesc(file_github_com_dogmatiq_protobuf_metricsgrpc_sample_queue, 7);
+  messageDesc(file_github_com_dogmatiq_protobuf_metricsgrpc_sample_queue, 9);
 

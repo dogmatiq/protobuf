@@ -58,3 +58,15 @@ message HandlerMessageTypeSubject {
   // WatchMetricsResponse.Preamble.application describes it. It is required.
   dogma.protobuf.v1.UUID message_type_id = 2;
 }
+
+// QueueMessageTypeSubject identifies one queue and one message type as the
+// subject of a metric.
+message QueueMessageTypeSubject {
+  // QueueId is the ID of the queue.
+  dogma.protobuf.v1.UUID queue_id = 1;
+
+  // MessageTypeId is the ID of the message type that the messages were queued
+  // with. It can be the ID of a type that is absent from the application in
+  // WatchMetricsResponse.Preamble.application. It is required.
+  dogma.protobuf.v1.UUID message_type_id = 2;
+}

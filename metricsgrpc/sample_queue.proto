@@ -6,32 +6,23 @@ option go_package = "github.com/dogmatiq/protobuf/metricsgrpc";
 import "github.com/dogmatiq/protobuf/metricsgrpc/subject.proto";
 
 // QueueDeadlinesScheduled is the number of deadlines in a single logical queue
-// that are scheduled for a time that has not come yet, and that have not had a
-// failed delivery attempt.
+// that are in the "scheduled" delivery state.
 //
-// Each deadline in the queue is counted in exactly one of
-// QueueDeadlinesScheduled, QueueDeadlinesReady and QueueDeadlinesFailing, so
-// the number of deadlines in the queue is the total of the three.
+// See the MetricsAPI documentation for a description of the delivery states.
 message QueueDeadlinesScheduled {
   // Subject identifies the queue.
   QueueSubject subject = 1;
 
-  // CurrentCount is the number of deadlines in the queue that are scheduled for
-  // a time that has not come yet. It is absent when the engine has stopped
-  // reporting this metric for the subject.
+  // CurrentCount is the number of deadlines in the queue that are waiting for
+  // their scheduled time. It is absent when the engine has stopped reporting
+  // this metric for the subject.
   uint64 current_count = 2 [features.field_presence = EXPLICIT];
 }
 
 // QueueCommandsReady is the number of commands in a single logical queue that
-// have not had a failed delivery attempt.
+// are in the "ready" delivery state.
 //
-// A command is still ready while the engine attempts to deliver it, and while
-// the engine delays it for a reason of its own, such as to deliver messages of
-// higher priority first.
-//
-// Each command in the queue is counted in either QueueCommandsReady or
-// QueueCommandsFailing, so the number of commands in the queue is the total of
-// the two.
+// See the MetricsAPI documentation for a description of the delivery states.
 message QueueCommandsReady {
   // Subject identifies the queue.
   QueueSubject subject = 1;
@@ -43,36 +34,23 @@ message QueueCommandsReady {
 }
 
 // QueueDeadlinesReady is the number of deadlines in a single logical queue that
-// are scheduled for a time that has come, and that have not had a failed
-// delivery attempt.
+// are in the "ready" delivery state.
 //
-// A deadline is still ready while the engine attempts to deliver it, and while
-// the engine delays it for a reason of its own, such as to deliver messages of
-// higher priority first.
-//
-// Each deadline in the queue is counted in exactly one of
-// QueueDeadlinesScheduled, QueueDeadlinesReady and QueueDeadlinesFailing, so
-// the number of deadlines in the queue is the total of the three.
+// See the MetricsAPI documentation for a description of the delivery states.
 message QueueDeadlinesReady {
   // Subject identifies the queue.
   QueueSubject subject = 1;
 
-  // CurrentCount is the number of deadlines in the queue that are scheduled for
-  // a time that has come, and that have not had a failed delivery attempt. It
-  // is absent when the engine has stopped reporting this metric for the
-  // subject.
+  // CurrentCount is the number of deadlines in the queue whose scheduled time
+  // has been reached, and that have not had a failed delivery attempt. It is
+  // absent when the engine has stopped reporting this metric for the subject.
   uint64 current_count = 2 [features.field_presence = EXPLICIT];
 }
 
 // QueueCommandsFailing is the number of commands in a single logical queue that
-// have had at least one failed delivery attempt.
+// are in the "failing" delivery state.
 //
-// A command stays failing for as long as it is in the queue, whether or not its
-// next delivery attempt is due, and while that attempt is in progress.
-//
-// Each command in the queue is counted in either QueueCommandsReady or
-// QueueCommandsFailing, so the number of commands in the queue is the total of
-// the two.
+// See the MetricsAPI documentation for a description of the delivery states.
 message QueueCommandsFailing {
   // Subject identifies the queue.
   QueueSubject subject = 1;
@@ -84,14 +62,9 @@ message QueueCommandsFailing {
 }
 
 // QueueDeadlinesFailing is the number of deadlines in a single logical queue
-// that have had at least one failed delivery attempt.
+// that are in the "failing" delivery state.
 //
-// A deadline stays failing for as long as it is in the queue, whether or not
-// its next delivery attempt is due, and while that attempt is in progress.
-//
-// Each deadline in the queue is counted in exactly one of
-// QueueDeadlinesScheduled, QueueDeadlinesReady and QueueDeadlinesFailing, so
-// the number of deadlines in the queue is the total of the three.
+// See the MetricsAPI documentation for a description of the delivery states.
 message QueueDeadlinesFailing {
   // Subject identifies the queue.
   QueueSubject subject = 1;
@@ -99,6 +72,36 @@ message QueueDeadlinesFailing {
   // CurrentCount is the number of deadlines in the queue that have had at least
   // one failed delivery attempt. It is absent when the engine has stopped
   // reporting this metric for the subject.
+  uint64 current_count = 2 [features.field_presence = EXPLICIT];
+}
+
+// QueueCommandsOrphaned is the number of commands in a single logical queue
+// that are in the "orphaned" delivery state. Each command type has its own
+// count.
+//
+// See the MetricsAPI documentation for a description of the delivery states.
+message QueueCommandsOrphaned {
+  // Subject identifies the queue and the type of command that is counted.
+  QueueMessageTypeSubject subject = 1;
+
+  // CurrentCount is the number of commands in the queue that can't be
+  // delivered, because the application does not have a handler for them. It is
+  // absent when the engine has stopped reporting this metric for the subject.
+  uint64 current_count = 2 [features.field_presence = EXPLICIT];
+}
+
+// QueueDeadlinesOrphaned is the number of deadlines in a single logical queue
+// that are in the "orphaned" delivery state. Each deadline type has its own
+// count.
+//
+// See the MetricsAPI documentation for a description of the delivery states.
+message QueueDeadlinesOrphaned {
+  // Subject identifies the queue and the type of deadline that is counted.
+  QueueMessageTypeSubject subject = 1;
+
+  // CurrentCount is the number of deadlines in the queue that can't be
+  // delivered to the handler that scheduled them. It is absent when the engine
+  // has stopped reporting this metric for the subject.
   uint64 current_count = 2 [features.field_presence = EXPLICIT];
 }
 

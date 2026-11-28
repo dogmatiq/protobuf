@@ -12,7 +12,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file github.com/dogmatiq/protobuf/metricsgrpc/subject.proto.
  */
 export const file_github_com_dogmatiq_protobuf_metricsgrpc_subject: GenFile = /*@__PURE__*/
-  fileDesc("CjZnaXRodWIuY29tL2RvZ21hdGlxL3Byb3RvYnVmL21ldHJpY3NncnBjL3N1YmplY3QucHJvdG8SFmRvZ21hLm1ldHJpY3MudjFhbHBoYTEiOQoMUXVldWVTdWJqZWN0EikKCHF1ZXVlX2lkGAEgASgLMhcuZG9nbWEucHJvdG9idWYudjEuVVVJRCI+Cg5IYW5kbGVyU3ViamVjdBIsCgtoYW5kbGVyX2tleRgBIAEoCzIXLmRvZ21hLnByb3RvYnVmLnYxLlVVSUQiRgoSRXZlbnRTdHJlYW1TdWJqZWN0EjAKD2V2ZW50X3N0cmVhbV9pZBgBIAEoCzIXLmRvZ21hLnByb3RvYnVmLnYxLlVVSUQiewoZSGFuZGxlckV2ZW50U3RyZWFtU3ViamVjdBIsCgtoYW5kbGVyX2tleRgBIAEoCzIXLmRvZ21hLnByb3RvYnVmLnYxLlVVSUQSMAoPZXZlbnRfc3RyZWFtX2lkGAIgASgLMhcuZG9nbWEucHJvdG9idWYudjEuVVVJRCJuChNIYW5kbGVyUXVldWVTdWJqZWN0EiwKC2hhbmRsZXJfa2V5GAEgASgLMhcuZG9nbWEucHJvdG9idWYudjEuVVVJRBIpCghxdWV1ZV9pZBgCIAEoCzIXLmRvZ21hLnByb3RvYnVmLnYxLlVVSUQiewoZSGFuZGxlck1lc3NhZ2VUeXBlU3ViamVjdBIsCgtoYW5kbGVyX2tleRgBIAEoCzIXLmRvZ21hLnByb3RvYnVmLnYxLlVVSUQSMAoPbWVzc2FnZV90eXBlX2lkGAIgASgLMhcuZG9nbWEucHJvdG9idWYudjEuVVVJREIqWihnaXRodWIuY29tL2RvZ21hdGlxL3Byb3RvYnVmL21ldHJpY3NncnBjYghlZGl0aW9uc3DpBw", [file_github_com_dogmatiq_protobuf_uuidpb_uuid]);
+  fileDesc("CjZnaXRodWIuY29tL2RvZ21hdGlxL3Byb3RvYnVmL21ldHJpY3NncnBjL3N1YmplY3QucHJvdG8SFmRvZ21hLm1ldHJpY3MudjFhbHBoYTEiOQoMUXVldWVTdWJqZWN0EikKCHF1ZXVlX2lkGAEgASgLMhcuZG9nbWEucHJvdG9idWYudjEuVVVJRCI+Cg5IYW5kbGVyU3ViamVjdBIsCgtoYW5kbGVyX2tleRgBIAEoCzIXLmRvZ21hLnByb3RvYnVmLnYxLlVVSUQiRgoSRXZlbnRTdHJlYW1TdWJqZWN0EjAKD2V2ZW50X3N0cmVhbV9pZBgBIAEoCzIXLmRvZ21hLnByb3RvYnVmLnYxLlVVSUQiewoZSGFuZGxlckV2ZW50U3RyZWFtU3ViamVjdBIsCgtoYW5kbGVyX2tleRgBIAEoCzIXLmRvZ21hLnByb3RvYnVmLnYxLlVVSUQSMAoPZXZlbnRfc3RyZWFtX2lkGAIgASgLMhcuZG9nbWEucHJvdG9idWYudjEuVVVJRCJuChNIYW5kbGVyUXVldWVTdWJqZWN0EiwKC2hhbmRsZXJfa2V5GAEgASgLMhcuZG9nbWEucHJvdG9idWYudjEuVVVJRBIpCghxdWV1ZV9pZBgCIAEoCzIXLmRvZ21hLnByb3RvYnVmLnYxLlVVSUQiewoZSGFuZGxlck1lc3NhZ2VUeXBlU3ViamVjdBIsCgtoYW5kbGVyX2tleRgBIAEoCzIXLmRvZ21hLnByb3RvYnVmLnYxLlVVSUQSMAoPbWVzc2FnZV90eXBlX2lkGAIgASgLMhcuZG9nbWEucHJvdG9idWYudjEuVVVJRCJ2ChdRdWV1ZU1lc3NhZ2VUeXBlU3ViamVjdBIpCghxdWV1ZV9pZBgBIAEoCzIXLmRvZ21hLnByb3RvYnVmLnYxLlVVSUQSMAoPbWVzc2FnZV90eXBlX2lkGAIgASgLMhcuZG9nbWEucHJvdG9idWYudjEuVVVJREIqWihnaXRodWIuY29tL2RvZ21hdGlxL3Byb3RvYnVmL21ldHJpY3NncnBjYghlZGl0aW9uc3DpBw", [file_github_com_dogmatiq_protobuf_uuidpb_uuid]);
 
 /**
  * QueueSubject identifies one queue as the subject of a metric.
@@ -169,4 +169,35 @@ export type HandlerMessageTypeSubject = Message<"dogma.metrics.v1alpha1.HandlerM
  */
 export const HandlerMessageTypeSubjectSchema: GenMessage<HandlerMessageTypeSubject> = /*@__PURE__*/
   messageDesc(file_github_com_dogmatiq_protobuf_metricsgrpc_subject, 5);
+
+/**
+ * QueueMessageTypeSubject identifies one queue and one message type as the
+ * subject of a metric.
+ *
+ * @generated from message dogma.metrics.v1alpha1.QueueMessageTypeSubject
+ */
+export type QueueMessageTypeSubject = Message<"dogma.metrics.v1alpha1.QueueMessageTypeSubject"> & {
+  /**
+   * QueueId is the ID of the queue.
+   *
+   * @generated from field: dogma.protobuf.v1.UUID queue_id = 1;
+   */
+  queueId?: UUID | undefined;
+
+  /**
+   * MessageTypeId is the ID of the message type that the messages were queued
+   * with. It can be the ID of a type that is absent from the application in
+   * WatchMetricsResponse.Preamble.application. It is required.
+   *
+   * @generated from field: dogma.protobuf.v1.UUID message_type_id = 2;
+   */
+  messageTypeId?: UUID | undefined;
+};
+
+/**
+ * Describes the message dogma.metrics.v1alpha1.QueueMessageTypeSubject.
+ * Use `create(QueueMessageTypeSubjectSchema)` to create a new message.
+ */
+export const QueueMessageTypeSubjectSchema: GenMessage<QueueMessageTypeSubject> = /*@__PURE__*/
+  messageDesc(file_github_com_dogmatiq_protobuf_metricsgrpc_subject, 6);
 

@@ -11,6 +11,29 @@ The format is based on [Keep a Changelog], and this project adheres to
 [semantic versioning]: https://semver.org/spec/v2.0.0.html
 [bc]: https://github.com/dogmatiq/.github/blob/main/VERSIONING.md#changelogs
 
+## [Unreleased]
+
+### Added
+
+- Added the `QueueCommandsOrphaned` and `QueueDeadlinesOrphaned` metrics to
+  `MetricsAPI`, for the queued commands and deadlines that can't be delivered to
+  any handler. Each message type has its own count, and the new
+  `QueueMessageTypeSubject` identifies the queue and the message type.
+
+### Changed
+
+- **[BC]** Orphaned commands and deadlines are now counted in
+  `QueueCommandsOrphaned` and `QueueDeadlinesOrphaned`, and no longer in these
+  `MetricsAPI` metrics:
+  - `HandlerDeadlinesFailing`
+  - `HandlerDeadlinesReady`
+  - `HandlerDeadlinesScheduled`
+  - `QueueCommandsFailing`
+  - `QueueCommandsReady`
+  - `QueueDeadlinesFailing`
+  - `QueueDeadlinesReady`
+  - `QueueDeadlinesScheduled`
+
 ## [0.13.0] - 2026-11-28
 
 This release reworks `MetricsAPI`, which is at `v1alpha1`, and the application

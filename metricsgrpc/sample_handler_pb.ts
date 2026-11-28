@@ -15,21 +15,10 @@ export const file_github_com_dogmatiq_protobuf_metricsgrpc_sample_handler: GenFi
   fileDesc("Cj1naXRodWIuY29tL2RvZ21hdGlxL3Byb3RvYnVmL21ldHJpY3NncnBjL3NhbXBsZV9oYW5kbGVyLnByb3RvEhZkb2dtYS5tZXRyaWNzLnYxYWxwaGExIngKFEhhbmRsZXJDb21tYW5kc1JlYWR5EkIKB3N1YmplY3QYASABKAsyMS5kb2dtYS5tZXRyaWNzLnYxYWxwaGExLkhhbmRsZXJNZXNzYWdlVHlwZVN1YmplY3QSHAoNY3VycmVudF9jb3VudBgCIAEoBEIFqgECCAEiegoWSGFuZGxlckNvbW1hbmRzRmFpbGluZxJCCgdzdWJqZWN0GAEgASgLMjEuZG9nbWEubWV0cmljcy52MWFscGhhMS5IYW5kbGVyTWVzc2FnZVR5cGVTdWJqZWN0EhwKDWN1cnJlbnRfY291bnQYAiABKARCBaoBAggBIn0KFkhhbmRsZXJDb21tYW5kc0hhbmRsZWQSQgoHc3ViamVjdBgBIAEoCzIxLmRvZ21hLm1ldHJpY3MudjFhbHBoYTEuSGFuZGxlck1lc3NhZ2VUeXBlU3ViamVjdBIfChBjdW11bGF0aXZlX2NvdW50GAIgASgEQgWqAQIIASJ9ChlIYW5kbGVyRGVhZGxpbmVzU2NoZWR1bGVkEkIKB3N1YmplY3QYASABKAsyMS5kb2dtYS5tZXRyaWNzLnYxYWxwaGExLkhhbmRsZXJNZXNzYWdlVHlwZVN1YmplY3QSHAoNY3VycmVudF9jb3VudBgCIAEoBEIFqgECCAEieQoVSGFuZGxlckRlYWRsaW5lc1JlYWR5EkIKB3N1YmplY3QYASABKAsyMS5kb2dtYS5tZXRyaWNzLnYxYWxwaGExLkhhbmRsZXJNZXNzYWdlVHlwZVN1YmplY3QSHAoNY3VycmVudF9jb3VudBgCIAEoBEIFqgECCAEiewoXSGFuZGxlckRlYWRsaW5lc0ZhaWxpbmcSQgoHc3ViamVjdBgBIAEoCzIxLmRvZ21hLm1ldHJpY3MudjFhbHBoYTEuSGFuZGxlck1lc3NhZ2VUeXBlU3ViamVjdBIcCg1jdXJyZW50X2NvdW50GAIgASgEQgWqAQIIASJ+ChdIYW5kbGVyRGVhZGxpbmVzSGFuZGxlZBJCCgdzdWJqZWN0GAEgASgLMjEuZG9nbWEubWV0cmljcy52MWFscGhhMS5IYW5kbGVyTWVzc2FnZVR5cGVTdWJqZWN0Eh8KEGN1bXVsYXRpdmVfY291bnQYAiABKARCBaoBAggBIn8KGEhhbmRsZXJEZWFkbGluZXNDYW5jZWxlZBJCCgdzdWJqZWN0GAEgASgLMjEuZG9nbWEubWV0cmljcy52MWFscGhhMS5IYW5kbGVyTWVzc2FnZVR5cGVTdWJqZWN0Eh8KEGN1bXVsYXRpdmVfY291bnQYAiABKARCBaoBAggBInwKFUhhbmRsZXJFdmVudHNSZWNvcmRlZBJCCgdzdWJqZWN0GAEgASgLMjEuZG9nbWEubWV0cmljcy52MWFscGhhMS5IYW5kbGVyTWVzc2FnZVR5cGVTdWJqZWN0Eh8KEGN1bXVsYXRpdmVfY291bnQYAiABKARCBaoBAggBInsKFEhhbmRsZXJFdmVudHNIYW5kbGVkEkIKB3N1YmplY3QYASABKAsyMS5kb2dtYS5tZXRyaWNzLnYxYWxwaGExLkhhbmRsZXJNZXNzYWdlVHlwZVN1YmplY3QSHwoQY3VtdWxhdGl2ZV9jb3VudBgCIAEoBEIFqgECCAEieAoUSGFuZGxlckV2ZW50c0ZhaWxpbmcSQgoHc3ViamVjdBgBIAEoCzIxLmRvZ21hLm1ldHJpY3MudjFhbHBoYTEuSGFuZGxlck1lc3NhZ2VUeXBlU3ViamVjdBIcCg1jdXJyZW50X2NvdW50GAIgASgEQgWqAQIIASJxChVQcm9jZXNzSW5zdGFuY2VzRW5kZWQSNwoHc3ViamVjdBgBIAEoCzImLmRvZ21hLm1ldHJpY3MudjFhbHBoYTEuSGFuZGxlclN1YmplY3QSHwoQY3VtdWxhdGl2ZV9jb3VudBgCIAEoBEIFqgECCAFCKlooZ2l0aHViLmNvbS9kb2dtYXRpcS9wcm90b2J1Zi9tZXRyaWNzZ3JwY2IIZWRpdGlvbnNw6Qc", [file_github_com_dogmatiq_protobuf_metricsgrpc_subject]);
 
 /**
- * HandlerCommandsReady is the number of commands of one type that are ready to
- * be delivered to one handler. The engine sends it only for aggregate and
- * integration handlers.
+ * HandlerCommandsReady is the number of commands of a specific type that are in
+ * the "ready" delivery state.
  *
- * A command is ready if it is waiting to be delivered and has not had a failed
- * delivery attempt. It is still ready while the engine attempts to deliver it,
- * and while the engine delays it for a reason of its own, such as to deliver
- * messages of higher priority first.
- *
- * Each command of that type that is waiting to be delivered to the handler is
- * counted in either HandlerCommandsReady or HandlerCommandsFailing, so the
- * number of those commands is the total of the two.
- *
- * The number of the handler's ready commands is the total across the types of
- * command.
+ * See the MetricsAPI documentation for a description of the delivery states.
  *
  * @generated from message dogma.metrics.v1alpha1.HandlerCommandsReady
  */
@@ -42,10 +31,9 @@ export type HandlerCommandsReady = Message<"dogma.metrics.v1alpha1.HandlerComman
   subject?: HandlerMessageTypeSubject | undefined;
 
   /**
-   * CurrentCount is the number of commands of one type that are waiting to be
-   * delivered to the handler, and that have not had a failed delivery attempt.
-   * It is absent when the engine has stopped reporting this metric for the
-   * subject.
+   * CurrentCount is the number of commands that are waiting to be delivered,
+   * and that have not had a failed delivery attempt. It is absent when the
+   * engine has stopped reporting this metric for the subject.
    *
    * @generated from field: uint64 current_count = 2 [features.field_presence = EXPLICIT];
    */
@@ -60,20 +48,10 @@ export const HandlerCommandsReadySchema: GenMessage<HandlerCommandsReady> = /*@_
   messageDesc(file_github_com_dogmatiq_protobuf_metricsgrpc_sample_handler, 0);
 
 /**
- * HandlerCommandsFailing is the number of commands of one type whose delivery
- * to one handler is failing. The engine sends it only for aggregate and
- * integration handlers.
+ * HandlerCommandsFailing is the number of commands of a specific type that are
+ * in the "failing" delivery state.
  *
- * A command is failing if it is waiting to be delivered and has had at least
- * one failed delivery attempt. It stays failing whether or not its next
- * delivery attempt is due, and while that attempt is in progress.
- *
- * Each command of that type that is waiting to be delivered to the handler is
- * counted in either HandlerCommandsReady or HandlerCommandsFailing, so the
- * number of those commands is the total of the two.
- *
- * The number of the handler's failing commands is the total across the types of
- * command.
+ * See the MetricsAPI documentation for a description of the delivery states.
  *
  * @generated from message dogma.metrics.v1alpha1.HandlerCommandsFailing
  */
@@ -86,10 +64,9 @@ export type HandlerCommandsFailing = Message<"dogma.metrics.v1alpha1.HandlerComm
   subject?: HandlerMessageTypeSubject | undefined;
 
   /**
-   * CurrentCount is the number of commands of one type that are waiting to be
-   * delivered to the handler, and that have had at least one failed delivery
-   * attempt. It is absent when the engine has stopped reporting this metric for
-   * the subject.
+   * CurrentCount is the number of commands that are waiting to be delivered,
+   * and that have had at least one failed delivery attempt. It is absent when
+   * the engine has stopped reporting this metric for the subject.
    *
    * @generated from field: uint64 current_count = 2 [features.field_presence = EXPLICIT];
    */
@@ -104,12 +81,8 @@ export const HandlerCommandsFailingSchema: GenMessage<HandlerCommandsFailing> = 
   messageDesc(file_github_com_dogmatiq_protobuf_metricsgrpc_sample_handler, 1);
 
 /**
- * HandlerCommandsHandled is the cumulative count of the commands of one type
- * that one handler has handled successfully. The engine sends it only for
- * aggregate and integration handlers.
- *
- * The number of commands that the handler has handled successfully is the total
- * across the types of command.
+ * HandlerCommandsHandled is the cumulative count of the commands of a specific
+ * type that have been handled successfully.
  *
  * @generated from message dogma.metrics.v1alpha1.HandlerCommandsHandled
  */
@@ -122,9 +95,9 @@ export type HandlerCommandsHandled = Message<"dogma.metrics.v1alpha1.HandlerComm
   subject?: HandlerMessageTypeSubject | undefined;
 
   /**
-   * CumulativeCount is the number of commands of one type that the handler has
-   * handled successfully. It is absent when the engine has stopped reporting
-   * this metric for the subject.
+   * CumulativeCount is the number of commands that have been handled
+   * successfully. It is absent when the engine has stopped reporting this
+   * metric for the subject.
    *
    * @generated from field: uint64 cumulative_count = 2 [features.field_presence = EXPLICIT];
    */
@@ -139,20 +112,11 @@ export const HandlerCommandsHandledSchema: GenMessage<HandlerCommandsHandled> = 
   messageDesc(file_github_com_dogmatiq_protobuf_metricsgrpc_sample_handler, 2);
 
 /**
- * HandlerDeadlinesScheduled is the number of deadlines of one type for one
- * handler that are scheduled for a time that has not come yet. The engine sends
- * it only for process handlers.
+ * HandlerDeadlinesScheduled is the number of deadlines of a specific type that
+ * are in the "scheduled" delivery state. Each handler has its own count, even
+ * when several handlers have a route for the same deadline type.
  *
- * A deadline that has had a failed delivery attempt is failing, whatever time
- * it is scheduled for.
- *
- * Each deadline of that type that is waiting to be delivered to the handler is
- * counted in exactly one of HandlerDeadlinesScheduled, HandlerDeadlinesReady
- * and HandlerDeadlinesFailing, so the number of those deadlines is the total of
- * the three.
- *
- * The number of the handler's scheduled deadlines is the total across the types
- * of deadline.
+ * See the MetricsAPI documentation for a description of the delivery states.
  *
  * @generated from message dogma.metrics.v1alpha1.HandlerDeadlinesScheduled
  */
@@ -165,9 +129,9 @@ export type HandlerDeadlinesScheduled = Message<"dogma.metrics.v1alpha1.HandlerD
   subject?: HandlerMessageTypeSubject | undefined;
 
   /**
-   * CurrentCount is the number of deadlines of one type for the handler that
-   * are scheduled for a time that has not come yet. It is absent when the
-   * engine has stopped reporting this metric for the subject.
+   * CurrentCount is the number of the handler's deadlines that are waiting for
+   * their scheduled time. It is absent when the engine has stopped reporting
+   * this metric for the subject.
    *
    * @generated from field: uint64 current_count = 2 [features.field_presence = EXPLICIT];
    */
@@ -182,22 +146,11 @@ export const HandlerDeadlinesScheduledSchema: GenMessage<HandlerDeadlinesSchedul
   messageDesc(file_github_com_dogmatiq_protobuf_metricsgrpc_sample_handler, 3);
 
 /**
- * HandlerDeadlinesReady is the number of deadlines of one type that are ready
- * to be delivered to one handler. The engine sends it only for process
- * handlers.
+ * HandlerDeadlinesReady is the number of deadlines of a specific type that are
+ * in the "ready" delivery state. Each handler has its own count, even when
+ * several handlers have a route for the same deadline type.
  *
- * A deadline is ready if it is waiting to be delivered, is scheduled for a time
- * that has come, and has not had a failed delivery attempt. It is still ready
- * while the engine attempts to deliver it, and while the engine delays it for a
- * reason of its own, such as to deliver messages of higher priority first.
- *
- * Each deadline of that type that is waiting to be delivered to the handler is
- * counted in exactly one of HandlerDeadlinesScheduled, HandlerDeadlinesReady
- * and HandlerDeadlinesFailing, so the number of those deadlines is the total of
- * the three.
- *
- * The number of the handler's ready deadlines is the total across the types of
- * deadline.
+ * See the MetricsAPI documentation for a description of the delivery states.
  *
  * @generated from message dogma.metrics.v1alpha1.HandlerDeadlinesReady
  */
@@ -210,10 +163,9 @@ export type HandlerDeadlinesReady = Message<"dogma.metrics.v1alpha1.HandlerDeadl
   subject?: HandlerMessageTypeSubject | undefined;
 
   /**
-   * CurrentCount is the number of deadlines of one type for the handler that
-   * are scheduled for a time that has come, and that have not had a failed
-   * delivery attempt. It is absent when the engine has stopped reporting this
-   * metric for the subject.
+   * CurrentCount is the number of the handler's deadlines whose scheduled time
+   * has been reached, and that have not had a failed delivery attempt. It is
+   * absent when the engine has stopped reporting this metric for the subject.
    *
    * @generated from field: uint64 current_count = 2 [features.field_presence = EXPLICIT];
    */
@@ -228,20 +180,11 @@ export const HandlerDeadlinesReadySchema: GenMessage<HandlerDeadlinesReady> = /*
   messageDesc(file_github_com_dogmatiq_protobuf_metricsgrpc_sample_handler, 4);
 
 /**
- * HandlerDeadlinesFailing is the number of deadlines of one type whose delivery
- * to one handler is failing. The engine sends it only for process handlers.
+ * HandlerDeadlinesFailing is the number of deadlines of a specific type that
+ * are in the "failing" delivery state. Each handler has its own count, even
+ * when several handlers have a route for the same deadline type.
  *
- * A deadline is failing if it is waiting to be delivered and has had at least
- * one failed delivery attempt. It stays failing whether or not its next
- * delivery attempt is due, and while that attempt is in progress.
- *
- * Each deadline of that type that is waiting to be delivered to the handler is
- * counted in exactly one of HandlerDeadlinesScheduled, HandlerDeadlinesReady
- * and HandlerDeadlinesFailing, so the number of those deadlines is the total of
- * the three.
- *
- * The number of the handler's failing deadlines is the total across the types
- * of deadline.
+ * See the MetricsAPI documentation for a description of the delivery states.
  *
  * @generated from message dogma.metrics.v1alpha1.HandlerDeadlinesFailing
  */
@@ -254,10 +197,9 @@ export type HandlerDeadlinesFailing = Message<"dogma.metrics.v1alpha1.HandlerDea
   subject?: HandlerMessageTypeSubject | undefined;
 
   /**
-   * CurrentCount is the number of deadlines of one type that are waiting to be
-   * delivered to the handler, and that have had at least one failed delivery
-   * attempt. It is absent when the engine has stopped reporting this metric for
-   * the subject.
+   * CurrentCount is the number of the handler's deadlines that are waiting to
+   * be delivered, and that have had at least one failed delivery attempt. It is
+   * absent when the engine has stopped reporting this metric for the subject.
    *
    * @generated from field: uint64 current_count = 2 [features.field_presence = EXPLICIT];
    */
@@ -272,12 +214,9 @@ export const HandlerDeadlinesFailingSchema: GenMessage<HandlerDeadlinesFailing> 
   messageDesc(file_github_com_dogmatiq_protobuf_metricsgrpc_sample_handler, 5);
 
 /**
- * HandlerDeadlinesHandled is the cumulative count of the deadlines of one type
- * that one handler has handled successfully. The engine sends it only for
- * process handlers.
- *
- * The number of deadlines that the handler has handled successfully is the
- * total across the types of deadline.
+ * HandlerDeadlinesHandled is the cumulative count of the deadlines of a
+ * specific type that have been handled successfully. Each handler has its own
+ * count, even when several handlers have a route for the same deadline type.
  *
  * @generated from message dogma.metrics.v1alpha1.HandlerDeadlinesHandled
  */
@@ -290,9 +229,9 @@ export type HandlerDeadlinesHandled = Message<"dogma.metrics.v1alpha1.HandlerDea
   subject?: HandlerMessageTypeSubject | undefined;
 
   /**
-   * CumulativeCount is the number of deadlines of one type that the handler has
-   * handled successfully. It is absent when the engine has stopped reporting
-   * this metric for the subject.
+   * CumulativeCount is the number of deadlines that the handler has handled
+   * successfully. It is absent when the engine has stopped reporting this
+   * metric for the subject.
    *
    * @generated from field: uint64 cumulative_count = 2 [features.field_presence = EXPLICIT];
    */
@@ -307,15 +246,12 @@ export const HandlerDeadlinesHandledSchema: GenMessage<HandlerDeadlinesHandled> 
   messageDesc(file_github_com_dogmatiq_protobuf_metricsgrpc_sample_handler, 6);
 
 /**
- * HandlerDeadlinesCanceled is the cumulative count of the deadlines of one type
- * for one handler that were canceled. The engine sends it only for process
- * handlers.
+ * HandlerDeadlinesCanceled is the cumulative count of the deadlines of a
+ * specific type that were canceled. Each handler has its own count, even when
+ * several handlers have a route for the same deadline type.
  *
  * A deadline is canceled when the engine removes it before it is handled, such
  * as when the process instance that scheduled it ends.
- *
- * The number of the handler's deadlines that were canceled is the total across
- * the types of deadline.
  *
  * @generated from message dogma.metrics.v1alpha1.HandlerDeadlinesCanceled
  */
@@ -328,9 +264,9 @@ export type HandlerDeadlinesCanceled = Message<"dogma.metrics.v1alpha1.HandlerDe
   subject?: HandlerMessageTypeSubject | undefined;
 
   /**
-   * CumulativeCount is the number of deadlines of one type for the handler that
-   * were canceled. It is absent when the engine has stopped reporting this
-   * metric for the subject.
+   * CumulativeCount is the number of the handler's deadlines that were
+   * canceled. It is absent when the engine has stopped reporting this metric
+   * for the subject.
    *
    * @generated from field: uint64 cumulative_count = 2 [features.field_presence = EXPLICIT];
    */
@@ -345,12 +281,8 @@ export const HandlerDeadlinesCanceledSchema: GenMessage<HandlerDeadlinesCanceled
   messageDesc(file_github_com_dogmatiq_protobuf_metricsgrpc_sample_handler, 7);
 
 /**
- * HandlerEventsRecorded is the cumulative count of the events of one type that
- * one handler has recorded. The engine sends it only for aggregate handlers,
- * and for integration handlers that record events.
- *
- * The number of events that the handler has recorded is the total across the
- * types of event.
+ * HandlerEventsRecorded is the cumulative count of the events of a specific
+ * type that have been recorded.
  *
  * @generated from message dogma.metrics.v1alpha1.HandlerEventsRecorded
  */
@@ -363,9 +295,8 @@ export type HandlerEventsRecorded = Message<"dogma.metrics.v1alpha1.HandlerEvent
   subject?: HandlerMessageTypeSubject | undefined;
 
   /**
-   * CumulativeCount is the number of events of one type that the handler has
-   * recorded. It is absent when the engine has stopped reporting this metric
-   * for the subject.
+   * CumulativeCount is the number of events that have been recorded. It is
+   * absent when the engine has stopped reporting this metric for the subject.
    *
    * @generated from field: uint64 cumulative_count = 2 [features.field_presence = EXPLICIT];
    */
@@ -380,12 +311,9 @@ export const HandlerEventsRecordedSchema: GenMessage<HandlerEventsRecorded> = /*
   messageDesc(file_github_com_dogmatiq_protobuf_metricsgrpc_sample_handler, 8);
 
 /**
- * HandlerEventsHandled is the cumulative count of the events of one type that
- * one handler has handled. The engine sends it only for process and projection
- * handlers.
- *
- * The number of events that the handler has handled is the total across the
- * types of event.
+ * HandlerEventsHandled is the cumulative count of the events of a specific type
+ * that have been handled. Each handler has its own count, even when several
+ * handlers have a route to receive the same event type.
  *
  * @generated from message dogma.metrics.v1alpha1.HandlerEventsHandled
  */
@@ -398,9 +326,8 @@ export type HandlerEventsHandled = Message<"dogma.metrics.v1alpha1.HandlerEvents
   subject?: HandlerMessageTypeSubject | undefined;
 
   /**
-   * CumulativeCount is the number of events of one type that the handler has
-   * handled. It is absent when the engine has stopped reporting this metric for
-   * the subject.
+   * CumulativeCount is the number of events that the handler has handled. It is
+   * absent when the engine has stopped reporting this metric for the subject.
    *
    * @generated from field: uint64 cumulative_count = 2 [features.field_presence = EXPLICIT];
    */
@@ -415,15 +342,12 @@ export const HandlerEventsHandledSchema: GenMessage<HandlerEventsHandled> = /*@_
   messageDesc(file_github_com_dogmatiq_protobuf_metricsgrpc_sample_handler, 9);
 
 /**
- * HandlerEventsFailing is the number of events of one type whose delivery to
- * one handler is failing. The engine sends it only for process and projection
- * handlers.
+ * HandlerEventsFailing is the number of events of a specific type whose
+ * delivery is failing. Each handler has its own count, even when several
+ * handlers have a route to receive the same event type.
  *
  * An event is failing if the handler has not handled it yet and it has had at
  * least one failed delivery attempt.
- *
- * The number of the handler's failing events is the total across the types of
- * event.
  *
  * @generated from message dogma.metrics.v1alpha1.HandlerEventsFailing
  */
@@ -436,10 +360,9 @@ export type HandlerEventsFailing = Message<"dogma.metrics.v1alpha1.HandlerEvents
   subject?: HandlerMessageTypeSubject | undefined;
 
   /**
-   * CurrentCount is the number of events of one type for the handler that
-   * haven't been handled yet, and that have had at least one failed delivery
-   * attempt. It is absent when the engine has stopped reporting this metric for
-   * the subject.
+   * CurrentCount is the number of events that the handler has not handled yet,
+   * and that have had at least one failed delivery attempt. It is absent when
+   * the engine has stopped reporting this metric for the subject.
    *
    * @generated from field: uint64 current_count = 2 [features.field_presence = EXPLICIT];
    */
