@@ -12,6 +12,188 @@ import (
 	proto "google.golang.org/protobuf/proto"
 )
 
+// TryGetEventStream returns the EventStream value if x.Kind is set to EventStream.
+// Otherwise, ok is false and v is the zero-value.
+func (x *Subject) TryGetEventStream() (v *EventStreamSubject, ok bool) {
+	if x.HasEventStream() {
+		return x.GetEventStream(), true
+	}
+	return v, false
+}
+
+// TryGetHandler returns the Handler value if x.Kind is set to Handler.
+// Otherwise, ok is false and v is the zero-value.
+func (x *Subject) TryGetHandler() (v *HandlerSubject, ok bool) {
+	if x.HasHandler() {
+		return x.GetHandler(), true
+	}
+	return v, false
+}
+
+// TryGetHandlerEventStream returns the HandlerEventStream value if x.Kind is set to HandlerEventStream.
+// Otherwise, ok is false and v is the zero-value.
+func (x *Subject) TryGetHandlerEventStream() (v *HandlerEventStreamSubject, ok bool) {
+	if x.HasHandlerEventStream() {
+		return x.GetHandlerEventStream(), true
+	}
+	return v, false
+}
+
+// TryGetHandlerMessageType returns the HandlerMessageType value if x.Kind is set to HandlerMessageType.
+// Otherwise, ok is false and v is the zero-value.
+func (x *Subject) TryGetHandlerMessageType() (v *HandlerMessageTypeSubject, ok bool) {
+	if x.HasHandlerMessageType() {
+		return x.GetHandlerMessageType(), true
+	}
+	return v, false
+}
+
+// TryGetHandlerQueue returns the HandlerQueue value if x.Kind is set to HandlerQueue.
+// Otherwise, ok is false and v is the zero-value.
+func (x *Subject) TryGetHandlerQueue() (v *HandlerQueueSubject, ok bool) {
+	if x.HasHandlerQueue() {
+		return x.GetHandlerQueue(), true
+	}
+	return v, false
+}
+
+// TryGetQueue returns the Queue value if x.Kind is set to Queue.
+// Otherwise, ok is false and v is the zero-value.
+func (x *Subject) TryGetQueue() (v *QueueSubject, ok bool) {
+	if x.HasQueue() {
+		return x.GetQueue(), true
+	}
+	return v, false
+}
+
+// TryGetQueueMessageType returns the QueueMessageType value if x.Kind is set to QueueMessageType.
+// Otherwise, ok is false and v is the zero-value.
+func (x *Subject) TryGetQueueMessageType() (v *QueueMessageTypeSubject, ok bool) {
+	if x.HasQueueMessageType() {
+		return x.GetQueueMessageType(), true
+	}
+	return v, false
+}
+
+type SubjectBuilder struct {
+	prototype Subject
+}
+
+// NewSubjectBuilder returns a builder that constructs [Subject] messages.
+func NewSubjectBuilder() *SubjectBuilder {
+	return &SubjectBuilder{}
+}
+
+// From configures the builder to use x as the prototype for new messages,
+// then returns b.
+//
+// It performs a shallow copy of x, such that any changes made via the builder
+// do not modify x. It does not make a copy of the field values themselves.
+func (b *SubjectBuilder) From(x *Subject) *SubjectBuilder {
+	proto.Reset(&b.prototype)
+	if x.HasEventStream() {
+		b.prototype.SetEventStream(x.GetEventStream())
+	}
+	if x.HasHandler() {
+		b.prototype.SetHandler(x.GetHandler())
+	}
+	if x.HasHandlerEventStream() {
+		b.prototype.SetHandlerEventStream(x.GetHandlerEventStream())
+	}
+	if x.HasHandlerMessageType() {
+		b.prototype.SetHandlerMessageType(x.GetHandlerMessageType())
+	}
+	if x.HasHandlerQueue() {
+		b.prototype.SetHandlerQueue(x.GetHandlerQueue())
+	}
+	if x.HasQueue() {
+		b.prototype.SetQueue(x.GetQueue())
+	}
+	if x.HasQueueMessageType() {
+		b.prototype.SetQueueMessageType(x.GetQueueMessageType())
+	}
+	return b
+}
+
+// Build returns a new [Subject] containing the values configured via the builder.
+//
+// Each call returns a new message, such that future changes to the builder do
+// not modify previously constructed messages.
+func (b *SubjectBuilder) Build() *Subject {
+	m := &Subject{}
+	if b.prototype.HasEventStream() {
+		m.SetEventStream(b.prototype.GetEventStream())
+	}
+	if b.prototype.HasHandler() {
+		m.SetHandler(b.prototype.GetHandler())
+	}
+	if b.prototype.HasHandlerEventStream() {
+		m.SetHandlerEventStream(b.prototype.GetHandlerEventStream())
+	}
+	if b.prototype.HasHandlerMessageType() {
+		m.SetHandlerMessageType(b.prototype.GetHandlerMessageType())
+	}
+	if b.prototype.HasHandlerQueue() {
+		m.SetHandlerQueue(b.prototype.GetHandlerQueue())
+	}
+	if b.prototype.HasQueue() {
+		m.SetQueue(b.prototype.GetQueue())
+	}
+	if b.prototype.HasQueueMessageType() {
+		m.SetQueueMessageType(b.prototype.GetQueueMessageType())
+	}
+	return m
+}
+
+// WithEventStream configures the builder to set the EventStream field to v,
+// then returns b.
+func (b *SubjectBuilder) WithEventStream(v *EventStreamSubject) *SubjectBuilder {
+	b.prototype.SetEventStream(v)
+	return b
+}
+
+// WithHandler configures the builder to set the Handler field to v,
+// then returns b.
+func (b *SubjectBuilder) WithHandler(v *HandlerSubject) *SubjectBuilder {
+	b.prototype.SetHandler(v)
+	return b
+}
+
+// WithHandlerEventStream configures the builder to set the HandlerEventStream field to v,
+// then returns b.
+func (b *SubjectBuilder) WithHandlerEventStream(v *HandlerEventStreamSubject) *SubjectBuilder {
+	b.prototype.SetHandlerEventStream(v)
+	return b
+}
+
+// WithHandlerMessageType configures the builder to set the HandlerMessageType field to v,
+// then returns b.
+func (b *SubjectBuilder) WithHandlerMessageType(v *HandlerMessageTypeSubject) *SubjectBuilder {
+	b.prototype.SetHandlerMessageType(v)
+	return b
+}
+
+// WithHandlerQueue configures the builder to set the HandlerQueue field to v,
+// then returns b.
+func (b *SubjectBuilder) WithHandlerQueue(v *HandlerQueueSubject) *SubjectBuilder {
+	b.prototype.SetHandlerQueue(v)
+	return b
+}
+
+// WithQueue configures the builder to set the Queue field to v,
+// then returns b.
+func (b *SubjectBuilder) WithQueue(v *QueueSubject) *SubjectBuilder {
+	b.prototype.SetQueue(v)
+	return b
+}
+
+// WithQueueMessageType configures the builder to set the QueueMessageType field to v,
+// then returns b.
+func (b *SubjectBuilder) WithQueueMessageType(v *QueueMessageTypeSubject) *SubjectBuilder {
+	b.prototype.SetQueueMessageType(v)
+	return b
+}
+
 type QueueSubjectBuilder struct {
 	prototype QueueSubject
 }
@@ -349,6 +531,219 @@ func (b *QueueMessageTypeSubjectBuilder) WithQueueId(v *uuidpb.UUID) *QueueMessa
 func (b *QueueMessageTypeSubjectBuilder) WithMessageTypeId(v *uuidpb.UUID) *QueueMessageTypeSubjectBuilder {
 	b.prototype.SetMessageTypeId(v)
 	return b
+}
+
+// MustSwitch_Subject_Kind invokes one of the given functions based on
+// the value of x.Kind.
+//
+// It panics if x.Kind is nil.
+func MustSwitch_Subject_Kind(
+	x *Subject,
+	caseEventStream func(*EventStreamSubject),
+	caseHandler func(*HandlerSubject),
+	caseHandlerEventStream func(*HandlerEventStreamSubject),
+	caseHandlerMessageType func(*HandlerMessageTypeSubject),
+	caseHandlerQueue func(*HandlerQueueSubject),
+	caseQueue func(*QueueSubject),
+	caseQueueMessageType func(*QueueMessageTypeSubject),
+) {
+	switch x.WhichKind() {
+	case Subject_EventStream_case:
+		caseEventStream(x.GetEventStream())
+	case Subject_Handler_case:
+		caseHandler(x.GetHandler())
+	case Subject_HandlerEventStream_case:
+		caseHandlerEventStream(x.GetHandlerEventStream())
+	case Subject_HandlerMessageType_case:
+		caseHandlerMessageType(x.GetHandlerMessageType())
+	case Subject_HandlerQueue_case:
+		caseHandlerQueue(x.GetHandlerQueue())
+	case Subject_Queue_case:
+		caseQueue(x.GetQueue())
+	case Subject_QueueMessageType_case:
+		caseQueueMessageType(x.GetQueueMessageType())
+	default:
+		panic("MustSwitch_Subject_Kind: x.Kind is not set")
+	}
+}
+
+// Switch_Subject_Kind invokes one of the given functions based on
+// the value of x.Kind.
+//
+// It calls none() if x.Kind is nil.
+func Switch_Subject_Kind(
+	x *Subject,
+	caseEventStream func(*EventStreamSubject),
+	caseHandler func(*HandlerSubject),
+	caseHandlerEventStream func(*HandlerEventStreamSubject),
+	caseHandlerMessageType func(*HandlerMessageTypeSubject),
+	caseHandlerQueue func(*HandlerQueueSubject),
+	caseQueue func(*QueueSubject),
+	caseQueueMessageType func(*QueueMessageTypeSubject),
+	none func(),
+) {
+	switch x.WhichKind() {
+	case Subject_EventStream_case:
+		caseEventStream(x.GetEventStream())
+	case Subject_Handler_case:
+		caseHandler(x.GetHandler())
+	case Subject_HandlerEventStream_case:
+		caseHandlerEventStream(x.GetHandlerEventStream())
+	case Subject_HandlerMessageType_case:
+		caseHandlerMessageType(x.GetHandlerMessageType())
+	case Subject_HandlerQueue_case:
+		caseHandlerQueue(x.GetHandlerQueue())
+	case Subject_Queue_case:
+		caseQueue(x.GetQueue())
+	case Subject_QueueMessageType_case:
+		caseQueueMessageType(x.GetQueueMessageType())
+	default:
+		none()
+	}
+}
+
+// MustMap_Subject_Kind maps x.Kind to a value of type T by invoking
+// one of the given functions.
+//
+// It invokes the function that corresponds to the value of x.Kind,
+// and returns that function's result. It panics if x.Kind is nil.
+func MustMap_Subject_Kind[T any](
+	x *Subject,
+	caseEventStream func(*EventStreamSubject) T,
+	caseHandler func(*HandlerSubject) T,
+	caseHandlerEventStream func(*HandlerEventStreamSubject) T,
+	caseHandlerMessageType func(*HandlerMessageTypeSubject) T,
+	caseHandlerQueue func(*HandlerQueueSubject) T,
+	caseQueue func(*QueueSubject) T,
+	caseQueueMessageType func(*QueueMessageTypeSubject) T,
+) T {
+	switch x.WhichKind() {
+	case Subject_EventStream_case:
+		return caseEventStream(x.GetEventStream())
+	case Subject_Handler_case:
+		return caseHandler(x.GetHandler())
+	case Subject_HandlerEventStream_case:
+		return caseHandlerEventStream(x.GetHandlerEventStream())
+	case Subject_HandlerMessageType_case:
+		return caseHandlerMessageType(x.GetHandlerMessageType())
+	case Subject_HandlerQueue_case:
+		return caseHandlerQueue(x.GetHandlerQueue())
+	case Subject_Queue_case:
+		return caseQueue(x.GetQueue())
+	case Subject_QueueMessageType_case:
+		return caseQueueMessageType(x.GetQueueMessageType())
+	default:
+		panic("MustMap_Subject_Kind: x.Kind is not set")
+	}
+}
+
+// Map_Subject_Kind maps x.Kind to a value of type T by invoking
+// one of the given functions.
+//
+// It invokes the function that corresponds to the value of x.Kind,
+// and returns that function's result. It calls none() if x.Kind is nil.
+func Map_Subject_Kind[T any](
+	x *Subject,
+	caseEventStream func(*EventStreamSubject) T,
+	caseHandler func(*HandlerSubject) T,
+	caseHandlerEventStream func(*HandlerEventStreamSubject) T,
+	caseHandlerMessageType func(*HandlerMessageTypeSubject) T,
+	caseHandlerQueue func(*HandlerQueueSubject) T,
+	caseQueue func(*QueueSubject) T,
+	caseQueueMessageType func(*QueueMessageTypeSubject) T,
+	none func() T,
+) T {
+	switch x.WhichKind() {
+	case Subject_EventStream_case:
+		return caseEventStream(x.GetEventStream())
+	case Subject_Handler_case:
+		return caseHandler(x.GetHandler())
+	case Subject_HandlerEventStream_case:
+		return caseHandlerEventStream(x.GetHandlerEventStream())
+	case Subject_HandlerMessageType_case:
+		return caseHandlerMessageType(x.GetHandlerMessageType())
+	case Subject_HandlerQueue_case:
+		return caseHandlerQueue(x.GetHandlerQueue())
+	case Subject_Queue_case:
+		return caseQueue(x.GetQueue())
+	case Subject_QueueMessageType_case:
+		return caseQueueMessageType(x.GetQueueMessageType())
+	default:
+		return none()
+	}
+}
+
+// Format formats x according to the given [fmt] verb.
+//
+// It implements [fmt.Formatter], taking precedence over the String() method
+// generated by the Protocol Buffers compiler.
+//
+// For the %s and %q verbs it uses the string returned by x.AsString() if x
+// provides such a method. For the %#v verb it uses the string returned by
+// x.GoString() if x provides such a method. Otherwise it formats x as though this
+// method were not defined.
+//
+// AsString() and GoString() are called even when x is nil, since some message
+// types handle a nil receiver themselves. If either method panics, the panic is
+// formatted the same way the fmt package formats a panicking String() method.
+func (x *Subject) Format(f fmt.State, verb rune) {
+	format := fmt.FormatString(f, verb)
+
+	if verb == 's' || verb == 'q' {
+		if s, ok := any(x).(interface {
+			AsString() string
+		}); ok {
+			result, ok := func() (result string, ok bool) {
+				defer func() {
+					if r := recover(); r != nil {
+						result = fmt.Sprintf("%%!%c(PANIC=AsString method: %v)", verb, r)
+					}
+				}()
+				return s.AsString(), true
+			}()
+			if ok {
+				fmt.Fprintf(f, format, result)
+			} else if x == nil {
+				fmt.Fprint(f, "<nil>")
+			} else {
+				fmt.Fprint(f, result)
+			}
+			return
+		}
+	}
+
+	if verb == 'v' && f.Flag('#') {
+		if s, ok := any(x).(interface {
+			GoString() string
+		}); ok {
+			result, ok := func() (result string, ok bool) {
+				defer func() {
+					if r := recover(); r != nil {
+						result = fmt.Sprintf("%%!%c(PANIC=GoString method: %v)", verb, r)
+					}
+				}()
+				return s.GoString(), true
+			}()
+			if ok {
+				fmt.Fprintf(f, fmt.FormatString(f, 's'), result)
+			} else if x == nil {
+				fmt.Fprint(f, "<nil>")
+			} else {
+				fmt.Fprint(f, result)
+			}
+			return
+		}
+	} else {
+		switch verb {
+		case 'v', 's', 'x', 'X', 'q':
+			fmt.Fprintf(f, format, x.String())
+			return
+		}
+	}
+
+	type realType = Subject
+	type Subject realType
+	fmt.Fprintf(f, format, (*Subject)(x))
 }
 
 // Format formats x according to the given [fmt] verb.
@@ -860,6 +1255,22 @@ func (x *QueueMessageTypeSubject) Format(f fmt.State, verb rune) {
 	type realType = QueueMessageTypeSubject
 	type QueueMessageTypeSubject realType
 	fmt.Fprintf(f, format, (*QueueMessageTypeSubject)(x))
+}
+
+// MarshalBinary returns the binary representation of the message, equivalent to
+// calling proto.Marshal(x).
+//
+// It allows [*Subject] to implement [encoding.BinaryMarshaler].
+func (x *Subject) MarshalBinary() ([]byte, error) {
+	return proto.Marshal(x)
+}
+
+// UnmarshalBinary populates x from its binary representation, equivalent to
+// calling proto.Unmarshal(data, x).
+//
+// It allows [*Subject] to implement [encoding.BinaryUnmarshaler].
+func (x *Subject) UnmarshalBinary(data []byte) error {
+	return proto.Unmarshal(data, x)
 }
 
 // MarshalBinary returns the binary representation of the message, equivalent to

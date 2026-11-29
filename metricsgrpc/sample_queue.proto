@@ -4,6 +4,8 @@ package dogma.metrics.v1alpha1;
 option go_package = "github.com/dogmatiq/protobuf/metricsgrpc";
 
 import "github.com/dogmatiq/protobuf/metricsgrpc/subject.proto";
+import "github.com/dogmatiq/protobuf/metricsgrpc/tombstone.proto";
+import "github.com/dogmatiq/protobuf/metricsgrpc/value.proto";
 
 // QueueDeadlinesScheduled is the number of deadlines in a single logical queue
 // that are in the "scheduled" delivery state.
@@ -13,10 +15,16 @@ message QueueDeadlinesScheduled {
   // Subject identifies the queue.
   QueueSubject subject = 1;
 
-  // CurrentCount is the number of deadlines in the queue that are waiting for
-  // their scheduled time. It is absent when the engine has stopped reporting
-  // this metric for the subject.
-  uint64 current_count = 2 [features.field_presence = EXPLICIT];
+  // State is either the metric's value or a tombstone.
+  oneof state {
+    // Deadlines is the number of deadlines in the queue that are waiting for
+    // their scheduled time.
+    CurrentCount deadlines = 2;
+
+    // Tombstone is set when the engine has stopped reporting this metric for
+    // the subject.
+    Tombstone tombstone = 3;
+  }
 }
 
 // QueueCommandsReady is the number of commands in a single logical queue that
@@ -27,10 +35,16 @@ message QueueCommandsReady {
   // Subject identifies the queue.
   QueueSubject subject = 1;
 
-  // CurrentCount is the number of commands in the queue that have not had a
-  // failed delivery attempt. It is absent when the engine has stopped reporting
-  // this metric for the subject.
-  uint64 current_count = 2 [features.field_presence = EXPLICIT];
+  // State is either the metric's value or a tombstone.
+  oneof state {
+    // Commands is the number of commands in the queue that have not had a
+    // failed delivery attempt.
+    CurrentCount commands = 2;
+
+    // Tombstone is set when the engine has stopped reporting this metric for
+    // the subject.
+    Tombstone tombstone = 3;
+  }
 }
 
 // QueueDeadlinesReady is the number of deadlines in a single logical queue that
@@ -41,10 +55,16 @@ message QueueDeadlinesReady {
   // Subject identifies the queue.
   QueueSubject subject = 1;
 
-  // CurrentCount is the number of deadlines in the queue whose scheduled time
-  // has been reached, and that have not had a failed delivery attempt. It is
-  // absent when the engine has stopped reporting this metric for the subject.
-  uint64 current_count = 2 [features.field_presence = EXPLICIT];
+  // State is either the metric's value or a tombstone.
+  oneof state {
+    // Deadlines is the number of deadlines in the queue whose scheduled time
+    // has been reached, and that have not had a failed delivery attempt.
+    CurrentCount deadlines = 2;
+
+    // Tombstone is set when the engine has stopped reporting this metric for
+    // the subject.
+    Tombstone tombstone = 3;
+  }
 }
 
 // QueueCommandsFailing is the number of commands in a single logical queue that
@@ -55,10 +75,16 @@ message QueueCommandsFailing {
   // Subject identifies the queue.
   QueueSubject subject = 1;
 
-  // CurrentCount is the number of commands in the queue that have had at least
-  // one failed delivery attempt. It is absent when the engine has stopped
-  // reporting this metric for the subject.
-  uint64 current_count = 2 [features.field_presence = EXPLICIT];
+  // State is either the metric's value or a tombstone.
+  oneof state {
+    // Commands is the number of commands in the queue that have had at least
+    // one failed delivery attempt.
+    CurrentCount commands = 2;
+
+    // Tombstone is set when the engine has stopped reporting this metric for
+    // the subject.
+    Tombstone tombstone = 3;
+  }
 }
 
 // QueueDeadlinesFailing is the number of deadlines in a single logical queue
@@ -69,10 +95,16 @@ message QueueDeadlinesFailing {
   // Subject identifies the queue.
   QueueSubject subject = 1;
 
-  // CurrentCount is the number of deadlines in the queue that have had at least
-  // one failed delivery attempt. It is absent when the engine has stopped
-  // reporting this metric for the subject.
-  uint64 current_count = 2 [features.field_presence = EXPLICIT];
+  // State is either the metric's value or a tombstone.
+  oneof state {
+    // Deadlines is the number of deadlines in the queue that have had at least
+    // one failed delivery attempt.
+    CurrentCount deadlines = 2;
+
+    // Tombstone is set when the engine has stopped reporting this metric for
+    // the subject.
+    Tombstone tombstone = 3;
+  }
 }
 
 // QueueCommandsOrphaned is the number of commands in a single logical queue
@@ -84,10 +116,16 @@ message QueueCommandsOrphaned {
   // Subject identifies the queue and the type of command that is counted.
   QueueMessageTypeSubject subject = 1;
 
-  // CurrentCount is the number of commands in the queue that can't be
-  // delivered, because the application does not have a handler for them. It is
-  // absent when the engine has stopped reporting this metric for the subject.
-  uint64 current_count = 2 [features.field_presence = EXPLICIT];
+  // State is either the metric's value or a tombstone.
+  oneof state {
+    // Commands is the number of commands in the queue that can't be delivered,
+    // because the application does not have a handler for them.
+    CurrentCount commands = 2;
+
+    // Tombstone is set when the engine has stopped reporting this metric for
+    // the subject.
+    Tombstone tombstone = 3;
+  }
 }
 
 // QueueDeadlinesOrphaned is the number of deadlines in a single logical queue
@@ -99,10 +137,16 @@ message QueueDeadlinesOrphaned {
   // Subject identifies the queue and the type of deadline that is counted.
   QueueMessageTypeSubject subject = 1;
 
-  // CurrentCount is the number of deadlines in the queue that can't be
-  // delivered to the handler that scheduled them. It is absent when the engine
-  // has stopped reporting this metric for the subject.
-  uint64 current_count = 2 [features.field_presence = EXPLICIT];
+  // State is either the metric's value or a tombstone.
+  oneof state {
+    // Deadlines is the number of deadlines in the queue that can't be delivered
+    // to the handler that scheduled them.
+    CurrentCount deadlines = 2;
+
+    // Tombstone is set when the engine has stopped reporting this metric for
+    // the subject.
+    Tombstone tombstone = 3;
+  }
 }
 
 // QueueCommandsRemoved is the cumulative count of the commands that have been
@@ -112,10 +156,15 @@ message QueueCommandsRemoved {
   // Subject identifies the queue.
   QueueSubject subject = 1;
 
-  // CumulativeCount is the number of commands that have been removed from the
-  // queue. It is absent when the engine has stopped reporting this metric for
-  // the subject.
-  uint64 cumulative_count = 2 [features.field_presence = EXPLICIT];
+  // State is either the metric's value or a tombstone.
+  oneof state {
+    // Commands is the number of commands that have been removed from the queue.
+    CumulativeCount commands = 2;
+
+    // Tombstone is set when the engine has stopped reporting this metric for
+    // the subject.
+    Tombstone tombstone = 3;
+  }
 }
 
 // QueueDeadlinesRemoved is the cumulative count of the deadlines that have been
@@ -125,10 +174,16 @@ message QueueDeadlinesRemoved {
   // Subject identifies the queue.
   QueueSubject subject = 1;
 
-  // CumulativeCount is the number of deadlines that have been removed from the
-  // queue. It is absent when the engine has stopped reporting this metric for
-  // the subject.
-  uint64 cumulative_count = 2 [features.field_presence = EXPLICIT];
+  // State is either the metric's value or a tombstone.
+  oneof state {
+    // Deadlines is the number of deadlines that have been removed from the
+    // queue.
+    CumulativeCount deadlines = 2;
+
+    // Tombstone is set when the engine has stopped reporting this metric for
+    // the subject.
+    Tombstone tombstone = 3;
+  }
 }
 
 // ProcessInstanceQueueBindings is the number of a process handler's instances
@@ -144,8 +199,13 @@ message ProcessInstanceQueueBindings {
   // to if they are bound to one.
   HandlerQueueSubject subject = 1;
 
-  // CurrentCount is the number of instances bound to the queue, or to none. It
-  // is absent when the engine has stopped reporting this metric for the
-  // subject.
-  uint64 current_count = 2 [features.field_presence = EXPLICIT];
+  // State is either the metric's value or a tombstone.
+  oneof state {
+    // Instances is the number of instances bound to the queue, or to none.
+    CurrentCount instances = 2;
+
+    // Tombstone is set when the engine has stopped reporting this metric for
+    // the subject.
+    Tombstone tombstone = 3;
+  }
 }

@@ -4,6 +4,8 @@ package dogma.metrics.v1alpha1;
 option go_package = "github.com/dogmatiq/protobuf/metricsgrpc";
 
 import "github.com/dogmatiq/protobuf/metricsgrpc/subject.proto";
+import "github.com/dogmatiq/protobuf/metricsgrpc/tombstone.proto";
+import "github.com/dogmatiq/protobuf/metricsgrpc/value.proto";
 
 // HandlerCommandsReady is the number of commands of a specific type that are in
 // the "ready" delivery state.
@@ -13,10 +15,16 @@ message HandlerCommandsReady {
   // Subject identifies the handler and the type of command that is counted.
   HandlerMessageTypeSubject subject = 1;
 
-  // CurrentCount is the number of commands that are waiting to be delivered,
-  // and that have not had a failed delivery attempt. It is absent when the
-  // engine has stopped reporting this metric for the subject.
-  uint64 current_count = 2 [features.field_presence = EXPLICIT];
+  // State is either the metric's value or a tombstone.
+  oneof state {
+    // Commands is the number of commands that are waiting to be delivered, and
+    // that have not had a failed delivery attempt.
+    CurrentCount commands = 2;
+
+    // Tombstone is set when the engine has stopped reporting this metric for
+    // the subject.
+    Tombstone tombstone = 3;
+  }
 }
 
 // HandlerCommandsFailing is the number of commands of a specific type that are
@@ -27,10 +35,16 @@ message HandlerCommandsFailing {
   // Subject identifies the handler and the type of command that is counted.
   HandlerMessageTypeSubject subject = 1;
 
-  // CurrentCount is the number of commands that are waiting to be delivered,
-  // and that have had at least one failed delivery attempt. It is absent when
-  // the engine has stopped reporting this metric for the subject.
-  uint64 current_count = 2 [features.field_presence = EXPLICIT];
+  // State is either the metric's value or a tombstone.
+  oneof state {
+    // Commands is the number of commands that are waiting to be delivered, and
+    // that have had at least one failed delivery attempt.
+    CurrentCount commands = 2;
+
+    // Tombstone is set when the engine has stopped reporting this metric for
+    // the subject.
+    Tombstone tombstone = 3;
+  }
 }
 
 // HandlerCommandsHandled is the cumulative count of the commands of a specific
@@ -39,10 +53,15 @@ message HandlerCommandsHandled {
   // Subject identifies the handler and the type of command that is counted.
   HandlerMessageTypeSubject subject = 1;
 
-  // CumulativeCount is the number of commands that have been handled
-  // successfully. It is absent when the engine has stopped reporting this
-  // metric for the subject.
-  uint64 cumulative_count = 2 [features.field_presence = EXPLICIT];
+  // State is either the metric's value or a tombstone.
+  oneof state {
+    // Commands is the number of commands that have been handled successfully.
+    CumulativeCount commands = 2;
+
+    // Tombstone is set when the engine has stopped reporting this metric for
+    // the subject.
+    Tombstone tombstone = 3;
+  }
 }
 
 // HandlerDeadlinesScheduled is the number of deadlines of a specific type that
@@ -54,10 +73,16 @@ message HandlerDeadlinesScheduled {
   // Subject identifies the handler and the type of deadline that is counted.
   HandlerMessageTypeSubject subject = 1;
 
-  // CurrentCount is the number of the handler's deadlines that are waiting for
-  // their scheduled time. It is absent when the engine has stopped reporting
-  // this metric for the subject.
-  uint64 current_count = 2 [features.field_presence = EXPLICIT];
+  // State is either the metric's value or a tombstone.
+  oneof state {
+    // Deadlines is the number of the handler's deadlines that are waiting for
+    // their scheduled time.
+    CurrentCount deadlines = 2;
+
+    // Tombstone is set when the engine has stopped reporting this metric for
+    // the subject.
+    Tombstone tombstone = 3;
+  }
 }
 
 // HandlerDeadlinesReady is the number of deadlines of a specific type that are
@@ -69,10 +94,16 @@ message HandlerDeadlinesReady {
   // Subject identifies the handler and the type of deadline that is counted.
   HandlerMessageTypeSubject subject = 1;
 
-  // CurrentCount is the number of the handler's deadlines whose scheduled time
-  // has been reached, and that have not had a failed delivery attempt. It is
-  // absent when the engine has stopped reporting this metric for the subject.
-  uint64 current_count = 2 [features.field_presence = EXPLICIT];
+  // State is either the metric's value or a tombstone.
+  oneof state {
+    // Deadlines is the number of the handler's deadlines whose scheduled time
+    // has been reached, and that have not had a failed delivery attempt.
+    CurrentCount deadlines = 2;
+
+    // Tombstone is set when the engine has stopped reporting this metric for
+    // the subject.
+    Tombstone tombstone = 3;
+  }
 }
 
 // HandlerDeadlinesFailing is the number of deadlines of a specific type that
@@ -84,10 +115,16 @@ message HandlerDeadlinesFailing {
   // Subject identifies the handler and the type of deadline that is counted.
   HandlerMessageTypeSubject subject = 1;
 
-  // CurrentCount is the number of the handler's deadlines that are waiting to
-  // be delivered, and that have had at least one failed delivery attempt. It is
-  // absent when the engine has stopped reporting this metric for the subject.
-  uint64 current_count = 2 [features.field_presence = EXPLICIT];
+  // State is either the metric's value or a tombstone.
+  oneof state {
+    // Deadlines is the number of the handler's deadlines that are waiting to be
+    // delivered, and that have had at least one failed delivery attempt.
+    CurrentCount deadlines = 2;
+
+    // Tombstone is set when the engine has stopped reporting this metric for
+    // the subject.
+    Tombstone tombstone = 3;
+  }
 }
 
 // HandlerDeadlinesHandled is the cumulative count of the deadlines of a
@@ -97,10 +134,16 @@ message HandlerDeadlinesHandled {
   // Subject identifies the handler and the type of deadline that is counted.
   HandlerMessageTypeSubject subject = 1;
 
-  // CumulativeCount is the number of deadlines that the handler has handled
-  // successfully. It is absent when the engine has stopped reporting this
-  // metric for the subject.
-  uint64 cumulative_count = 2 [features.field_presence = EXPLICIT];
+  // State is either the metric's value or a tombstone.
+  oneof state {
+    // Deadlines is the number of deadlines that the handler has handled
+    // successfully.
+    CumulativeCount deadlines = 2;
+
+    // Tombstone is set when the engine has stopped reporting this metric for
+    // the subject.
+    Tombstone tombstone = 3;
+  }
 }
 
 // HandlerDeadlinesCanceled is the cumulative count of the deadlines of a
@@ -113,10 +156,15 @@ message HandlerDeadlinesCanceled {
   // Subject identifies the handler and the type of deadline that is counted.
   HandlerMessageTypeSubject subject = 1;
 
-  // CumulativeCount is the number of the handler's deadlines that were
-  // canceled. It is absent when the engine has stopped reporting this metric
-  // for the subject.
-  uint64 cumulative_count = 2 [features.field_presence = EXPLICIT];
+  // State is either the metric's value or a tombstone.
+  oneof state {
+    // Deadlines is the number of the handler's deadlines that were canceled.
+    CumulativeCount deadlines = 2;
+
+    // Tombstone is set when the engine has stopped reporting this metric for
+    // the subject.
+    Tombstone tombstone = 3;
+  }
 }
 
 // HandlerEventsRecorded is the cumulative count of the events of a specific
@@ -125,9 +173,15 @@ message HandlerEventsRecorded {
   // Subject identifies the handler and the type of event that is counted.
   HandlerMessageTypeSubject subject = 1;
 
-  // CumulativeCount is the number of events that have been recorded. It is
-  // absent when the engine has stopped reporting this metric for the subject.
-  uint64 cumulative_count = 2 [features.field_presence = EXPLICIT];
+  // State is either the metric's value or a tombstone.
+  oneof state {
+    // Events is the number of events that have been recorded.
+    CumulativeCount events = 2;
+
+    // Tombstone is set when the engine has stopped reporting this metric for
+    // the subject.
+    Tombstone tombstone = 3;
+  }
 }
 
 // HandlerEventsHandled is the cumulative count of the events of a specific type
@@ -137,9 +191,15 @@ message HandlerEventsHandled {
   // Subject identifies the handler and the type of event that is counted.
   HandlerMessageTypeSubject subject = 1;
 
-  // CumulativeCount is the number of events that the handler has handled. It is
-  // absent when the engine has stopped reporting this metric for the subject.
-  uint64 cumulative_count = 2 [features.field_presence = EXPLICIT];
+  // State is either the metric's value or a tombstone.
+  oneof state {
+    // Events is the number of events that the handler has handled.
+    CumulativeCount events = 2;
+
+    // Tombstone is set when the engine has stopped reporting this metric for
+    // the subject.
+    Tombstone tombstone = 3;
+  }
 }
 
 // HandlerEventsFailing is the number of events of a specific type whose
@@ -152,10 +212,16 @@ message HandlerEventsFailing {
   // Subject identifies the handler and the type of event that is counted.
   HandlerMessageTypeSubject subject = 1;
 
-  // CurrentCount is the number of events that the handler has not handled yet,
-  // and that have had at least one failed delivery attempt. It is absent when
-  // the engine has stopped reporting this metric for the subject.
-  uint64 current_count = 2 [features.field_presence = EXPLICIT];
+  // State is either the metric's value or a tombstone.
+  oneof state {
+    // Events is the number of events that the handler has not handled yet, and
+    // that have had at least one failed delivery attempt.
+    CurrentCount events = 2;
+
+    // Tombstone is set when the engine has stopped reporting this metric for
+    // the subject.
+    Tombstone tombstone = 3;
+  }
 }
 
 // ProcessInstancesEnded is the cumulative count of the instances of one process
@@ -164,7 +230,13 @@ message ProcessInstancesEnded {
   // Subject identifies the handler.
   HandlerSubject subject = 1;
 
-  // CumulativeCount is the number of instances that have ended. It is absent
-  // when the engine has stopped reporting this metric for the subject.
-  uint64 cumulative_count = 2 [features.field_presence = EXPLICIT];
+  // State is either the metric's value or a tombstone.
+  oneof state {
+    // Instances is the number of instances that have ended.
+    CumulativeCount instances = 2;
+
+    // Tombstone is set when the engine has stopped reporting this metric for
+    // the subject.
+    Tombstone tombstone = 3;
+  }
 }

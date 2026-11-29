@@ -6,13 +6,17 @@ import type { GenFile, GenMessage } from "@bufbuild/protobuf/codegenv2";
 import { fileDesc, messageDesc } from "@bufbuild/protobuf/codegenv2";
 import type { HandlerMessageTypeSubject, HandlerSubject } from "./subject_pb.js";
 import { file_github_com_dogmatiq_protobuf_metricsgrpc_subject } from "./subject_pb.js";
+import type { Tombstone } from "./tombstone_pb.js";
+import { file_github_com_dogmatiq_protobuf_metricsgrpc_tombstone } from "./tombstone_pb.js";
+import type { CumulativeCount, CurrentCount } from "./value_pb.js";
+import { file_github_com_dogmatiq_protobuf_metricsgrpc_value } from "./value_pb.js";
 import type { Message } from "@bufbuild/protobuf";
 
 /**
  * Describes the file github.com/dogmatiq/protobuf/metricsgrpc/sample_handler.proto.
  */
 export const file_github_com_dogmatiq_protobuf_metricsgrpc_sample_handler: GenFile = /*@__PURE__*/
-  fileDesc("Cj1naXRodWIuY29tL2RvZ21hdGlxL3Byb3RvYnVmL21ldHJpY3NncnBjL3NhbXBsZV9oYW5kbGVyLnByb3RvEhZkb2dtYS5tZXRyaWNzLnYxYWxwaGExIngKFEhhbmRsZXJDb21tYW5kc1JlYWR5EkIKB3N1YmplY3QYASABKAsyMS5kb2dtYS5tZXRyaWNzLnYxYWxwaGExLkhhbmRsZXJNZXNzYWdlVHlwZVN1YmplY3QSHAoNY3VycmVudF9jb3VudBgCIAEoBEIFqgECCAEiegoWSGFuZGxlckNvbW1hbmRzRmFpbGluZxJCCgdzdWJqZWN0GAEgASgLMjEuZG9nbWEubWV0cmljcy52MWFscGhhMS5IYW5kbGVyTWVzc2FnZVR5cGVTdWJqZWN0EhwKDWN1cnJlbnRfY291bnQYAiABKARCBaoBAggBIn0KFkhhbmRsZXJDb21tYW5kc0hhbmRsZWQSQgoHc3ViamVjdBgBIAEoCzIxLmRvZ21hLm1ldHJpY3MudjFhbHBoYTEuSGFuZGxlck1lc3NhZ2VUeXBlU3ViamVjdBIfChBjdW11bGF0aXZlX2NvdW50GAIgASgEQgWqAQIIASJ9ChlIYW5kbGVyRGVhZGxpbmVzU2NoZWR1bGVkEkIKB3N1YmplY3QYASABKAsyMS5kb2dtYS5tZXRyaWNzLnYxYWxwaGExLkhhbmRsZXJNZXNzYWdlVHlwZVN1YmplY3QSHAoNY3VycmVudF9jb3VudBgCIAEoBEIFqgECCAEieQoVSGFuZGxlckRlYWRsaW5lc1JlYWR5EkIKB3N1YmplY3QYASABKAsyMS5kb2dtYS5tZXRyaWNzLnYxYWxwaGExLkhhbmRsZXJNZXNzYWdlVHlwZVN1YmplY3QSHAoNY3VycmVudF9jb3VudBgCIAEoBEIFqgECCAEiewoXSGFuZGxlckRlYWRsaW5lc0ZhaWxpbmcSQgoHc3ViamVjdBgBIAEoCzIxLmRvZ21hLm1ldHJpY3MudjFhbHBoYTEuSGFuZGxlck1lc3NhZ2VUeXBlU3ViamVjdBIcCg1jdXJyZW50X2NvdW50GAIgASgEQgWqAQIIASJ+ChdIYW5kbGVyRGVhZGxpbmVzSGFuZGxlZBJCCgdzdWJqZWN0GAEgASgLMjEuZG9nbWEubWV0cmljcy52MWFscGhhMS5IYW5kbGVyTWVzc2FnZVR5cGVTdWJqZWN0Eh8KEGN1bXVsYXRpdmVfY291bnQYAiABKARCBaoBAggBIn8KGEhhbmRsZXJEZWFkbGluZXNDYW5jZWxlZBJCCgdzdWJqZWN0GAEgASgLMjEuZG9nbWEubWV0cmljcy52MWFscGhhMS5IYW5kbGVyTWVzc2FnZVR5cGVTdWJqZWN0Eh8KEGN1bXVsYXRpdmVfY291bnQYAiABKARCBaoBAggBInwKFUhhbmRsZXJFdmVudHNSZWNvcmRlZBJCCgdzdWJqZWN0GAEgASgLMjEuZG9nbWEubWV0cmljcy52MWFscGhhMS5IYW5kbGVyTWVzc2FnZVR5cGVTdWJqZWN0Eh8KEGN1bXVsYXRpdmVfY291bnQYAiABKARCBaoBAggBInsKFEhhbmRsZXJFdmVudHNIYW5kbGVkEkIKB3N1YmplY3QYASABKAsyMS5kb2dtYS5tZXRyaWNzLnYxYWxwaGExLkhhbmRsZXJNZXNzYWdlVHlwZVN1YmplY3QSHwoQY3VtdWxhdGl2ZV9jb3VudBgCIAEoBEIFqgECCAEieAoUSGFuZGxlckV2ZW50c0ZhaWxpbmcSQgoHc3ViamVjdBgBIAEoCzIxLmRvZ21hLm1ldHJpY3MudjFhbHBoYTEuSGFuZGxlck1lc3NhZ2VUeXBlU3ViamVjdBIcCg1jdXJyZW50X2NvdW50GAIgASgEQgWqAQIIASJxChVQcm9jZXNzSW5zdGFuY2VzRW5kZWQSNwoHc3ViamVjdBgBIAEoCzImLmRvZ21hLm1ldHJpY3MudjFhbHBoYTEuSGFuZGxlclN1YmplY3QSHwoQY3VtdWxhdGl2ZV9jb3VudBgCIAEoBEIFqgECCAFCKlooZ2l0aHViLmNvbS9kb2dtYXRpcS9wcm90b2J1Zi9tZXRyaWNzZ3JwY2IIZWRpdGlvbnNw6Qc", [file_github_com_dogmatiq_protobuf_metricsgrpc_subject]);
+  fileDesc("Cj1naXRodWIuY29tL2RvZ21hdGlxL3Byb3RvYnVmL21ldHJpY3NncnBjL3NhbXBsZV9oYW5kbGVyLnByb3RvEhZkb2dtYS5tZXRyaWNzLnYxYWxwaGExItUBChRIYW5kbGVyQ29tbWFuZHNSZWFkeRJCCgdzdWJqZWN0GAEgASgLMjEuZG9nbWEubWV0cmljcy52MWFscGhhMS5IYW5kbGVyTWVzc2FnZVR5cGVTdWJqZWN0EjgKCGNvbW1hbmRzGAIgASgLMiQuZG9nbWEubWV0cmljcy52MWFscGhhMS5DdXJyZW50Q291bnRIABI2Cgl0b21ic3RvbmUYAyABKAsyIS5kb2dtYS5tZXRyaWNzLnYxYWxwaGExLlRvbWJzdG9uZUgAQgcKBXN0YXRlItcBChZIYW5kbGVyQ29tbWFuZHNGYWlsaW5nEkIKB3N1YmplY3QYASABKAsyMS5kb2dtYS5tZXRyaWNzLnYxYWxwaGExLkhhbmRsZXJNZXNzYWdlVHlwZVN1YmplY3QSOAoIY29tbWFuZHMYAiABKAsyJC5kb2dtYS5tZXRyaWNzLnYxYWxwaGExLkN1cnJlbnRDb3VudEgAEjYKCXRvbWJzdG9uZRgDIAEoCzIhLmRvZ21hLm1ldHJpY3MudjFhbHBoYTEuVG9tYnN0b25lSABCBwoFc3RhdGUi2gEKFkhhbmRsZXJDb21tYW5kc0hhbmRsZWQSQgoHc3ViamVjdBgBIAEoCzIxLmRvZ21hLm1ldHJpY3MudjFhbHBoYTEuSGFuZGxlck1lc3NhZ2VUeXBlU3ViamVjdBI7Cghjb21tYW5kcxgCIAEoCzInLmRvZ21hLm1ldHJpY3MudjFhbHBoYTEuQ3VtdWxhdGl2ZUNvdW50SAASNgoJdG9tYnN0b25lGAMgASgLMiEuZG9nbWEubWV0cmljcy52MWFscGhhMS5Ub21ic3RvbmVIAEIHCgVzdGF0ZSLbAQoZSGFuZGxlckRlYWRsaW5lc1NjaGVkdWxlZBJCCgdzdWJqZWN0GAEgASgLMjEuZG9nbWEubWV0cmljcy52MWFscGhhMS5IYW5kbGVyTWVzc2FnZVR5cGVTdWJqZWN0EjkKCWRlYWRsaW5lcxgCIAEoCzIkLmRvZ21hLm1ldHJpY3MudjFhbHBoYTEuQ3VycmVudENvdW50SAASNgoJdG9tYnN0b25lGAMgASgLMiEuZG9nbWEubWV0cmljcy52MWFscGhhMS5Ub21ic3RvbmVIAEIHCgVzdGF0ZSLXAQoVSGFuZGxlckRlYWRsaW5lc1JlYWR5EkIKB3N1YmplY3QYASABKAsyMS5kb2dtYS5tZXRyaWNzLnYxYWxwaGExLkhhbmRsZXJNZXNzYWdlVHlwZVN1YmplY3QSOQoJZGVhZGxpbmVzGAIgASgLMiQuZG9nbWEubWV0cmljcy52MWFscGhhMS5DdXJyZW50Q291bnRIABI2Cgl0b21ic3RvbmUYAyABKAsyIS5kb2dtYS5tZXRyaWNzLnYxYWxwaGExLlRvbWJzdG9uZUgAQgcKBXN0YXRlItkBChdIYW5kbGVyRGVhZGxpbmVzRmFpbGluZxJCCgdzdWJqZWN0GAEgASgLMjEuZG9nbWEubWV0cmljcy52MWFscGhhMS5IYW5kbGVyTWVzc2FnZVR5cGVTdWJqZWN0EjkKCWRlYWRsaW5lcxgCIAEoCzIkLmRvZ21hLm1ldHJpY3MudjFhbHBoYTEuQ3VycmVudENvdW50SAASNgoJdG9tYnN0b25lGAMgASgLMiEuZG9nbWEubWV0cmljcy52MWFscGhhMS5Ub21ic3RvbmVIAEIHCgVzdGF0ZSLcAQoXSGFuZGxlckRlYWRsaW5lc0hhbmRsZWQSQgoHc3ViamVjdBgBIAEoCzIxLmRvZ21hLm1ldHJpY3MudjFhbHBoYTEuSGFuZGxlck1lc3NhZ2VUeXBlU3ViamVjdBI8CglkZWFkbGluZXMYAiABKAsyJy5kb2dtYS5tZXRyaWNzLnYxYWxwaGExLkN1bXVsYXRpdmVDb3VudEgAEjYKCXRvbWJzdG9uZRgDIAEoCzIhLmRvZ21hLm1ldHJpY3MudjFhbHBoYTEuVG9tYnN0b25lSABCBwoFc3RhdGUi3QEKGEhhbmRsZXJEZWFkbGluZXNDYW5jZWxlZBJCCgdzdWJqZWN0GAEgASgLMjEuZG9nbWEubWV0cmljcy52MWFscGhhMS5IYW5kbGVyTWVzc2FnZVR5cGVTdWJqZWN0EjwKCWRlYWRsaW5lcxgCIAEoCzInLmRvZ21hLm1ldHJpY3MudjFhbHBoYTEuQ3VtdWxhdGl2ZUNvdW50SAASNgoJdG9tYnN0b25lGAMgASgLMiEuZG9nbWEubWV0cmljcy52MWFscGhhMS5Ub21ic3RvbmVIAEIHCgVzdGF0ZSLXAQoVSGFuZGxlckV2ZW50c1JlY29yZGVkEkIKB3N1YmplY3QYASABKAsyMS5kb2dtYS5tZXRyaWNzLnYxYWxwaGExLkhhbmRsZXJNZXNzYWdlVHlwZVN1YmplY3QSOQoGZXZlbnRzGAIgASgLMicuZG9nbWEubWV0cmljcy52MWFscGhhMS5DdW11bGF0aXZlQ291bnRIABI2Cgl0b21ic3RvbmUYAyABKAsyIS5kb2dtYS5tZXRyaWNzLnYxYWxwaGExLlRvbWJzdG9uZUgAQgcKBXN0YXRlItYBChRIYW5kbGVyRXZlbnRzSGFuZGxlZBJCCgdzdWJqZWN0GAEgASgLMjEuZG9nbWEubWV0cmljcy52MWFscGhhMS5IYW5kbGVyTWVzc2FnZVR5cGVTdWJqZWN0EjkKBmV2ZW50cxgCIAEoCzInLmRvZ21hLm1ldHJpY3MudjFhbHBoYTEuQ3VtdWxhdGl2ZUNvdW50SAASNgoJdG9tYnN0b25lGAMgASgLMiEuZG9nbWEubWV0cmljcy52MWFscGhhMS5Ub21ic3RvbmVIAEIHCgVzdGF0ZSLTAQoUSGFuZGxlckV2ZW50c0ZhaWxpbmcSQgoHc3ViamVjdBgBIAEoCzIxLmRvZ21hLm1ldHJpY3MudjFhbHBoYTEuSGFuZGxlck1lc3NhZ2VUeXBlU3ViamVjdBI2CgZldmVudHMYAiABKAsyJC5kb2dtYS5tZXRyaWNzLnYxYWxwaGExLkN1cnJlbnRDb3VudEgAEjYKCXRvbWJzdG9uZRgDIAEoCzIhLmRvZ21hLm1ldHJpY3MudjFhbHBoYTEuVG9tYnN0b25lSABCBwoFc3RhdGUizwEKFVByb2Nlc3NJbnN0YW5jZXNFbmRlZBI3CgdzdWJqZWN0GAEgASgLMiYuZG9nbWEubWV0cmljcy52MWFscGhhMS5IYW5kbGVyU3ViamVjdBI8CglpbnN0YW5jZXMYAiABKAsyJy5kb2dtYS5tZXRyaWNzLnYxYWxwaGExLkN1bXVsYXRpdmVDb3VudEgAEjYKCXRvbWJzdG9uZRgDIAEoCzIhLmRvZ21hLm1ldHJpY3MudjFhbHBoYTEuVG9tYnN0b25lSABCBwoFc3RhdGVCKlooZ2l0aHViLmNvbS9kb2dtYXRpcS9wcm90b2J1Zi9tZXRyaWNzZ3JwY2IIZWRpdGlvbnNw6Qc", [file_github_com_dogmatiq_protobuf_metricsgrpc_subject, file_github_com_dogmatiq_protobuf_metricsgrpc_tombstone, file_github_com_dogmatiq_protobuf_metricsgrpc_value]);
 
 /**
  * HandlerCommandsReady is the number of commands of a specific type that are in
@@ -31,13 +35,29 @@ export type HandlerCommandsReady = Message<"dogma.metrics.v1alpha1.HandlerComman
   subject?: HandlerMessageTypeSubject | undefined;
 
   /**
-   * CurrentCount is the number of commands that are waiting to be delivered,
-   * and that have not had a failed delivery attempt. It is absent when the
-   * engine has stopped reporting this metric for the subject.
+   * State is either the metric's value or a tombstone.
    *
-   * @generated from field: uint64 current_count = 2 [features.field_presence = EXPLICIT];
+   * @generated from oneof dogma.metrics.v1alpha1.HandlerCommandsReady.state
    */
-  currentCount: bigint;
+  state: {
+    /**
+     * Commands is the number of commands that are waiting to be delivered, and
+     * that have not had a failed delivery attempt.
+     *
+     * @generated from field: dogma.metrics.v1alpha1.CurrentCount commands = 2;
+     */
+    value: CurrentCount;
+    case: "commands";
+  } | {
+    /**
+     * Tombstone is set when the engine has stopped reporting this metric for
+     * the subject.
+     *
+     * @generated from field: dogma.metrics.v1alpha1.Tombstone tombstone = 3;
+     */
+    value: Tombstone;
+    case: "tombstone";
+  } | { case: undefined; value?: undefined };
 };
 
 /**
@@ -64,13 +84,29 @@ export type HandlerCommandsFailing = Message<"dogma.metrics.v1alpha1.HandlerComm
   subject?: HandlerMessageTypeSubject | undefined;
 
   /**
-   * CurrentCount is the number of commands that are waiting to be delivered,
-   * and that have had at least one failed delivery attempt. It is absent when
-   * the engine has stopped reporting this metric for the subject.
+   * State is either the metric's value or a tombstone.
    *
-   * @generated from field: uint64 current_count = 2 [features.field_presence = EXPLICIT];
+   * @generated from oneof dogma.metrics.v1alpha1.HandlerCommandsFailing.state
    */
-  currentCount: bigint;
+  state: {
+    /**
+     * Commands is the number of commands that are waiting to be delivered, and
+     * that have had at least one failed delivery attempt.
+     *
+     * @generated from field: dogma.metrics.v1alpha1.CurrentCount commands = 2;
+     */
+    value: CurrentCount;
+    case: "commands";
+  } | {
+    /**
+     * Tombstone is set when the engine has stopped reporting this metric for
+     * the subject.
+     *
+     * @generated from field: dogma.metrics.v1alpha1.Tombstone tombstone = 3;
+     */
+    value: Tombstone;
+    case: "tombstone";
+  } | { case: undefined; value?: undefined };
 };
 
 /**
@@ -95,13 +131,28 @@ export type HandlerCommandsHandled = Message<"dogma.metrics.v1alpha1.HandlerComm
   subject?: HandlerMessageTypeSubject | undefined;
 
   /**
-   * CumulativeCount is the number of commands that have been handled
-   * successfully. It is absent when the engine has stopped reporting this
-   * metric for the subject.
+   * State is either the metric's value or a tombstone.
    *
-   * @generated from field: uint64 cumulative_count = 2 [features.field_presence = EXPLICIT];
+   * @generated from oneof dogma.metrics.v1alpha1.HandlerCommandsHandled.state
    */
-  cumulativeCount: bigint;
+  state: {
+    /**
+     * Commands is the number of commands that have been handled successfully.
+     *
+     * @generated from field: dogma.metrics.v1alpha1.CumulativeCount commands = 2;
+     */
+    value: CumulativeCount;
+    case: "commands";
+  } | {
+    /**
+     * Tombstone is set when the engine has stopped reporting this metric for
+     * the subject.
+     *
+     * @generated from field: dogma.metrics.v1alpha1.Tombstone tombstone = 3;
+     */
+    value: Tombstone;
+    case: "tombstone";
+  } | { case: undefined; value?: undefined };
 };
 
 /**
@@ -129,13 +180,29 @@ export type HandlerDeadlinesScheduled = Message<"dogma.metrics.v1alpha1.HandlerD
   subject?: HandlerMessageTypeSubject | undefined;
 
   /**
-   * CurrentCount is the number of the handler's deadlines that are waiting for
-   * their scheduled time. It is absent when the engine has stopped reporting
-   * this metric for the subject.
+   * State is either the metric's value or a tombstone.
    *
-   * @generated from field: uint64 current_count = 2 [features.field_presence = EXPLICIT];
+   * @generated from oneof dogma.metrics.v1alpha1.HandlerDeadlinesScheduled.state
    */
-  currentCount: bigint;
+  state: {
+    /**
+     * Deadlines is the number of the handler's deadlines that are waiting for
+     * their scheduled time.
+     *
+     * @generated from field: dogma.metrics.v1alpha1.CurrentCount deadlines = 2;
+     */
+    value: CurrentCount;
+    case: "deadlines";
+  } | {
+    /**
+     * Tombstone is set when the engine has stopped reporting this metric for
+     * the subject.
+     *
+     * @generated from field: dogma.metrics.v1alpha1.Tombstone tombstone = 3;
+     */
+    value: Tombstone;
+    case: "tombstone";
+  } | { case: undefined; value?: undefined };
 };
 
 /**
@@ -163,13 +230,29 @@ export type HandlerDeadlinesReady = Message<"dogma.metrics.v1alpha1.HandlerDeadl
   subject?: HandlerMessageTypeSubject | undefined;
 
   /**
-   * CurrentCount is the number of the handler's deadlines whose scheduled time
-   * has been reached, and that have not had a failed delivery attempt. It is
-   * absent when the engine has stopped reporting this metric for the subject.
+   * State is either the metric's value or a tombstone.
    *
-   * @generated from field: uint64 current_count = 2 [features.field_presence = EXPLICIT];
+   * @generated from oneof dogma.metrics.v1alpha1.HandlerDeadlinesReady.state
    */
-  currentCount: bigint;
+  state: {
+    /**
+     * Deadlines is the number of the handler's deadlines whose scheduled time
+     * has been reached, and that have not had a failed delivery attempt.
+     *
+     * @generated from field: dogma.metrics.v1alpha1.CurrentCount deadlines = 2;
+     */
+    value: CurrentCount;
+    case: "deadlines";
+  } | {
+    /**
+     * Tombstone is set when the engine has stopped reporting this metric for
+     * the subject.
+     *
+     * @generated from field: dogma.metrics.v1alpha1.Tombstone tombstone = 3;
+     */
+    value: Tombstone;
+    case: "tombstone";
+  } | { case: undefined; value?: undefined };
 };
 
 /**
@@ -197,13 +280,29 @@ export type HandlerDeadlinesFailing = Message<"dogma.metrics.v1alpha1.HandlerDea
   subject?: HandlerMessageTypeSubject | undefined;
 
   /**
-   * CurrentCount is the number of the handler's deadlines that are waiting to
-   * be delivered, and that have had at least one failed delivery attempt. It is
-   * absent when the engine has stopped reporting this metric for the subject.
+   * State is either the metric's value or a tombstone.
    *
-   * @generated from field: uint64 current_count = 2 [features.field_presence = EXPLICIT];
+   * @generated from oneof dogma.metrics.v1alpha1.HandlerDeadlinesFailing.state
    */
-  currentCount: bigint;
+  state: {
+    /**
+     * Deadlines is the number of the handler's deadlines that are waiting to be
+     * delivered, and that have had at least one failed delivery attempt.
+     *
+     * @generated from field: dogma.metrics.v1alpha1.CurrentCount deadlines = 2;
+     */
+    value: CurrentCount;
+    case: "deadlines";
+  } | {
+    /**
+     * Tombstone is set when the engine has stopped reporting this metric for
+     * the subject.
+     *
+     * @generated from field: dogma.metrics.v1alpha1.Tombstone tombstone = 3;
+     */
+    value: Tombstone;
+    case: "tombstone";
+  } | { case: undefined; value?: undefined };
 };
 
 /**
@@ -229,13 +328,29 @@ export type HandlerDeadlinesHandled = Message<"dogma.metrics.v1alpha1.HandlerDea
   subject?: HandlerMessageTypeSubject | undefined;
 
   /**
-   * CumulativeCount is the number of deadlines that the handler has handled
-   * successfully. It is absent when the engine has stopped reporting this
-   * metric for the subject.
+   * State is either the metric's value or a tombstone.
    *
-   * @generated from field: uint64 cumulative_count = 2 [features.field_presence = EXPLICIT];
+   * @generated from oneof dogma.metrics.v1alpha1.HandlerDeadlinesHandled.state
    */
-  cumulativeCount: bigint;
+  state: {
+    /**
+     * Deadlines is the number of deadlines that the handler has handled
+     * successfully.
+     *
+     * @generated from field: dogma.metrics.v1alpha1.CumulativeCount deadlines = 2;
+     */
+    value: CumulativeCount;
+    case: "deadlines";
+  } | {
+    /**
+     * Tombstone is set when the engine has stopped reporting this metric for
+     * the subject.
+     *
+     * @generated from field: dogma.metrics.v1alpha1.Tombstone tombstone = 3;
+     */
+    value: Tombstone;
+    case: "tombstone";
+  } | { case: undefined; value?: undefined };
 };
 
 /**
@@ -264,13 +379,28 @@ export type HandlerDeadlinesCanceled = Message<"dogma.metrics.v1alpha1.HandlerDe
   subject?: HandlerMessageTypeSubject | undefined;
 
   /**
-   * CumulativeCount is the number of the handler's deadlines that were
-   * canceled. It is absent when the engine has stopped reporting this metric
-   * for the subject.
+   * State is either the metric's value or a tombstone.
    *
-   * @generated from field: uint64 cumulative_count = 2 [features.field_presence = EXPLICIT];
+   * @generated from oneof dogma.metrics.v1alpha1.HandlerDeadlinesCanceled.state
    */
-  cumulativeCount: bigint;
+  state: {
+    /**
+     * Deadlines is the number of the handler's deadlines that were canceled.
+     *
+     * @generated from field: dogma.metrics.v1alpha1.CumulativeCount deadlines = 2;
+     */
+    value: CumulativeCount;
+    case: "deadlines";
+  } | {
+    /**
+     * Tombstone is set when the engine has stopped reporting this metric for
+     * the subject.
+     *
+     * @generated from field: dogma.metrics.v1alpha1.Tombstone tombstone = 3;
+     */
+    value: Tombstone;
+    case: "tombstone";
+  } | { case: undefined; value?: undefined };
 };
 
 /**
@@ -295,12 +425,28 @@ export type HandlerEventsRecorded = Message<"dogma.metrics.v1alpha1.HandlerEvent
   subject?: HandlerMessageTypeSubject | undefined;
 
   /**
-   * CumulativeCount is the number of events that have been recorded. It is
-   * absent when the engine has stopped reporting this metric for the subject.
+   * State is either the metric's value or a tombstone.
    *
-   * @generated from field: uint64 cumulative_count = 2 [features.field_presence = EXPLICIT];
+   * @generated from oneof dogma.metrics.v1alpha1.HandlerEventsRecorded.state
    */
-  cumulativeCount: bigint;
+  state: {
+    /**
+     * Events is the number of events that have been recorded.
+     *
+     * @generated from field: dogma.metrics.v1alpha1.CumulativeCount events = 2;
+     */
+    value: CumulativeCount;
+    case: "events";
+  } | {
+    /**
+     * Tombstone is set when the engine has stopped reporting this metric for
+     * the subject.
+     *
+     * @generated from field: dogma.metrics.v1alpha1.Tombstone tombstone = 3;
+     */
+    value: Tombstone;
+    case: "tombstone";
+  } | { case: undefined; value?: undefined };
 };
 
 /**
@@ -326,12 +472,28 @@ export type HandlerEventsHandled = Message<"dogma.metrics.v1alpha1.HandlerEvents
   subject?: HandlerMessageTypeSubject | undefined;
 
   /**
-   * CumulativeCount is the number of events that the handler has handled. It is
-   * absent when the engine has stopped reporting this metric for the subject.
+   * State is either the metric's value or a tombstone.
    *
-   * @generated from field: uint64 cumulative_count = 2 [features.field_presence = EXPLICIT];
+   * @generated from oneof dogma.metrics.v1alpha1.HandlerEventsHandled.state
    */
-  cumulativeCount: bigint;
+  state: {
+    /**
+     * Events is the number of events that the handler has handled.
+     *
+     * @generated from field: dogma.metrics.v1alpha1.CumulativeCount events = 2;
+     */
+    value: CumulativeCount;
+    case: "events";
+  } | {
+    /**
+     * Tombstone is set when the engine has stopped reporting this metric for
+     * the subject.
+     *
+     * @generated from field: dogma.metrics.v1alpha1.Tombstone tombstone = 3;
+     */
+    value: Tombstone;
+    case: "tombstone";
+  } | { case: undefined; value?: undefined };
 };
 
 /**
@@ -360,13 +522,29 @@ export type HandlerEventsFailing = Message<"dogma.metrics.v1alpha1.HandlerEvents
   subject?: HandlerMessageTypeSubject | undefined;
 
   /**
-   * CurrentCount is the number of events that the handler has not handled yet,
-   * and that have had at least one failed delivery attempt. It is absent when
-   * the engine has stopped reporting this metric for the subject.
+   * State is either the metric's value or a tombstone.
    *
-   * @generated from field: uint64 current_count = 2 [features.field_presence = EXPLICIT];
+   * @generated from oneof dogma.metrics.v1alpha1.HandlerEventsFailing.state
    */
-  currentCount: bigint;
+  state: {
+    /**
+     * Events is the number of events that the handler has not handled yet, and
+     * that have had at least one failed delivery attempt.
+     *
+     * @generated from field: dogma.metrics.v1alpha1.CurrentCount events = 2;
+     */
+    value: CurrentCount;
+    case: "events";
+  } | {
+    /**
+     * Tombstone is set when the engine has stopped reporting this metric for
+     * the subject.
+     *
+     * @generated from field: dogma.metrics.v1alpha1.Tombstone tombstone = 3;
+     */
+    value: Tombstone;
+    case: "tombstone";
+  } | { case: undefined; value?: undefined };
 };
 
 /**
@@ -391,12 +569,28 @@ export type ProcessInstancesEnded = Message<"dogma.metrics.v1alpha1.ProcessInsta
   subject?: HandlerSubject | undefined;
 
   /**
-   * CumulativeCount is the number of instances that have ended. It is absent
-   * when the engine has stopped reporting this metric for the subject.
+   * State is either the metric's value or a tombstone.
    *
-   * @generated from field: uint64 cumulative_count = 2 [features.field_presence = EXPLICIT];
+   * @generated from oneof dogma.metrics.v1alpha1.ProcessInstancesEnded.state
    */
-  cumulativeCount: bigint;
+  state: {
+    /**
+     * Instances is the number of instances that have ended.
+     *
+     * @generated from field: dogma.metrics.v1alpha1.CumulativeCount instances = 2;
+     */
+    value: CumulativeCount;
+    case: "instances";
+  } | {
+    /**
+     * Tombstone is set when the engine has stopped reporting this metric for
+     * the subject.
+     *
+     * @generated from field: dogma.metrics.v1alpha1.Tombstone tombstone = 3;
+     */
+    value: Tombstone;
+    case: "tombstone";
+  } | { case: undefined; value?: undefined };
 };
 
 /**

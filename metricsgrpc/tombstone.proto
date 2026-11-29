@@ -1,0 +1,8 @@
+edition = "2024";
+package dogma.metrics.v1alpha1;
+
+option go_package = "github.com/dogmatiq/protobuf/metricsgrpc";
+
+// Tombstone is the state of a metric that the engine has stopped reporting for
+// a subject.
+message Tombstone {}

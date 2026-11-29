@@ -6,6 +6,8 @@ option go_package = "github.com/dogmatiq/protobuf/metricsgrpc";
 import "google/protobuf/empty.proto";
 import "google/protobuf/timestamp.proto";
 import "github.com/dogmatiq/protobuf/metricsgrpc/subject.proto";
+import "github.com/dogmatiq/protobuf/metricsgrpc/tombstone.proto";
+import "github.com/dogmatiq/protobuf/metricsgrpc/value.proto";
 
 // EventStreamLength is the number of events on one event stream, which is an
 // ordered sequence of events in which each event has an offset. The first
@@ -14,16 +16,16 @@ message EventStreamLength {
   // Subject identifies the event stream.
   EventStreamSubject subject = 1;
 
-  // Watermark is the number of events on the stream, which is also the offset
-  // at which the next event will be appended. It never decreases, so a client
-  // that has seen a value knows that the stream has at least that many events.
-  // It is absent when the engine has stopped reporting this metric for the
-  // subject.
-  //
-  // While ownership of the stream moves from one node to another, both may
-  // report it. Both counts are positions on the same stream, so the value for
-  // the whole cluster is the greatest value that any node reports.
-  uint64 watermark = 2 [features.field_presence = EXPLICIT];
+  // State is either the metric's value or a tombstone.
+  oneof state {
+    // Length is the number of events on the stream, which is also the offset at
+    // which the next event will be appended.
+    Watermark length = 2;
+
+    // Tombstone is set when the engine has stopped reporting this metric for
+    // the subject.
+    Tombstone tombstone = 3;
+  }
 }
 
 // AggregateInstanceEventStreamBindings is the number of an aggregate handler's
@@ -36,9 +38,15 @@ message AggregateInstanceEventStreamBindings {
   // bound to.
   HandlerEventStreamSubject subject = 1;
 
-  // CurrentCount is the number of instances bound to the event stream. It is
-  // absent when the engine has stopped reporting this metric for the subject.
-  uint64 current_count = 2 [features.field_presence = EXPLICIT];
+  // State is either the metric's value or a tombstone.
+  oneof state {
+    // Instances is the number of instances bound to the event stream.
+    CurrentCount instances = 2;
+
+    // Tombstone is set when the engine has stopped reporting this metric for
+    // the subject.
+    Tombstone tombstone = 3;
+  }
 }
 
 // HandlerEventStreamLag is the number of events on one event stream, of any
@@ -56,14 +64,17 @@ message HandlerEventStreamLag {
   // Subject identifies the handler and the event stream.
   HandlerEventStreamSubject subject = 1;
 
-  // Gauge is the number of events after the offset that the handler has
-  // reached. It is zero when the handler has handled or skipped every event
-  // that the engine knows is on the stream. It is absent when the engine has
-  // stopped reporting this metric for the subject.
-  //
-  // Several nodes can report the lag of one handler on one stream, so adding
-  // their values counts the same events more than once.
-  uint64 gauge = 2 [features.field_presence = EXPLICIT];
+  // State is either the metric's value or a tombstone.
+  oneof state {
+    // Lag is the number of events after the offset that the handler has
+    // reached. It is zero when the handler has handled or skipped every event
+    // that the engine knows is on the stream.
+    Gauge lag = 2;
+
+    // Tombstone is set when the engine has stopped reporting this metric for
+    // the subject.
+    Tombstone tombstone = 3;
+  }
 }
 
 // HandlerEventStreamStaleness is the creation time of the oldest event on one
@@ -80,15 +91,14 @@ message HandlerEventStreamLag {
 //
 // The stream may be one of another engine's event streams, and the engine may
 // not have received the event yet. An engine that does not know the creation
-// time sends a tombstone.
+// time sends a tombstone state.
 message HandlerEventStreamStaleness {
   // Subject identifies the handler and the event stream.
   HandlerEventStreamSubject subject = 1;
 
-  // Value has one case for a handler that is behind, and one for a handler that
-  // has caught up. Neither case is set when the engine has stopped reporting
-  // this metric for the subject.
-  oneof value {
+  // State is created_at while the handler is behind, caught_up when it has
+  // caught up, or a tombstone.
+  oneof state {
     // CreatedAt is the creation time of the oldest event on the stream that the
     // handler has neither handled nor skipped, as the created_at of the event's
     // envelope gives it.
@@ -97,5 +107,9 @@ message HandlerEventStreamStaleness {
     // CaughtUp is set when the handler has handled or skipped every event that
     // the engine knows is on the stream.
     google.protobuf.Empty caught_up = 3;
+
+    // Tombstone is set when the engine has stopped reporting this metric for
+    // the subject.
+    Tombstone tombstone = 4;
   }
 }

@@ -1,0 +1,49 @@
+edition = "2024";
+package dogma.metrics.v1alpha1;
+
+option go_package = "github.com/dogmatiq/protobuf/metricsgrpc";
+
+// CurrentCount is the number of things that exist when the engine measures
+// them.
+//
+// A client can add up the current counts of one subject from every node of a
+// cluster to estimate the value for the whole cluster. A client that adds up
+// these counts must add zero for a node while the state in that node's latest
+// Sample is a tombstone.
+message CurrentCount {
+  // Count is the number of things that exist when the engine measures them.
+  uint64 count = 1 [features.field_presence = IMPLICIT];
+}
+
+// CumulativeCount is the number of times that something has happened since the
+// engine started counting.
+//
+// Within one response stream, the engine lowers a cumulative count only by
+// starting again from zero.
+//
+// A client can add up the cumulative counts of one subject from every node of a
+// cluster to estimate the value for the whole cluster. A client that adds up
+// these counts must add zero for a node while the state in that node's latest
+// Sample is a tombstone.
+message CumulativeCount {
+  // Count is the number of times that something has happened since the engine
+  // started counting.
+  uint64 count = 1 [features.field_presence = IMPLICIT];
+}
+
+// Watermark is a number that never decreases, so a client that has seen one
+// level knows that the number has reached at least that level.
+//
+// Several nodes can report one watermark, so the value for the whole cluster is
+// the greatest level that any node reports.
+message Watermark {
+  // Level is the number that the watermark has reached.
+  uint64 level = 1 [features.field_presence = IMPLICIT];
+}
+
+// Gauge is a number that can rise and fall, and that several nodes can report,
+// so adding their values can count one thing more than once.
+message Gauge {
+  // Level is the number when the engine measures it.
+  uint64 level = 1 [features.field_presence = IMPLICIT];
+}

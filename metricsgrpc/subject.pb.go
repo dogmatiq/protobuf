@@ -21,6 +21,403 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+// Subject is what a metric describes, such as one queue or one handler.
+//
+// It holds any one of the subject messages. Each metric's message has a subject
+// field of one of those types.
+type Subject struct {
+	state           protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Kind isSubject_Kind         `protobuf_oneof:"kind"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *Subject) Reset() {
+	*x = Subject{}
+	mi := &file_github_com_dogmatiq_protobuf_metricsgrpc_subject_proto_msgTypes[0]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Subject) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Subject) ProtoMessage() {}
+
+func (x *Subject) ProtoReflect() protoreflect.Message {
+	mi := &file_github_com_dogmatiq_protobuf_metricsgrpc_subject_proto_msgTypes[0]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *Subject) GetEventStream() *EventStreamSubject {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Kind.(*subject_EventStream); ok {
+			return x.EventStream
+		}
+	}
+	return nil
+}
+
+func (x *Subject) GetHandler() *HandlerSubject {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Kind.(*subject_Handler); ok {
+			return x.Handler
+		}
+	}
+	return nil
+}
+
+func (x *Subject) GetHandlerEventStream() *HandlerEventStreamSubject {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Kind.(*subject_HandlerEventStream); ok {
+			return x.HandlerEventStream
+		}
+	}
+	return nil
+}
+
+func (x *Subject) GetHandlerMessageType() *HandlerMessageTypeSubject {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Kind.(*subject_HandlerMessageType); ok {
+			return x.HandlerMessageType
+		}
+	}
+	return nil
+}
+
+func (x *Subject) GetHandlerQueue() *HandlerQueueSubject {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Kind.(*subject_HandlerQueue); ok {
+			return x.HandlerQueue
+		}
+	}
+	return nil
+}
+
+func (x *Subject) GetQueue() *QueueSubject {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Kind.(*subject_Queue); ok {
+			return x.Queue
+		}
+	}
+	return nil
+}
+
+func (x *Subject) GetQueueMessageType() *QueueMessageTypeSubject {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Kind.(*subject_QueueMessageType); ok {
+			return x.QueueMessageType
+		}
+	}
+	return nil
+}
+
+func (x *Subject) SetEventStream(v *EventStreamSubject) {
+	if v == nil {
+		x.xxx_hidden_Kind = nil
+		return
+	}
+	x.xxx_hidden_Kind = &subject_EventStream{v}
+}
+
+func (x *Subject) SetHandler(v *HandlerSubject) {
+	if v == nil {
+		x.xxx_hidden_Kind = nil
+		return
+	}
+	x.xxx_hidden_Kind = &subject_Handler{v}
+}
+
+func (x *Subject) SetHandlerEventStream(v *HandlerEventStreamSubject) {
+	if v == nil {
+		x.xxx_hidden_Kind = nil
+		return
+	}
+	x.xxx_hidden_Kind = &subject_HandlerEventStream{v}
+}
+
+func (x *Subject) SetHandlerMessageType(v *HandlerMessageTypeSubject) {
+	if v == nil {
+		x.xxx_hidden_Kind = nil
+		return
+	}
+	x.xxx_hidden_Kind = &subject_HandlerMessageType{v}
+}
+
+func (x *Subject) SetHandlerQueue(v *HandlerQueueSubject) {
+	if v == nil {
+		x.xxx_hidden_Kind = nil
+		return
+	}
+	x.xxx_hidden_Kind = &subject_HandlerQueue{v}
+}
+
+func (x *Subject) SetQueue(v *QueueSubject) {
+	if v == nil {
+		x.xxx_hidden_Kind = nil
+		return
+	}
+	x.xxx_hidden_Kind = &subject_Queue{v}
+}
+
+func (x *Subject) SetQueueMessageType(v *QueueMessageTypeSubject) {
+	if v == nil {
+		x.xxx_hidden_Kind = nil
+		return
+	}
+	x.xxx_hidden_Kind = &subject_QueueMessageType{v}
+}
+
+func (x *Subject) HasKind() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_Kind != nil
+}
+
+func (x *Subject) HasEventStream() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Kind.(*subject_EventStream)
+	return ok
+}
+
+func (x *Subject) HasHandler() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Kind.(*subject_Handler)
+	return ok
+}
+
+func (x *Subject) HasHandlerEventStream() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Kind.(*subject_HandlerEventStream)
+	return ok
+}
+
+func (x *Subject) HasHandlerMessageType() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Kind.(*subject_HandlerMessageType)
+	return ok
+}
+
+func (x *Subject) HasHandlerQueue() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Kind.(*subject_HandlerQueue)
+	return ok
+}
+
+func (x *Subject) HasQueue() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Kind.(*subject_Queue)
+	return ok
+}
+
+func (x *Subject) HasQueueMessageType() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Kind.(*subject_QueueMessageType)
+	return ok
+}
+
+func (x *Subject) ClearKind() {
+	x.xxx_hidden_Kind = nil
+}
+
+func (x *Subject) ClearEventStream() {
+	if _, ok := x.xxx_hidden_Kind.(*subject_EventStream); ok {
+		x.xxx_hidden_Kind = nil
+	}
+}
+
+func (x *Subject) ClearHandler() {
+	if _, ok := x.xxx_hidden_Kind.(*subject_Handler); ok {
+		x.xxx_hidden_Kind = nil
+	}
+}
+
+func (x *Subject) ClearHandlerEventStream() {
+	if _, ok := x.xxx_hidden_Kind.(*subject_HandlerEventStream); ok {
+		x.xxx_hidden_Kind = nil
+	}
+}
+
+func (x *Subject) ClearHandlerMessageType() {
+	if _, ok := x.xxx_hidden_Kind.(*subject_HandlerMessageType); ok {
+		x.xxx_hidden_Kind = nil
+	}
+}
+
+func (x *Subject) ClearHandlerQueue() {
+	if _, ok := x.xxx_hidden_Kind.(*subject_HandlerQueue); ok {
+		x.xxx_hidden_Kind = nil
+	}
+}
+
+func (x *Subject) ClearQueue() {
+	if _, ok := x.xxx_hidden_Kind.(*subject_Queue); ok {
+		x.xxx_hidden_Kind = nil
+	}
+}
+
+func (x *Subject) ClearQueueMessageType() {
+	if _, ok := x.xxx_hidden_Kind.(*subject_QueueMessageType); ok {
+		x.xxx_hidden_Kind = nil
+	}
+}
+
+const Subject_Kind_not_set_case case_Subject_Kind = 0
+const Subject_EventStream_case case_Subject_Kind = 1
+const Subject_Handler_case case_Subject_Kind = 2
+const Subject_HandlerEventStream_case case_Subject_Kind = 3
+const Subject_HandlerMessageType_case case_Subject_Kind = 4
+const Subject_HandlerQueue_case case_Subject_Kind = 5
+const Subject_Queue_case case_Subject_Kind = 6
+const Subject_QueueMessageType_case case_Subject_Kind = 7
+
+func (x *Subject) WhichKind() case_Subject_Kind {
+	if x == nil {
+		return Subject_Kind_not_set_case
+	}
+	switch x.xxx_hidden_Kind.(type) {
+	case *subject_EventStream:
+		return Subject_EventStream_case
+	case *subject_Handler:
+		return Subject_Handler_case
+	case *subject_HandlerEventStream:
+		return Subject_HandlerEventStream_case
+	case *subject_HandlerMessageType:
+		return Subject_HandlerMessageType_case
+	case *subject_HandlerQueue:
+		return Subject_HandlerQueue_case
+	case *subject_Queue:
+		return Subject_Queue_case
+	case *subject_QueueMessageType:
+		return Subject_QueueMessageType_case
+	default:
+		return Subject_Kind_not_set_case
+	}
+}
+
+type Subject_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	// Kind is one of the subject messages.
+
+	// Fields of oneof xxx_hidden_Kind:
+	EventStream        *EventStreamSubject
+	Handler            *HandlerSubject
+	HandlerEventStream *HandlerEventStreamSubject
+	HandlerMessageType *HandlerMessageTypeSubject
+	HandlerQueue       *HandlerQueueSubject
+	Queue              *QueueSubject
+	QueueMessageType   *QueueMessageTypeSubject
+	// -- end of xxx_hidden_Kind
+}
+
+func (b0 Subject_builder) Build() *Subject {
+	m0 := &Subject{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.EventStream != nil {
+		x.xxx_hidden_Kind = &subject_EventStream{b.EventStream}
+	}
+	if b.Handler != nil {
+		x.xxx_hidden_Kind = &subject_Handler{b.Handler}
+	}
+	if b.HandlerEventStream != nil {
+		x.xxx_hidden_Kind = &subject_HandlerEventStream{b.HandlerEventStream}
+	}
+	if b.HandlerMessageType != nil {
+		x.xxx_hidden_Kind = &subject_HandlerMessageType{b.HandlerMessageType}
+	}
+	if b.HandlerQueue != nil {
+		x.xxx_hidden_Kind = &subject_HandlerQueue{b.HandlerQueue}
+	}
+	if b.Queue != nil {
+		x.xxx_hidden_Kind = &subject_Queue{b.Queue}
+	}
+	if b.QueueMessageType != nil {
+		x.xxx_hidden_Kind = &subject_QueueMessageType{b.QueueMessageType}
+	}
+	return m0
+}
+
+type case_Subject_Kind protoreflect.FieldNumber
+
+func (x case_Subject_Kind) String() string {
+	md := file_github_com_dogmatiq_protobuf_metricsgrpc_subject_proto_msgTypes[0].Descriptor()
+	if x == 0 {
+		return "not set"
+	}
+	return protoimpl.X.MessageFieldStringOf(md, protoreflect.FieldNumber(x))
+}
+
+type isSubject_Kind interface {
+	isSubject_Kind()
+}
+
+type subject_EventStream struct {
+	EventStream *EventStreamSubject `protobuf:"bytes,1,opt,name=event_stream,json=eventStream,oneof"`
+}
+
+type subject_Handler struct {
+	Handler *HandlerSubject `protobuf:"bytes,2,opt,name=handler,oneof"`
+}
+
+type subject_HandlerEventStream struct {
+	HandlerEventStream *HandlerEventStreamSubject `protobuf:"bytes,3,opt,name=handler_event_stream,json=handlerEventStream,oneof"`
+}
+
+type subject_HandlerMessageType struct {
+	HandlerMessageType *HandlerMessageTypeSubject `protobuf:"bytes,4,opt,name=handler_message_type,json=handlerMessageType,oneof"`
+}
+
+type subject_HandlerQueue struct {
+	HandlerQueue *HandlerQueueSubject `protobuf:"bytes,5,opt,name=handler_queue,json=handlerQueue,oneof"`
+}
+
+type subject_Queue struct {
+	Queue *QueueSubject `protobuf:"bytes,6,opt,name=queue,oneof"`
+}
+
+type subject_QueueMessageType struct {
+	QueueMessageType *QueueMessageTypeSubject `protobuf:"bytes,7,opt,name=queue_message_type,json=queueMessageType,oneof"`
+}
+
+func (*subject_EventStream) isSubject_Kind() {}
+
+func (*subject_Handler) isSubject_Kind() {}
+
+func (*subject_HandlerEventStream) isSubject_Kind() {}
+
+func (*subject_HandlerMessageType) isSubject_Kind() {}
+
+func (*subject_HandlerQueue) isSubject_Kind() {}
+
+func (*subject_Queue) isSubject_Kind() {}
+
+func (*subject_QueueMessageType) isSubject_Kind() {}
+
 // QueueSubject identifies one queue as the subject of a metric.
 type QueueSubject struct {
 	state              protoimpl.MessageState `protogen:"opaque.v1"`
@@ -31,7 +428,7 @@ type QueueSubject struct {
 
 func (x *QueueSubject) Reset() {
 	*x = QueueSubject{}
-	mi := &file_github_com_dogmatiq_protobuf_metricsgrpc_subject_proto_msgTypes[0]
+	mi := &file_github_com_dogmatiq_protobuf_metricsgrpc_subject_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -43,7 +440,7 @@ func (x *QueueSubject) String() string {
 func (*QueueSubject) ProtoMessage() {}
 
 func (x *QueueSubject) ProtoReflect() protoreflect.Message {
-	mi := &file_github_com_dogmatiq_protobuf_metricsgrpc_subject_proto_msgTypes[0]
+	mi := &file_github_com_dogmatiq_protobuf_metricsgrpc_subject_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -101,7 +498,7 @@ type HandlerSubject struct {
 
 func (x *HandlerSubject) Reset() {
 	*x = HandlerSubject{}
-	mi := &file_github_com_dogmatiq_protobuf_metricsgrpc_subject_proto_msgTypes[1]
+	mi := &file_github_com_dogmatiq_protobuf_metricsgrpc_subject_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -113,7 +510,7 @@ func (x *HandlerSubject) String() string {
 func (*HandlerSubject) ProtoMessage() {}
 
 func (x *HandlerSubject) ProtoReflect() protoreflect.Message {
-	mi := &file_github_com_dogmatiq_protobuf_metricsgrpc_subject_proto_msgTypes[1]
+	mi := &file_github_com_dogmatiq_protobuf_metricsgrpc_subject_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -172,7 +569,7 @@ type EventStreamSubject struct {
 
 func (x *EventStreamSubject) Reset() {
 	*x = EventStreamSubject{}
-	mi := &file_github_com_dogmatiq_protobuf_metricsgrpc_subject_proto_msgTypes[2]
+	mi := &file_github_com_dogmatiq_protobuf_metricsgrpc_subject_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -184,7 +581,7 @@ func (x *EventStreamSubject) String() string {
 func (*EventStreamSubject) ProtoMessage() {}
 
 func (x *EventStreamSubject) ProtoReflect() protoreflect.Message {
-	mi := &file_github_com_dogmatiq_protobuf_metricsgrpc_subject_proto_msgTypes[2]
+	mi := &file_github_com_dogmatiq_protobuf_metricsgrpc_subject_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -244,7 +641,7 @@ type HandlerEventStreamSubject struct {
 
 func (x *HandlerEventStreamSubject) Reset() {
 	*x = HandlerEventStreamSubject{}
-	mi := &file_github_com_dogmatiq_protobuf_metricsgrpc_subject_proto_msgTypes[3]
+	mi := &file_github_com_dogmatiq_protobuf_metricsgrpc_subject_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -256,7 +653,7 @@ func (x *HandlerEventStreamSubject) String() string {
 func (*HandlerEventStreamSubject) ProtoMessage() {}
 
 func (x *HandlerEventStreamSubject) ProtoReflect() protoreflect.Message {
-	mi := &file_github_com_dogmatiq_protobuf_metricsgrpc_subject_proto_msgTypes[3]
+	mi := &file_github_com_dogmatiq_protobuf_metricsgrpc_subject_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -342,7 +739,7 @@ type HandlerQueueSubject struct {
 
 func (x *HandlerQueueSubject) Reset() {
 	*x = HandlerQueueSubject{}
-	mi := &file_github_com_dogmatiq_protobuf_metricsgrpc_subject_proto_msgTypes[4]
+	mi := &file_github_com_dogmatiq_protobuf_metricsgrpc_subject_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -354,7 +751,7 @@ func (x *HandlerQueueSubject) String() string {
 func (*HandlerQueueSubject) ProtoMessage() {}
 
 func (x *HandlerQueueSubject) ProtoReflect() protoreflect.Message {
-	mi := &file_github_com_dogmatiq_protobuf_metricsgrpc_subject_proto_msgTypes[4]
+	mi := &file_github_com_dogmatiq_protobuf_metricsgrpc_subject_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -441,7 +838,7 @@ type HandlerMessageTypeSubject struct {
 
 func (x *HandlerMessageTypeSubject) Reset() {
 	*x = HandlerMessageTypeSubject{}
-	mi := &file_github_com_dogmatiq_protobuf_metricsgrpc_subject_proto_msgTypes[5]
+	mi := &file_github_com_dogmatiq_protobuf_metricsgrpc_subject_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -453,7 +850,7 @@ func (x *HandlerMessageTypeSubject) String() string {
 func (*HandlerMessageTypeSubject) ProtoMessage() {}
 
 func (x *HandlerMessageTypeSubject) ProtoReflect() protoreflect.Message {
-	mi := &file_github_com_dogmatiq_protobuf_metricsgrpc_subject_proto_msgTypes[5]
+	mi := &file_github_com_dogmatiq_protobuf_metricsgrpc_subject_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -540,7 +937,7 @@ type QueueMessageTypeSubject struct {
 
 func (x *QueueMessageTypeSubject) Reset() {
 	*x = QueueMessageTypeSubject{}
-	mi := &file_github_com_dogmatiq_protobuf_metricsgrpc_subject_proto_msgTypes[6]
+	mi := &file_github_com_dogmatiq_protobuf_metricsgrpc_subject_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -552,7 +949,7 @@ func (x *QueueMessageTypeSubject) String() string {
 func (*QueueMessageTypeSubject) ProtoMessage() {}
 
 func (x *QueueMessageTypeSubject) ProtoReflect() protoreflect.Message {
-	mi := &file_github_com_dogmatiq_protobuf_metricsgrpc_subject_proto_msgTypes[6]
+	mi := &file_github_com_dogmatiq_protobuf_metricsgrpc_subject_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -631,7 +1028,16 @@ var File_github_com_dogmatiq_protobuf_metricsgrpc_subject_proto protoreflect.Fil
 
 const file_github_com_dogmatiq_protobuf_metricsgrpc_subject_proto_rawDesc = "" +
 	"\n" +
-	"6github.com/dogmatiq/protobuf/metricsgrpc/subject.proto\x12\x16dogma.metrics.v1alpha1\x1a.github.com/dogmatiq/protobuf/uuidpb/uuid.proto\"B\n" +
+	"6github.com/dogmatiq/protobuf/metricsgrpc/subject.proto\x12\x16dogma.metrics.v1alpha1\x1a.github.com/dogmatiq/protobuf/uuidpb/uuid.proto\"\xe7\x04\n" +
+	"\aSubject\x12O\n" +
+	"\fevent_stream\x18\x01 \x01(\v2*.dogma.metrics.v1alpha1.EventStreamSubjectH\x00R\veventStream\x12B\n" +
+	"\ahandler\x18\x02 \x01(\v2&.dogma.metrics.v1alpha1.HandlerSubjectH\x00R\ahandler\x12e\n" +
+	"\x14handler_event_stream\x18\x03 \x01(\v21.dogma.metrics.v1alpha1.HandlerEventStreamSubjectH\x00R\x12handlerEventStream\x12e\n" +
+	"\x14handler_message_type\x18\x04 \x01(\v21.dogma.metrics.v1alpha1.HandlerMessageTypeSubjectH\x00R\x12handlerMessageType\x12R\n" +
+	"\rhandler_queue\x18\x05 \x01(\v2+.dogma.metrics.v1alpha1.HandlerQueueSubjectH\x00R\fhandlerQueue\x12<\n" +
+	"\x05queue\x18\x06 \x01(\v2$.dogma.metrics.v1alpha1.QueueSubjectH\x00R\x05queue\x12_\n" +
+	"\x12queue_message_type\x18\a \x01(\v2/.dogma.metrics.v1alpha1.QueueMessageTypeSubjectH\x00R\x10queueMessageTypeB\x06\n" +
+	"\x04kind\"B\n" +
 	"\fQueueSubject\x122\n" +
 	"\bqueue_id\x18\x01 \x01(\v2\x17.dogma.protobuf.v1.UUIDR\aqueueId\"J\n" +
 	"\x0eHandlerSubject\x128\n" +
@@ -655,34 +1061,42 @@ const file_github_com_dogmatiq_protobuf_metricsgrpc_subject_proto_rawDesc = "" +
 	"\bqueue_id\x18\x01 \x01(\v2\x17.dogma.protobuf.v1.UUIDR\aqueueId\x12?\n" +
 	"\x0fmessage_type_id\x18\x02 \x01(\v2\x17.dogma.protobuf.v1.UUIDR\rmessageTypeIdB*Z(github.com/dogmatiq/protobuf/metricsgrpcb\beditionsp\xe9\a"
 
-var file_github_com_dogmatiq_protobuf_metricsgrpc_subject_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
+var file_github_com_dogmatiq_protobuf_metricsgrpc_subject_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
 var file_github_com_dogmatiq_protobuf_metricsgrpc_subject_proto_goTypes = []any{
-	(*QueueSubject)(nil),              // 0: dogma.metrics.v1alpha1.QueueSubject
-	(*HandlerSubject)(nil),            // 1: dogma.metrics.v1alpha1.HandlerSubject
-	(*EventStreamSubject)(nil),        // 2: dogma.metrics.v1alpha1.EventStreamSubject
-	(*HandlerEventStreamSubject)(nil), // 3: dogma.metrics.v1alpha1.HandlerEventStreamSubject
-	(*HandlerQueueSubject)(nil),       // 4: dogma.metrics.v1alpha1.HandlerQueueSubject
-	(*HandlerMessageTypeSubject)(nil), // 5: dogma.metrics.v1alpha1.HandlerMessageTypeSubject
-	(*QueueMessageTypeSubject)(nil),   // 6: dogma.metrics.v1alpha1.QueueMessageTypeSubject
-	(*uuidpb.UUID)(nil),               // 7: dogma.protobuf.v1.UUID
+	(*Subject)(nil),                   // 0: dogma.metrics.v1alpha1.Subject
+	(*QueueSubject)(nil),              // 1: dogma.metrics.v1alpha1.QueueSubject
+	(*HandlerSubject)(nil),            // 2: dogma.metrics.v1alpha1.HandlerSubject
+	(*EventStreamSubject)(nil),        // 3: dogma.metrics.v1alpha1.EventStreamSubject
+	(*HandlerEventStreamSubject)(nil), // 4: dogma.metrics.v1alpha1.HandlerEventStreamSubject
+	(*HandlerQueueSubject)(nil),       // 5: dogma.metrics.v1alpha1.HandlerQueueSubject
+	(*HandlerMessageTypeSubject)(nil), // 6: dogma.metrics.v1alpha1.HandlerMessageTypeSubject
+	(*QueueMessageTypeSubject)(nil),   // 7: dogma.metrics.v1alpha1.QueueMessageTypeSubject
+	(*uuidpb.UUID)(nil),               // 8: dogma.protobuf.v1.UUID
 }
 var file_github_com_dogmatiq_protobuf_metricsgrpc_subject_proto_depIdxs = []int32{
-	7,  // 0: dogma.metrics.v1alpha1.QueueSubject.queue_id:type_name -> dogma.protobuf.v1.UUID
-	7,  // 1: dogma.metrics.v1alpha1.HandlerSubject.handler_key:type_name -> dogma.protobuf.v1.UUID
-	7,  // 2: dogma.metrics.v1alpha1.EventStreamSubject.event_stream_id:type_name -> dogma.protobuf.v1.UUID
-	7,  // 3: dogma.metrics.v1alpha1.HandlerEventStreamSubject.handler_key:type_name -> dogma.protobuf.v1.UUID
-	7,  // 4: dogma.metrics.v1alpha1.HandlerEventStreamSubject.event_stream_id:type_name -> dogma.protobuf.v1.UUID
-	7,  // 5: dogma.metrics.v1alpha1.HandlerQueueSubject.handler_key:type_name -> dogma.protobuf.v1.UUID
-	7,  // 6: dogma.metrics.v1alpha1.HandlerQueueSubject.queue_id:type_name -> dogma.protobuf.v1.UUID
-	7,  // 7: dogma.metrics.v1alpha1.HandlerMessageTypeSubject.handler_key:type_name -> dogma.protobuf.v1.UUID
-	7,  // 8: dogma.metrics.v1alpha1.HandlerMessageTypeSubject.message_type_id:type_name -> dogma.protobuf.v1.UUID
-	7,  // 9: dogma.metrics.v1alpha1.QueueMessageTypeSubject.queue_id:type_name -> dogma.protobuf.v1.UUID
-	7,  // 10: dogma.metrics.v1alpha1.QueueMessageTypeSubject.message_type_id:type_name -> dogma.protobuf.v1.UUID
-	11, // [11:11] is the sub-list for method output_type
-	11, // [11:11] is the sub-list for method input_type
-	11, // [11:11] is the sub-list for extension type_name
-	11, // [11:11] is the sub-list for extension extendee
-	0,  // [0:11] is the sub-list for field type_name
+	3,  // 0: dogma.metrics.v1alpha1.Subject.event_stream:type_name -> dogma.metrics.v1alpha1.EventStreamSubject
+	2,  // 1: dogma.metrics.v1alpha1.Subject.handler:type_name -> dogma.metrics.v1alpha1.HandlerSubject
+	4,  // 2: dogma.metrics.v1alpha1.Subject.handler_event_stream:type_name -> dogma.metrics.v1alpha1.HandlerEventStreamSubject
+	6,  // 3: dogma.metrics.v1alpha1.Subject.handler_message_type:type_name -> dogma.metrics.v1alpha1.HandlerMessageTypeSubject
+	5,  // 4: dogma.metrics.v1alpha1.Subject.handler_queue:type_name -> dogma.metrics.v1alpha1.HandlerQueueSubject
+	1,  // 5: dogma.metrics.v1alpha1.Subject.queue:type_name -> dogma.metrics.v1alpha1.QueueSubject
+	7,  // 6: dogma.metrics.v1alpha1.Subject.queue_message_type:type_name -> dogma.metrics.v1alpha1.QueueMessageTypeSubject
+	8,  // 7: dogma.metrics.v1alpha1.QueueSubject.queue_id:type_name -> dogma.protobuf.v1.UUID
+	8,  // 8: dogma.metrics.v1alpha1.HandlerSubject.handler_key:type_name -> dogma.protobuf.v1.UUID
+	8,  // 9: dogma.metrics.v1alpha1.EventStreamSubject.event_stream_id:type_name -> dogma.protobuf.v1.UUID
+	8,  // 10: dogma.metrics.v1alpha1.HandlerEventStreamSubject.handler_key:type_name -> dogma.protobuf.v1.UUID
+	8,  // 11: dogma.metrics.v1alpha1.HandlerEventStreamSubject.event_stream_id:type_name -> dogma.protobuf.v1.UUID
+	8,  // 12: dogma.metrics.v1alpha1.HandlerQueueSubject.handler_key:type_name -> dogma.protobuf.v1.UUID
+	8,  // 13: dogma.metrics.v1alpha1.HandlerQueueSubject.queue_id:type_name -> dogma.protobuf.v1.UUID
+	8,  // 14: dogma.metrics.v1alpha1.HandlerMessageTypeSubject.handler_key:type_name -> dogma.protobuf.v1.UUID
+	8,  // 15: dogma.metrics.v1alpha1.HandlerMessageTypeSubject.message_type_id:type_name -> dogma.protobuf.v1.UUID
+	8,  // 16: dogma.metrics.v1alpha1.QueueMessageTypeSubject.queue_id:type_name -> dogma.protobuf.v1.UUID
+	8,  // 17: dogma.metrics.v1alpha1.QueueMessageTypeSubject.message_type_id:type_name -> dogma.protobuf.v1.UUID
+	18, // [18:18] is the sub-list for method output_type
+	18, // [18:18] is the sub-list for method input_type
+	18, // [18:18] is the sub-list for extension type_name
+	18, // [18:18] is the sub-list for extension extendee
+	0,  // [0:18] is the sub-list for field type_name
 }
 
 func init() { file_github_com_dogmatiq_protobuf_metricsgrpc_subject_proto_init() }
@@ -690,13 +1104,22 @@ func file_github_com_dogmatiq_protobuf_metricsgrpc_subject_proto_init() {
 	if File_github_com_dogmatiq_protobuf_metricsgrpc_subject_proto != nil {
 		return
 	}
+	file_github_com_dogmatiq_protobuf_metricsgrpc_subject_proto_msgTypes[0].OneofWrappers = []any{
+		(*subject_EventStream)(nil),
+		(*subject_Handler)(nil),
+		(*subject_HandlerEventStream)(nil),
+		(*subject_HandlerMessageType)(nil),
+		(*subject_HandlerQueue)(nil),
+		(*subject_Queue)(nil),
+		(*subject_QueueMessageType)(nil),
+	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_github_com_dogmatiq_protobuf_metricsgrpc_subject_proto_rawDesc), len(file_github_com_dogmatiq_protobuf_metricsgrpc_subject_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   7,
+			NumMessages:   8,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

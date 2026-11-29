@@ -11,6 +11,222 @@ import (
 	proto "google.golang.org/protobuf/proto"
 )
 
+// TryGetCommands returns the Commands value if x.State is set to Commands.
+// Otherwise, ok is false and v is the zero-value.
+func (x *HandlerCommandsReady) TryGetCommands() (v *CurrentCount, ok bool) {
+	if x.HasCommands() {
+		return x.GetCommands(), true
+	}
+	return v, false
+}
+
+// TryGetTombstone returns the Tombstone value if x.State is set to Tombstone.
+// Otherwise, ok is false and v is the zero-value.
+func (x *HandlerCommandsReady) TryGetTombstone() (v *Tombstone, ok bool) {
+	if x.HasTombstone() {
+		return x.GetTombstone(), true
+	}
+	return v, false
+}
+
+// TryGetCommands returns the Commands value if x.State is set to Commands.
+// Otherwise, ok is false and v is the zero-value.
+func (x *HandlerCommandsFailing) TryGetCommands() (v *CurrentCount, ok bool) {
+	if x.HasCommands() {
+		return x.GetCommands(), true
+	}
+	return v, false
+}
+
+// TryGetTombstone returns the Tombstone value if x.State is set to Tombstone.
+// Otherwise, ok is false and v is the zero-value.
+func (x *HandlerCommandsFailing) TryGetTombstone() (v *Tombstone, ok bool) {
+	if x.HasTombstone() {
+		return x.GetTombstone(), true
+	}
+	return v, false
+}
+
+// TryGetCommands returns the Commands value if x.State is set to Commands.
+// Otherwise, ok is false and v is the zero-value.
+func (x *HandlerCommandsHandled) TryGetCommands() (v *CumulativeCount, ok bool) {
+	if x.HasCommands() {
+		return x.GetCommands(), true
+	}
+	return v, false
+}
+
+// TryGetTombstone returns the Tombstone value if x.State is set to Tombstone.
+// Otherwise, ok is false and v is the zero-value.
+func (x *HandlerCommandsHandled) TryGetTombstone() (v *Tombstone, ok bool) {
+	if x.HasTombstone() {
+		return x.GetTombstone(), true
+	}
+	return v, false
+}
+
+// TryGetDeadlines returns the Deadlines value if x.State is set to Deadlines.
+// Otherwise, ok is false and v is the zero-value.
+func (x *HandlerDeadlinesScheduled) TryGetDeadlines() (v *CurrentCount, ok bool) {
+	if x.HasDeadlines() {
+		return x.GetDeadlines(), true
+	}
+	return v, false
+}
+
+// TryGetTombstone returns the Tombstone value if x.State is set to Tombstone.
+// Otherwise, ok is false and v is the zero-value.
+func (x *HandlerDeadlinesScheduled) TryGetTombstone() (v *Tombstone, ok bool) {
+	if x.HasTombstone() {
+		return x.GetTombstone(), true
+	}
+	return v, false
+}
+
+// TryGetDeadlines returns the Deadlines value if x.State is set to Deadlines.
+// Otherwise, ok is false and v is the zero-value.
+func (x *HandlerDeadlinesReady) TryGetDeadlines() (v *CurrentCount, ok bool) {
+	if x.HasDeadlines() {
+		return x.GetDeadlines(), true
+	}
+	return v, false
+}
+
+// TryGetTombstone returns the Tombstone value if x.State is set to Tombstone.
+// Otherwise, ok is false and v is the zero-value.
+func (x *HandlerDeadlinesReady) TryGetTombstone() (v *Tombstone, ok bool) {
+	if x.HasTombstone() {
+		return x.GetTombstone(), true
+	}
+	return v, false
+}
+
+// TryGetDeadlines returns the Deadlines value if x.State is set to Deadlines.
+// Otherwise, ok is false and v is the zero-value.
+func (x *HandlerDeadlinesFailing) TryGetDeadlines() (v *CurrentCount, ok bool) {
+	if x.HasDeadlines() {
+		return x.GetDeadlines(), true
+	}
+	return v, false
+}
+
+// TryGetTombstone returns the Tombstone value if x.State is set to Tombstone.
+// Otherwise, ok is false and v is the zero-value.
+func (x *HandlerDeadlinesFailing) TryGetTombstone() (v *Tombstone, ok bool) {
+	if x.HasTombstone() {
+		return x.GetTombstone(), true
+	}
+	return v, false
+}
+
+// TryGetDeadlines returns the Deadlines value if x.State is set to Deadlines.
+// Otherwise, ok is false and v is the zero-value.
+func (x *HandlerDeadlinesHandled) TryGetDeadlines() (v *CumulativeCount, ok bool) {
+	if x.HasDeadlines() {
+		return x.GetDeadlines(), true
+	}
+	return v, false
+}
+
+// TryGetTombstone returns the Tombstone value if x.State is set to Tombstone.
+// Otherwise, ok is false and v is the zero-value.
+func (x *HandlerDeadlinesHandled) TryGetTombstone() (v *Tombstone, ok bool) {
+	if x.HasTombstone() {
+		return x.GetTombstone(), true
+	}
+	return v, false
+}
+
+// TryGetDeadlines returns the Deadlines value if x.State is set to Deadlines.
+// Otherwise, ok is false and v is the zero-value.
+func (x *HandlerDeadlinesCanceled) TryGetDeadlines() (v *CumulativeCount, ok bool) {
+	if x.HasDeadlines() {
+		return x.GetDeadlines(), true
+	}
+	return v, false
+}
+
+// TryGetTombstone returns the Tombstone value if x.State is set to Tombstone.
+// Otherwise, ok is false and v is the zero-value.
+func (x *HandlerDeadlinesCanceled) TryGetTombstone() (v *Tombstone, ok bool) {
+	if x.HasTombstone() {
+		return x.GetTombstone(), true
+	}
+	return v, false
+}
+
+// TryGetEvents returns the Events value if x.State is set to Events.
+// Otherwise, ok is false and v is the zero-value.
+func (x *HandlerEventsRecorded) TryGetEvents() (v *CumulativeCount, ok bool) {
+	if x.HasEvents() {
+		return x.GetEvents(), true
+	}
+	return v, false
+}
+
+// TryGetTombstone returns the Tombstone value if x.State is set to Tombstone.
+// Otherwise, ok is false and v is the zero-value.
+func (x *HandlerEventsRecorded) TryGetTombstone() (v *Tombstone, ok bool) {
+	if x.HasTombstone() {
+		return x.GetTombstone(), true
+	}
+	return v, false
+}
+
+// TryGetEvents returns the Events value if x.State is set to Events.
+// Otherwise, ok is false and v is the zero-value.
+func (x *HandlerEventsHandled) TryGetEvents() (v *CumulativeCount, ok bool) {
+	if x.HasEvents() {
+		return x.GetEvents(), true
+	}
+	return v, false
+}
+
+// TryGetTombstone returns the Tombstone value if x.State is set to Tombstone.
+// Otherwise, ok is false and v is the zero-value.
+func (x *HandlerEventsHandled) TryGetTombstone() (v *Tombstone, ok bool) {
+	if x.HasTombstone() {
+		return x.GetTombstone(), true
+	}
+	return v, false
+}
+
+// TryGetEvents returns the Events value if x.State is set to Events.
+// Otherwise, ok is false and v is the zero-value.
+func (x *HandlerEventsFailing) TryGetEvents() (v *CurrentCount, ok bool) {
+	if x.HasEvents() {
+		return x.GetEvents(), true
+	}
+	return v, false
+}
+
+// TryGetTombstone returns the Tombstone value if x.State is set to Tombstone.
+// Otherwise, ok is false and v is the zero-value.
+func (x *HandlerEventsFailing) TryGetTombstone() (v *Tombstone, ok bool) {
+	if x.HasTombstone() {
+		return x.GetTombstone(), true
+	}
+	return v, false
+}
+
+// TryGetInstances returns the Instances value if x.State is set to Instances.
+// Otherwise, ok is false and v is the zero-value.
+func (x *ProcessInstancesEnded) TryGetInstances() (v *CumulativeCount, ok bool) {
+	if x.HasInstances() {
+		return x.GetInstances(), true
+	}
+	return v, false
+}
+
+// TryGetTombstone returns the Tombstone value if x.State is set to Tombstone.
+// Otherwise, ok is false and v is the zero-value.
+func (x *ProcessInstancesEnded) TryGetTombstone() (v *Tombstone, ok bool) {
+	if x.HasTombstone() {
+		return x.GetTombstone(), true
+	}
+	return v, false
+}
+
 type HandlerCommandsReadyBuilder struct {
 	prototype HandlerCommandsReady
 }
@@ -30,8 +246,11 @@ func (b *HandlerCommandsReadyBuilder) From(x *HandlerCommandsReady) *HandlerComm
 	if x.HasSubject() {
 		b.prototype.SetSubject(x.GetSubject())
 	}
-	if x.HasCurrentCount() {
-		b.prototype.SetCurrentCount(x.GetCurrentCount())
+	if x.HasCommands() {
+		b.prototype.SetCommands(x.GetCommands())
+	}
+	if x.HasTombstone() {
+		b.prototype.SetTombstone(x.GetTombstone())
 	}
 	return b
 }
@@ -45,8 +264,11 @@ func (b *HandlerCommandsReadyBuilder) Build() *HandlerCommandsReady {
 	if b.prototype.HasSubject() {
 		m.SetSubject(b.prototype.GetSubject())
 	}
-	if b.prototype.HasCurrentCount() {
-		m.SetCurrentCount(b.prototype.GetCurrentCount())
+	if b.prototype.HasCommands() {
+		m.SetCommands(b.prototype.GetCommands())
+	}
+	if b.prototype.HasTombstone() {
+		m.SetTombstone(b.prototype.GetTombstone())
 	}
 	return m
 }
@@ -58,10 +280,17 @@ func (b *HandlerCommandsReadyBuilder) WithSubject(v *HandlerMessageTypeSubject) 
 	return b
 }
 
-// WithCurrentCount configures the builder to set the CurrentCount field to v,
+// WithCommands configures the builder to set the Commands field to v,
 // then returns b.
-func (b *HandlerCommandsReadyBuilder) WithCurrentCount(v uint64) *HandlerCommandsReadyBuilder {
-	b.prototype.SetCurrentCount(v)
+func (b *HandlerCommandsReadyBuilder) WithCommands(v *CurrentCount) *HandlerCommandsReadyBuilder {
+	b.prototype.SetCommands(v)
+	return b
+}
+
+// WithTombstone configures the builder to set the Tombstone field to v,
+// then returns b.
+func (b *HandlerCommandsReadyBuilder) WithTombstone(v *Tombstone) *HandlerCommandsReadyBuilder {
+	b.prototype.SetTombstone(v)
 	return b
 }
 
@@ -84,8 +313,11 @@ func (b *HandlerCommandsFailingBuilder) From(x *HandlerCommandsFailing) *Handler
 	if x.HasSubject() {
 		b.prototype.SetSubject(x.GetSubject())
 	}
-	if x.HasCurrentCount() {
-		b.prototype.SetCurrentCount(x.GetCurrentCount())
+	if x.HasCommands() {
+		b.prototype.SetCommands(x.GetCommands())
+	}
+	if x.HasTombstone() {
+		b.prototype.SetTombstone(x.GetTombstone())
 	}
 	return b
 }
@@ -99,8 +331,11 @@ func (b *HandlerCommandsFailingBuilder) Build() *HandlerCommandsFailing {
 	if b.prototype.HasSubject() {
 		m.SetSubject(b.prototype.GetSubject())
 	}
-	if b.prototype.HasCurrentCount() {
-		m.SetCurrentCount(b.prototype.GetCurrentCount())
+	if b.prototype.HasCommands() {
+		m.SetCommands(b.prototype.GetCommands())
+	}
+	if b.prototype.HasTombstone() {
+		m.SetTombstone(b.prototype.GetTombstone())
 	}
 	return m
 }
@@ -112,10 +347,17 @@ func (b *HandlerCommandsFailingBuilder) WithSubject(v *HandlerMessageTypeSubject
 	return b
 }
 
-// WithCurrentCount configures the builder to set the CurrentCount field to v,
+// WithCommands configures the builder to set the Commands field to v,
 // then returns b.
-func (b *HandlerCommandsFailingBuilder) WithCurrentCount(v uint64) *HandlerCommandsFailingBuilder {
-	b.prototype.SetCurrentCount(v)
+func (b *HandlerCommandsFailingBuilder) WithCommands(v *CurrentCount) *HandlerCommandsFailingBuilder {
+	b.prototype.SetCommands(v)
+	return b
+}
+
+// WithTombstone configures the builder to set the Tombstone field to v,
+// then returns b.
+func (b *HandlerCommandsFailingBuilder) WithTombstone(v *Tombstone) *HandlerCommandsFailingBuilder {
+	b.prototype.SetTombstone(v)
 	return b
 }
 
@@ -138,8 +380,11 @@ func (b *HandlerCommandsHandledBuilder) From(x *HandlerCommandsHandled) *Handler
 	if x.HasSubject() {
 		b.prototype.SetSubject(x.GetSubject())
 	}
-	if x.HasCumulativeCount() {
-		b.prototype.SetCumulativeCount(x.GetCumulativeCount())
+	if x.HasCommands() {
+		b.prototype.SetCommands(x.GetCommands())
+	}
+	if x.HasTombstone() {
+		b.prototype.SetTombstone(x.GetTombstone())
 	}
 	return b
 }
@@ -153,8 +398,11 @@ func (b *HandlerCommandsHandledBuilder) Build() *HandlerCommandsHandled {
 	if b.prototype.HasSubject() {
 		m.SetSubject(b.prototype.GetSubject())
 	}
-	if b.prototype.HasCumulativeCount() {
-		m.SetCumulativeCount(b.prototype.GetCumulativeCount())
+	if b.prototype.HasCommands() {
+		m.SetCommands(b.prototype.GetCommands())
+	}
+	if b.prototype.HasTombstone() {
+		m.SetTombstone(b.prototype.GetTombstone())
 	}
 	return m
 }
@@ -166,10 +414,17 @@ func (b *HandlerCommandsHandledBuilder) WithSubject(v *HandlerMessageTypeSubject
 	return b
 }
 
-// WithCumulativeCount configures the builder to set the CumulativeCount field to v,
+// WithCommands configures the builder to set the Commands field to v,
 // then returns b.
-func (b *HandlerCommandsHandledBuilder) WithCumulativeCount(v uint64) *HandlerCommandsHandledBuilder {
-	b.prototype.SetCumulativeCount(v)
+func (b *HandlerCommandsHandledBuilder) WithCommands(v *CumulativeCount) *HandlerCommandsHandledBuilder {
+	b.prototype.SetCommands(v)
+	return b
+}
+
+// WithTombstone configures the builder to set the Tombstone field to v,
+// then returns b.
+func (b *HandlerCommandsHandledBuilder) WithTombstone(v *Tombstone) *HandlerCommandsHandledBuilder {
+	b.prototype.SetTombstone(v)
 	return b
 }
 
@@ -192,8 +447,11 @@ func (b *HandlerDeadlinesScheduledBuilder) From(x *HandlerDeadlinesScheduled) *H
 	if x.HasSubject() {
 		b.prototype.SetSubject(x.GetSubject())
 	}
-	if x.HasCurrentCount() {
-		b.prototype.SetCurrentCount(x.GetCurrentCount())
+	if x.HasDeadlines() {
+		b.prototype.SetDeadlines(x.GetDeadlines())
+	}
+	if x.HasTombstone() {
+		b.prototype.SetTombstone(x.GetTombstone())
 	}
 	return b
 }
@@ -207,8 +465,11 @@ func (b *HandlerDeadlinesScheduledBuilder) Build() *HandlerDeadlinesScheduled {
 	if b.prototype.HasSubject() {
 		m.SetSubject(b.prototype.GetSubject())
 	}
-	if b.prototype.HasCurrentCount() {
-		m.SetCurrentCount(b.prototype.GetCurrentCount())
+	if b.prototype.HasDeadlines() {
+		m.SetDeadlines(b.prototype.GetDeadlines())
+	}
+	if b.prototype.HasTombstone() {
+		m.SetTombstone(b.prototype.GetTombstone())
 	}
 	return m
 }
@@ -220,10 +481,17 @@ func (b *HandlerDeadlinesScheduledBuilder) WithSubject(v *HandlerMessageTypeSubj
 	return b
 }
 
-// WithCurrentCount configures the builder to set the CurrentCount field to v,
+// WithDeadlines configures the builder to set the Deadlines field to v,
 // then returns b.
-func (b *HandlerDeadlinesScheduledBuilder) WithCurrentCount(v uint64) *HandlerDeadlinesScheduledBuilder {
-	b.prototype.SetCurrentCount(v)
+func (b *HandlerDeadlinesScheduledBuilder) WithDeadlines(v *CurrentCount) *HandlerDeadlinesScheduledBuilder {
+	b.prototype.SetDeadlines(v)
+	return b
+}
+
+// WithTombstone configures the builder to set the Tombstone field to v,
+// then returns b.
+func (b *HandlerDeadlinesScheduledBuilder) WithTombstone(v *Tombstone) *HandlerDeadlinesScheduledBuilder {
+	b.prototype.SetTombstone(v)
 	return b
 }
 
@@ -246,8 +514,11 @@ func (b *HandlerDeadlinesReadyBuilder) From(x *HandlerDeadlinesReady) *HandlerDe
 	if x.HasSubject() {
 		b.prototype.SetSubject(x.GetSubject())
 	}
-	if x.HasCurrentCount() {
-		b.prototype.SetCurrentCount(x.GetCurrentCount())
+	if x.HasDeadlines() {
+		b.prototype.SetDeadlines(x.GetDeadlines())
+	}
+	if x.HasTombstone() {
+		b.prototype.SetTombstone(x.GetTombstone())
 	}
 	return b
 }
@@ -261,8 +532,11 @@ func (b *HandlerDeadlinesReadyBuilder) Build() *HandlerDeadlinesReady {
 	if b.prototype.HasSubject() {
 		m.SetSubject(b.prototype.GetSubject())
 	}
-	if b.prototype.HasCurrentCount() {
-		m.SetCurrentCount(b.prototype.GetCurrentCount())
+	if b.prototype.HasDeadlines() {
+		m.SetDeadlines(b.prototype.GetDeadlines())
+	}
+	if b.prototype.HasTombstone() {
+		m.SetTombstone(b.prototype.GetTombstone())
 	}
 	return m
 }
@@ -274,10 +548,17 @@ func (b *HandlerDeadlinesReadyBuilder) WithSubject(v *HandlerMessageTypeSubject)
 	return b
 }
 
-// WithCurrentCount configures the builder to set the CurrentCount field to v,
+// WithDeadlines configures the builder to set the Deadlines field to v,
 // then returns b.
-func (b *HandlerDeadlinesReadyBuilder) WithCurrentCount(v uint64) *HandlerDeadlinesReadyBuilder {
-	b.prototype.SetCurrentCount(v)
+func (b *HandlerDeadlinesReadyBuilder) WithDeadlines(v *CurrentCount) *HandlerDeadlinesReadyBuilder {
+	b.prototype.SetDeadlines(v)
+	return b
+}
+
+// WithTombstone configures the builder to set the Tombstone field to v,
+// then returns b.
+func (b *HandlerDeadlinesReadyBuilder) WithTombstone(v *Tombstone) *HandlerDeadlinesReadyBuilder {
+	b.prototype.SetTombstone(v)
 	return b
 }
 
@@ -300,8 +581,11 @@ func (b *HandlerDeadlinesFailingBuilder) From(x *HandlerDeadlinesFailing) *Handl
 	if x.HasSubject() {
 		b.prototype.SetSubject(x.GetSubject())
 	}
-	if x.HasCurrentCount() {
-		b.prototype.SetCurrentCount(x.GetCurrentCount())
+	if x.HasDeadlines() {
+		b.prototype.SetDeadlines(x.GetDeadlines())
+	}
+	if x.HasTombstone() {
+		b.prototype.SetTombstone(x.GetTombstone())
 	}
 	return b
 }
@@ -315,8 +599,11 @@ func (b *HandlerDeadlinesFailingBuilder) Build() *HandlerDeadlinesFailing {
 	if b.prototype.HasSubject() {
 		m.SetSubject(b.prototype.GetSubject())
 	}
-	if b.prototype.HasCurrentCount() {
-		m.SetCurrentCount(b.prototype.GetCurrentCount())
+	if b.prototype.HasDeadlines() {
+		m.SetDeadlines(b.prototype.GetDeadlines())
+	}
+	if b.prototype.HasTombstone() {
+		m.SetTombstone(b.prototype.GetTombstone())
 	}
 	return m
 }
@@ -328,10 +615,17 @@ func (b *HandlerDeadlinesFailingBuilder) WithSubject(v *HandlerMessageTypeSubjec
 	return b
 }
 
-// WithCurrentCount configures the builder to set the CurrentCount field to v,
+// WithDeadlines configures the builder to set the Deadlines field to v,
 // then returns b.
-func (b *HandlerDeadlinesFailingBuilder) WithCurrentCount(v uint64) *HandlerDeadlinesFailingBuilder {
-	b.prototype.SetCurrentCount(v)
+func (b *HandlerDeadlinesFailingBuilder) WithDeadlines(v *CurrentCount) *HandlerDeadlinesFailingBuilder {
+	b.prototype.SetDeadlines(v)
+	return b
+}
+
+// WithTombstone configures the builder to set the Tombstone field to v,
+// then returns b.
+func (b *HandlerDeadlinesFailingBuilder) WithTombstone(v *Tombstone) *HandlerDeadlinesFailingBuilder {
+	b.prototype.SetTombstone(v)
 	return b
 }
 
@@ -354,8 +648,11 @@ func (b *HandlerDeadlinesHandledBuilder) From(x *HandlerDeadlinesHandled) *Handl
 	if x.HasSubject() {
 		b.prototype.SetSubject(x.GetSubject())
 	}
-	if x.HasCumulativeCount() {
-		b.prototype.SetCumulativeCount(x.GetCumulativeCount())
+	if x.HasDeadlines() {
+		b.prototype.SetDeadlines(x.GetDeadlines())
+	}
+	if x.HasTombstone() {
+		b.prototype.SetTombstone(x.GetTombstone())
 	}
 	return b
 }
@@ -369,8 +666,11 @@ func (b *HandlerDeadlinesHandledBuilder) Build() *HandlerDeadlinesHandled {
 	if b.prototype.HasSubject() {
 		m.SetSubject(b.prototype.GetSubject())
 	}
-	if b.prototype.HasCumulativeCount() {
-		m.SetCumulativeCount(b.prototype.GetCumulativeCount())
+	if b.prototype.HasDeadlines() {
+		m.SetDeadlines(b.prototype.GetDeadlines())
+	}
+	if b.prototype.HasTombstone() {
+		m.SetTombstone(b.prototype.GetTombstone())
 	}
 	return m
 }
@@ -382,10 +682,17 @@ func (b *HandlerDeadlinesHandledBuilder) WithSubject(v *HandlerMessageTypeSubjec
 	return b
 }
 
-// WithCumulativeCount configures the builder to set the CumulativeCount field to v,
+// WithDeadlines configures the builder to set the Deadlines field to v,
 // then returns b.
-func (b *HandlerDeadlinesHandledBuilder) WithCumulativeCount(v uint64) *HandlerDeadlinesHandledBuilder {
-	b.prototype.SetCumulativeCount(v)
+func (b *HandlerDeadlinesHandledBuilder) WithDeadlines(v *CumulativeCount) *HandlerDeadlinesHandledBuilder {
+	b.prototype.SetDeadlines(v)
+	return b
+}
+
+// WithTombstone configures the builder to set the Tombstone field to v,
+// then returns b.
+func (b *HandlerDeadlinesHandledBuilder) WithTombstone(v *Tombstone) *HandlerDeadlinesHandledBuilder {
+	b.prototype.SetTombstone(v)
 	return b
 }
 
@@ -408,8 +715,11 @@ func (b *HandlerDeadlinesCanceledBuilder) From(x *HandlerDeadlinesCanceled) *Han
 	if x.HasSubject() {
 		b.prototype.SetSubject(x.GetSubject())
 	}
-	if x.HasCumulativeCount() {
-		b.prototype.SetCumulativeCount(x.GetCumulativeCount())
+	if x.HasDeadlines() {
+		b.prototype.SetDeadlines(x.GetDeadlines())
+	}
+	if x.HasTombstone() {
+		b.prototype.SetTombstone(x.GetTombstone())
 	}
 	return b
 }
@@ -423,8 +733,11 @@ func (b *HandlerDeadlinesCanceledBuilder) Build() *HandlerDeadlinesCanceled {
 	if b.prototype.HasSubject() {
 		m.SetSubject(b.prototype.GetSubject())
 	}
-	if b.prototype.HasCumulativeCount() {
-		m.SetCumulativeCount(b.prototype.GetCumulativeCount())
+	if b.prototype.HasDeadlines() {
+		m.SetDeadlines(b.prototype.GetDeadlines())
+	}
+	if b.prototype.HasTombstone() {
+		m.SetTombstone(b.prototype.GetTombstone())
 	}
 	return m
 }
@@ -436,10 +749,17 @@ func (b *HandlerDeadlinesCanceledBuilder) WithSubject(v *HandlerMessageTypeSubje
 	return b
 }
 
-// WithCumulativeCount configures the builder to set the CumulativeCount field to v,
+// WithDeadlines configures the builder to set the Deadlines field to v,
 // then returns b.
-func (b *HandlerDeadlinesCanceledBuilder) WithCumulativeCount(v uint64) *HandlerDeadlinesCanceledBuilder {
-	b.prototype.SetCumulativeCount(v)
+func (b *HandlerDeadlinesCanceledBuilder) WithDeadlines(v *CumulativeCount) *HandlerDeadlinesCanceledBuilder {
+	b.prototype.SetDeadlines(v)
+	return b
+}
+
+// WithTombstone configures the builder to set the Tombstone field to v,
+// then returns b.
+func (b *HandlerDeadlinesCanceledBuilder) WithTombstone(v *Tombstone) *HandlerDeadlinesCanceledBuilder {
+	b.prototype.SetTombstone(v)
 	return b
 }
 
@@ -462,8 +782,11 @@ func (b *HandlerEventsRecordedBuilder) From(x *HandlerEventsRecorded) *HandlerEv
 	if x.HasSubject() {
 		b.prototype.SetSubject(x.GetSubject())
 	}
-	if x.HasCumulativeCount() {
-		b.prototype.SetCumulativeCount(x.GetCumulativeCount())
+	if x.HasEvents() {
+		b.prototype.SetEvents(x.GetEvents())
+	}
+	if x.HasTombstone() {
+		b.prototype.SetTombstone(x.GetTombstone())
 	}
 	return b
 }
@@ -477,8 +800,11 @@ func (b *HandlerEventsRecordedBuilder) Build() *HandlerEventsRecorded {
 	if b.prototype.HasSubject() {
 		m.SetSubject(b.prototype.GetSubject())
 	}
-	if b.prototype.HasCumulativeCount() {
-		m.SetCumulativeCount(b.prototype.GetCumulativeCount())
+	if b.prototype.HasEvents() {
+		m.SetEvents(b.prototype.GetEvents())
+	}
+	if b.prototype.HasTombstone() {
+		m.SetTombstone(b.prototype.GetTombstone())
 	}
 	return m
 }
@@ -490,10 +816,17 @@ func (b *HandlerEventsRecordedBuilder) WithSubject(v *HandlerMessageTypeSubject)
 	return b
 }
 
-// WithCumulativeCount configures the builder to set the CumulativeCount field to v,
+// WithEvents configures the builder to set the Events field to v,
 // then returns b.
-func (b *HandlerEventsRecordedBuilder) WithCumulativeCount(v uint64) *HandlerEventsRecordedBuilder {
-	b.prototype.SetCumulativeCount(v)
+func (b *HandlerEventsRecordedBuilder) WithEvents(v *CumulativeCount) *HandlerEventsRecordedBuilder {
+	b.prototype.SetEvents(v)
+	return b
+}
+
+// WithTombstone configures the builder to set the Tombstone field to v,
+// then returns b.
+func (b *HandlerEventsRecordedBuilder) WithTombstone(v *Tombstone) *HandlerEventsRecordedBuilder {
+	b.prototype.SetTombstone(v)
 	return b
 }
 
@@ -516,8 +849,11 @@ func (b *HandlerEventsHandledBuilder) From(x *HandlerEventsHandled) *HandlerEven
 	if x.HasSubject() {
 		b.prototype.SetSubject(x.GetSubject())
 	}
-	if x.HasCumulativeCount() {
-		b.prototype.SetCumulativeCount(x.GetCumulativeCount())
+	if x.HasEvents() {
+		b.prototype.SetEvents(x.GetEvents())
+	}
+	if x.HasTombstone() {
+		b.prototype.SetTombstone(x.GetTombstone())
 	}
 	return b
 }
@@ -531,8 +867,11 @@ func (b *HandlerEventsHandledBuilder) Build() *HandlerEventsHandled {
 	if b.prototype.HasSubject() {
 		m.SetSubject(b.prototype.GetSubject())
 	}
-	if b.prototype.HasCumulativeCount() {
-		m.SetCumulativeCount(b.prototype.GetCumulativeCount())
+	if b.prototype.HasEvents() {
+		m.SetEvents(b.prototype.GetEvents())
+	}
+	if b.prototype.HasTombstone() {
+		m.SetTombstone(b.prototype.GetTombstone())
 	}
 	return m
 }
@@ -544,10 +883,17 @@ func (b *HandlerEventsHandledBuilder) WithSubject(v *HandlerMessageTypeSubject) 
 	return b
 }
 
-// WithCumulativeCount configures the builder to set the CumulativeCount field to v,
+// WithEvents configures the builder to set the Events field to v,
 // then returns b.
-func (b *HandlerEventsHandledBuilder) WithCumulativeCount(v uint64) *HandlerEventsHandledBuilder {
-	b.prototype.SetCumulativeCount(v)
+func (b *HandlerEventsHandledBuilder) WithEvents(v *CumulativeCount) *HandlerEventsHandledBuilder {
+	b.prototype.SetEvents(v)
+	return b
+}
+
+// WithTombstone configures the builder to set the Tombstone field to v,
+// then returns b.
+func (b *HandlerEventsHandledBuilder) WithTombstone(v *Tombstone) *HandlerEventsHandledBuilder {
+	b.prototype.SetTombstone(v)
 	return b
 }
 
@@ -570,8 +916,11 @@ func (b *HandlerEventsFailingBuilder) From(x *HandlerEventsFailing) *HandlerEven
 	if x.HasSubject() {
 		b.prototype.SetSubject(x.GetSubject())
 	}
-	if x.HasCurrentCount() {
-		b.prototype.SetCurrentCount(x.GetCurrentCount())
+	if x.HasEvents() {
+		b.prototype.SetEvents(x.GetEvents())
+	}
+	if x.HasTombstone() {
+		b.prototype.SetTombstone(x.GetTombstone())
 	}
 	return b
 }
@@ -585,8 +934,11 @@ func (b *HandlerEventsFailingBuilder) Build() *HandlerEventsFailing {
 	if b.prototype.HasSubject() {
 		m.SetSubject(b.prototype.GetSubject())
 	}
-	if b.prototype.HasCurrentCount() {
-		m.SetCurrentCount(b.prototype.GetCurrentCount())
+	if b.prototype.HasEvents() {
+		m.SetEvents(b.prototype.GetEvents())
+	}
+	if b.prototype.HasTombstone() {
+		m.SetTombstone(b.prototype.GetTombstone())
 	}
 	return m
 }
@@ -598,10 +950,17 @@ func (b *HandlerEventsFailingBuilder) WithSubject(v *HandlerMessageTypeSubject) 
 	return b
 }
 
-// WithCurrentCount configures the builder to set the CurrentCount field to v,
+// WithEvents configures the builder to set the Events field to v,
 // then returns b.
-func (b *HandlerEventsFailingBuilder) WithCurrentCount(v uint64) *HandlerEventsFailingBuilder {
-	b.prototype.SetCurrentCount(v)
+func (b *HandlerEventsFailingBuilder) WithEvents(v *CurrentCount) *HandlerEventsFailingBuilder {
+	b.prototype.SetEvents(v)
+	return b
+}
+
+// WithTombstone configures the builder to set the Tombstone field to v,
+// then returns b.
+func (b *HandlerEventsFailingBuilder) WithTombstone(v *Tombstone) *HandlerEventsFailingBuilder {
+	b.prototype.SetTombstone(v)
 	return b
 }
 
@@ -624,8 +983,11 @@ func (b *ProcessInstancesEndedBuilder) From(x *ProcessInstancesEnded) *ProcessIn
 	if x.HasSubject() {
 		b.prototype.SetSubject(x.GetSubject())
 	}
-	if x.HasCumulativeCount() {
-		b.prototype.SetCumulativeCount(x.GetCumulativeCount())
+	if x.HasInstances() {
+		b.prototype.SetInstances(x.GetInstances())
+	}
+	if x.HasTombstone() {
+		b.prototype.SetTombstone(x.GetTombstone())
 	}
 	return b
 }
@@ -639,8 +1001,11 @@ func (b *ProcessInstancesEndedBuilder) Build() *ProcessInstancesEnded {
 	if b.prototype.HasSubject() {
 		m.SetSubject(b.prototype.GetSubject())
 	}
-	if b.prototype.HasCumulativeCount() {
-		m.SetCumulativeCount(b.prototype.GetCumulativeCount())
+	if b.prototype.HasInstances() {
+		m.SetInstances(b.prototype.GetInstances())
+	}
+	if b.prototype.HasTombstone() {
+		m.SetTombstone(b.prototype.GetTombstone())
 	}
 	return m
 }
@@ -652,11 +1017,978 @@ func (b *ProcessInstancesEndedBuilder) WithSubject(v *HandlerSubject) *ProcessIn
 	return b
 }
 
-// WithCumulativeCount configures the builder to set the CumulativeCount field to v,
+// WithInstances configures the builder to set the Instances field to v,
 // then returns b.
-func (b *ProcessInstancesEndedBuilder) WithCumulativeCount(v uint64) *ProcessInstancesEndedBuilder {
-	b.prototype.SetCumulativeCount(v)
+func (b *ProcessInstancesEndedBuilder) WithInstances(v *CumulativeCount) *ProcessInstancesEndedBuilder {
+	b.prototype.SetInstances(v)
 	return b
+}
+
+// WithTombstone configures the builder to set the Tombstone field to v,
+// then returns b.
+func (b *ProcessInstancesEndedBuilder) WithTombstone(v *Tombstone) *ProcessInstancesEndedBuilder {
+	b.prototype.SetTombstone(v)
+	return b
+}
+
+// MustSwitch_HandlerCommandsReady_State invokes one of the given functions based on
+// the value of x.State.
+//
+// It panics if x.State is nil.
+func MustSwitch_HandlerCommandsReady_State(
+	x *HandlerCommandsReady,
+	caseCommands func(*CurrentCount),
+	caseTombstone func(*Tombstone),
+) {
+	switch x.WhichState() {
+	case HandlerCommandsReady_Commands_case:
+		caseCommands(x.GetCommands())
+	case HandlerCommandsReady_Tombstone_case:
+		caseTombstone(x.GetTombstone())
+	default:
+		panic("MustSwitch_HandlerCommandsReady_State: x.State is not set")
+	}
+}
+
+// Switch_HandlerCommandsReady_State invokes one of the given functions based on
+// the value of x.State.
+//
+// It calls none() if x.State is nil.
+func Switch_HandlerCommandsReady_State(
+	x *HandlerCommandsReady,
+	caseCommands func(*CurrentCount),
+	caseTombstone func(*Tombstone),
+	none func(),
+) {
+	switch x.WhichState() {
+	case HandlerCommandsReady_Commands_case:
+		caseCommands(x.GetCommands())
+	case HandlerCommandsReady_Tombstone_case:
+		caseTombstone(x.GetTombstone())
+	default:
+		none()
+	}
+}
+
+// MustMap_HandlerCommandsReady_State maps x.State to a value of type T by invoking
+// one of the given functions.
+//
+// It invokes the function that corresponds to the value of x.State,
+// and returns that function's result. It panics if x.State is nil.
+func MustMap_HandlerCommandsReady_State[T any](
+	x *HandlerCommandsReady,
+	caseCommands func(*CurrentCount) T,
+	caseTombstone func(*Tombstone) T,
+) T {
+	switch x.WhichState() {
+	case HandlerCommandsReady_Commands_case:
+		return caseCommands(x.GetCommands())
+	case HandlerCommandsReady_Tombstone_case:
+		return caseTombstone(x.GetTombstone())
+	default:
+		panic("MustMap_HandlerCommandsReady_State: x.State is not set")
+	}
+}
+
+// Map_HandlerCommandsReady_State maps x.State to a value of type T by invoking
+// one of the given functions.
+//
+// It invokes the function that corresponds to the value of x.State,
+// and returns that function's result. It calls none() if x.State is nil.
+func Map_HandlerCommandsReady_State[T any](
+	x *HandlerCommandsReady,
+	caseCommands func(*CurrentCount) T,
+	caseTombstone func(*Tombstone) T,
+	none func() T,
+) T {
+	switch x.WhichState() {
+	case HandlerCommandsReady_Commands_case:
+		return caseCommands(x.GetCommands())
+	case HandlerCommandsReady_Tombstone_case:
+		return caseTombstone(x.GetTombstone())
+	default:
+		return none()
+	}
+}
+
+// MustSwitch_HandlerCommandsFailing_State invokes one of the given functions based on
+// the value of x.State.
+//
+// It panics if x.State is nil.
+func MustSwitch_HandlerCommandsFailing_State(
+	x *HandlerCommandsFailing,
+	caseCommands func(*CurrentCount),
+	caseTombstone func(*Tombstone),
+) {
+	switch x.WhichState() {
+	case HandlerCommandsFailing_Commands_case:
+		caseCommands(x.GetCommands())
+	case HandlerCommandsFailing_Tombstone_case:
+		caseTombstone(x.GetTombstone())
+	default:
+		panic("MustSwitch_HandlerCommandsFailing_State: x.State is not set")
+	}
+}
+
+// Switch_HandlerCommandsFailing_State invokes one of the given functions based on
+// the value of x.State.
+//
+// It calls none() if x.State is nil.
+func Switch_HandlerCommandsFailing_State(
+	x *HandlerCommandsFailing,
+	caseCommands func(*CurrentCount),
+	caseTombstone func(*Tombstone),
+	none func(),
+) {
+	switch x.WhichState() {
+	case HandlerCommandsFailing_Commands_case:
+		caseCommands(x.GetCommands())
+	case HandlerCommandsFailing_Tombstone_case:
+		caseTombstone(x.GetTombstone())
+	default:
+		none()
+	}
+}
+
+// MustMap_HandlerCommandsFailing_State maps x.State to a value of type T by invoking
+// one of the given functions.
+//
+// It invokes the function that corresponds to the value of x.State,
+// and returns that function's result. It panics if x.State is nil.
+func MustMap_HandlerCommandsFailing_State[T any](
+	x *HandlerCommandsFailing,
+	caseCommands func(*CurrentCount) T,
+	caseTombstone func(*Tombstone) T,
+) T {
+	switch x.WhichState() {
+	case HandlerCommandsFailing_Commands_case:
+		return caseCommands(x.GetCommands())
+	case HandlerCommandsFailing_Tombstone_case:
+		return caseTombstone(x.GetTombstone())
+	default:
+		panic("MustMap_HandlerCommandsFailing_State: x.State is not set")
+	}
+}
+
+// Map_HandlerCommandsFailing_State maps x.State to a value of type T by invoking
+// one of the given functions.
+//
+// It invokes the function that corresponds to the value of x.State,
+// and returns that function's result. It calls none() if x.State is nil.
+func Map_HandlerCommandsFailing_State[T any](
+	x *HandlerCommandsFailing,
+	caseCommands func(*CurrentCount) T,
+	caseTombstone func(*Tombstone) T,
+	none func() T,
+) T {
+	switch x.WhichState() {
+	case HandlerCommandsFailing_Commands_case:
+		return caseCommands(x.GetCommands())
+	case HandlerCommandsFailing_Tombstone_case:
+		return caseTombstone(x.GetTombstone())
+	default:
+		return none()
+	}
+}
+
+// MustSwitch_HandlerCommandsHandled_State invokes one of the given functions based on
+// the value of x.State.
+//
+// It panics if x.State is nil.
+func MustSwitch_HandlerCommandsHandled_State(
+	x *HandlerCommandsHandled,
+	caseCommands func(*CumulativeCount),
+	caseTombstone func(*Tombstone),
+) {
+	switch x.WhichState() {
+	case HandlerCommandsHandled_Commands_case:
+		caseCommands(x.GetCommands())
+	case HandlerCommandsHandled_Tombstone_case:
+		caseTombstone(x.GetTombstone())
+	default:
+		panic("MustSwitch_HandlerCommandsHandled_State: x.State is not set")
+	}
+}
+
+// Switch_HandlerCommandsHandled_State invokes one of the given functions based on
+// the value of x.State.
+//
+// It calls none() if x.State is nil.
+func Switch_HandlerCommandsHandled_State(
+	x *HandlerCommandsHandled,
+	caseCommands func(*CumulativeCount),
+	caseTombstone func(*Tombstone),
+	none func(),
+) {
+	switch x.WhichState() {
+	case HandlerCommandsHandled_Commands_case:
+		caseCommands(x.GetCommands())
+	case HandlerCommandsHandled_Tombstone_case:
+		caseTombstone(x.GetTombstone())
+	default:
+		none()
+	}
+}
+
+// MustMap_HandlerCommandsHandled_State maps x.State to a value of type T by invoking
+// one of the given functions.
+//
+// It invokes the function that corresponds to the value of x.State,
+// and returns that function's result. It panics if x.State is nil.
+func MustMap_HandlerCommandsHandled_State[T any](
+	x *HandlerCommandsHandled,
+	caseCommands func(*CumulativeCount) T,
+	caseTombstone func(*Tombstone) T,
+) T {
+	switch x.WhichState() {
+	case HandlerCommandsHandled_Commands_case:
+		return caseCommands(x.GetCommands())
+	case HandlerCommandsHandled_Tombstone_case:
+		return caseTombstone(x.GetTombstone())
+	default:
+		panic("MustMap_HandlerCommandsHandled_State: x.State is not set")
+	}
+}
+
+// Map_HandlerCommandsHandled_State maps x.State to a value of type T by invoking
+// one of the given functions.
+//
+// It invokes the function that corresponds to the value of x.State,
+// and returns that function's result. It calls none() if x.State is nil.
+func Map_HandlerCommandsHandled_State[T any](
+	x *HandlerCommandsHandled,
+	caseCommands func(*CumulativeCount) T,
+	caseTombstone func(*Tombstone) T,
+	none func() T,
+) T {
+	switch x.WhichState() {
+	case HandlerCommandsHandled_Commands_case:
+		return caseCommands(x.GetCommands())
+	case HandlerCommandsHandled_Tombstone_case:
+		return caseTombstone(x.GetTombstone())
+	default:
+		return none()
+	}
+}
+
+// MustSwitch_HandlerDeadlinesScheduled_State invokes one of the given functions based on
+// the value of x.State.
+//
+// It panics if x.State is nil.
+func MustSwitch_HandlerDeadlinesScheduled_State(
+	x *HandlerDeadlinesScheduled,
+	caseDeadlines func(*CurrentCount),
+	caseTombstone func(*Tombstone),
+) {
+	switch x.WhichState() {
+	case HandlerDeadlinesScheduled_Deadlines_case:
+		caseDeadlines(x.GetDeadlines())
+	case HandlerDeadlinesScheduled_Tombstone_case:
+		caseTombstone(x.GetTombstone())
+	default:
+		panic("MustSwitch_HandlerDeadlinesScheduled_State: x.State is not set")
+	}
+}
+
+// Switch_HandlerDeadlinesScheduled_State invokes one of the given functions based on
+// the value of x.State.
+//
+// It calls none() if x.State is nil.
+func Switch_HandlerDeadlinesScheduled_State(
+	x *HandlerDeadlinesScheduled,
+	caseDeadlines func(*CurrentCount),
+	caseTombstone func(*Tombstone),
+	none func(),
+) {
+	switch x.WhichState() {
+	case HandlerDeadlinesScheduled_Deadlines_case:
+		caseDeadlines(x.GetDeadlines())
+	case HandlerDeadlinesScheduled_Tombstone_case:
+		caseTombstone(x.GetTombstone())
+	default:
+		none()
+	}
+}
+
+// MustMap_HandlerDeadlinesScheduled_State maps x.State to a value of type T by invoking
+// one of the given functions.
+//
+// It invokes the function that corresponds to the value of x.State,
+// and returns that function's result. It panics if x.State is nil.
+func MustMap_HandlerDeadlinesScheduled_State[T any](
+	x *HandlerDeadlinesScheduled,
+	caseDeadlines func(*CurrentCount) T,
+	caseTombstone func(*Tombstone) T,
+) T {
+	switch x.WhichState() {
+	case HandlerDeadlinesScheduled_Deadlines_case:
+		return caseDeadlines(x.GetDeadlines())
+	case HandlerDeadlinesScheduled_Tombstone_case:
+		return caseTombstone(x.GetTombstone())
+	default:
+		panic("MustMap_HandlerDeadlinesScheduled_State: x.State is not set")
+	}
+}
+
+// Map_HandlerDeadlinesScheduled_State maps x.State to a value of type T by invoking
+// one of the given functions.
+//
+// It invokes the function that corresponds to the value of x.State,
+// and returns that function's result. It calls none() if x.State is nil.
+func Map_HandlerDeadlinesScheduled_State[T any](
+	x *HandlerDeadlinesScheduled,
+	caseDeadlines func(*CurrentCount) T,
+	caseTombstone func(*Tombstone) T,
+	none func() T,
+) T {
+	switch x.WhichState() {
+	case HandlerDeadlinesScheduled_Deadlines_case:
+		return caseDeadlines(x.GetDeadlines())
+	case HandlerDeadlinesScheduled_Tombstone_case:
+		return caseTombstone(x.GetTombstone())
+	default:
+		return none()
+	}
+}
+
+// MustSwitch_HandlerDeadlinesReady_State invokes one of the given functions based on
+// the value of x.State.
+//
+// It panics if x.State is nil.
+func MustSwitch_HandlerDeadlinesReady_State(
+	x *HandlerDeadlinesReady,
+	caseDeadlines func(*CurrentCount),
+	caseTombstone func(*Tombstone),
+) {
+	switch x.WhichState() {
+	case HandlerDeadlinesReady_Deadlines_case:
+		caseDeadlines(x.GetDeadlines())
+	case HandlerDeadlinesReady_Tombstone_case:
+		caseTombstone(x.GetTombstone())
+	default:
+		panic("MustSwitch_HandlerDeadlinesReady_State: x.State is not set")
+	}
+}
+
+// Switch_HandlerDeadlinesReady_State invokes one of the given functions based on
+// the value of x.State.
+//
+// It calls none() if x.State is nil.
+func Switch_HandlerDeadlinesReady_State(
+	x *HandlerDeadlinesReady,
+	caseDeadlines func(*CurrentCount),
+	caseTombstone func(*Tombstone),
+	none func(),
+) {
+	switch x.WhichState() {
+	case HandlerDeadlinesReady_Deadlines_case:
+		caseDeadlines(x.GetDeadlines())
+	case HandlerDeadlinesReady_Tombstone_case:
+		caseTombstone(x.GetTombstone())
+	default:
+		none()
+	}
+}
+
+// MustMap_HandlerDeadlinesReady_State maps x.State to a value of type T by invoking
+// one of the given functions.
+//
+// It invokes the function that corresponds to the value of x.State,
+// and returns that function's result. It panics if x.State is nil.
+func MustMap_HandlerDeadlinesReady_State[T any](
+	x *HandlerDeadlinesReady,
+	caseDeadlines func(*CurrentCount) T,
+	caseTombstone func(*Tombstone) T,
+) T {
+	switch x.WhichState() {
+	case HandlerDeadlinesReady_Deadlines_case:
+		return caseDeadlines(x.GetDeadlines())
+	case HandlerDeadlinesReady_Tombstone_case:
+		return caseTombstone(x.GetTombstone())
+	default:
+		panic("MustMap_HandlerDeadlinesReady_State: x.State is not set")
+	}
+}
+
+// Map_HandlerDeadlinesReady_State maps x.State to a value of type T by invoking
+// one of the given functions.
+//
+// It invokes the function that corresponds to the value of x.State,
+// and returns that function's result. It calls none() if x.State is nil.
+func Map_HandlerDeadlinesReady_State[T any](
+	x *HandlerDeadlinesReady,
+	caseDeadlines func(*CurrentCount) T,
+	caseTombstone func(*Tombstone) T,
+	none func() T,
+) T {
+	switch x.WhichState() {
+	case HandlerDeadlinesReady_Deadlines_case:
+		return caseDeadlines(x.GetDeadlines())
+	case HandlerDeadlinesReady_Tombstone_case:
+		return caseTombstone(x.GetTombstone())
+	default:
+		return none()
+	}
+}
+
+// MustSwitch_HandlerDeadlinesFailing_State invokes one of the given functions based on
+// the value of x.State.
+//
+// It panics if x.State is nil.
+func MustSwitch_HandlerDeadlinesFailing_State(
+	x *HandlerDeadlinesFailing,
+	caseDeadlines func(*CurrentCount),
+	caseTombstone func(*Tombstone),
+) {
+	switch x.WhichState() {
+	case HandlerDeadlinesFailing_Deadlines_case:
+		caseDeadlines(x.GetDeadlines())
+	case HandlerDeadlinesFailing_Tombstone_case:
+		caseTombstone(x.GetTombstone())
+	default:
+		panic("MustSwitch_HandlerDeadlinesFailing_State: x.State is not set")
+	}
+}
+
+// Switch_HandlerDeadlinesFailing_State invokes one of the given functions based on
+// the value of x.State.
+//
+// It calls none() if x.State is nil.
+func Switch_HandlerDeadlinesFailing_State(
+	x *HandlerDeadlinesFailing,
+	caseDeadlines func(*CurrentCount),
+	caseTombstone func(*Tombstone),
+	none func(),
+) {
+	switch x.WhichState() {
+	case HandlerDeadlinesFailing_Deadlines_case:
+		caseDeadlines(x.GetDeadlines())
+	case HandlerDeadlinesFailing_Tombstone_case:
+		caseTombstone(x.GetTombstone())
+	default:
+		none()
+	}
+}
+
+// MustMap_HandlerDeadlinesFailing_State maps x.State to a value of type T by invoking
+// one of the given functions.
+//
+// It invokes the function that corresponds to the value of x.State,
+// and returns that function's result. It panics if x.State is nil.
+func MustMap_HandlerDeadlinesFailing_State[T any](
+	x *HandlerDeadlinesFailing,
+	caseDeadlines func(*CurrentCount) T,
+	caseTombstone func(*Tombstone) T,
+) T {
+	switch x.WhichState() {
+	case HandlerDeadlinesFailing_Deadlines_case:
+		return caseDeadlines(x.GetDeadlines())
+	case HandlerDeadlinesFailing_Tombstone_case:
+		return caseTombstone(x.GetTombstone())
+	default:
+		panic("MustMap_HandlerDeadlinesFailing_State: x.State is not set")
+	}
+}
+
+// Map_HandlerDeadlinesFailing_State maps x.State to a value of type T by invoking
+// one of the given functions.
+//
+// It invokes the function that corresponds to the value of x.State,
+// and returns that function's result. It calls none() if x.State is nil.
+func Map_HandlerDeadlinesFailing_State[T any](
+	x *HandlerDeadlinesFailing,
+	caseDeadlines func(*CurrentCount) T,
+	caseTombstone func(*Tombstone) T,
+	none func() T,
+) T {
+	switch x.WhichState() {
+	case HandlerDeadlinesFailing_Deadlines_case:
+		return caseDeadlines(x.GetDeadlines())
+	case HandlerDeadlinesFailing_Tombstone_case:
+		return caseTombstone(x.GetTombstone())
+	default:
+		return none()
+	}
+}
+
+// MustSwitch_HandlerDeadlinesHandled_State invokes one of the given functions based on
+// the value of x.State.
+//
+// It panics if x.State is nil.
+func MustSwitch_HandlerDeadlinesHandled_State(
+	x *HandlerDeadlinesHandled,
+	caseDeadlines func(*CumulativeCount),
+	caseTombstone func(*Tombstone),
+) {
+	switch x.WhichState() {
+	case HandlerDeadlinesHandled_Deadlines_case:
+		caseDeadlines(x.GetDeadlines())
+	case HandlerDeadlinesHandled_Tombstone_case:
+		caseTombstone(x.GetTombstone())
+	default:
+		panic("MustSwitch_HandlerDeadlinesHandled_State: x.State is not set")
+	}
+}
+
+// Switch_HandlerDeadlinesHandled_State invokes one of the given functions based on
+// the value of x.State.
+//
+// It calls none() if x.State is nil.
+func Switch_HandlerDeadlinesHandled_State(
+	x *HandlerDeadlinesHandled,
+	caseDeadlines func(*CumulativeCount),
+	caseTombstone func(*Tombstone),
+	none func(),
+) {
+	switch x.WhichState() {
+	case HandlerDeadlinesHandled_Deadlines_case:
+		caseDeadlines(x.GetDeadlines())
+	case HandlerDeadlinesHandled_Tombstone_case:
+		caseTombstone(x.GetTombstone())
+	default:
+		none()
+	}
+}
+
+// MustMap_HandlerDeadlinesHandled_State maps x.State to a value of type T by invoking
+// one of the given functions.
+//
+// It invokes the function that corresponds to the value of x.State,
+// and returns that function's result. It panics if x.State is nil.
+func MustMap_HandlerDeadlinesHandled_State[T any](
+	x *HandlerDeadlinesHandled,
+	caseDeadlines func(*CumulativeCount) T,
+	caseTombstone func(*Tombstone) T,
+) T {
+	switch x.WhichState() {
+	case HandlerDeadlinesHandled_Deadlines_case:
+		return caseDeadlines(x.GetDeadlines())
+	case HandlerDeadlinesHandled_Tombstone_case:
+		return caseTombstone(x.GetTombstone())
+	default:
+		panic("MustMap_HandlerDeadlinesHandled_State: x.State is not set")
+	}
+}
+
+// Map_HandlerDeadlinesHandled_State maps x.State to a value of type T by invoking
+// one of the given functions.
+//
+// It invokes the function that corresponds to the value of x.State,
+// and returns that function's result. It calls none() if x.State is nil.
+func Map_HandlerDeadlinesHandled_State[T any](
+	x *HandlerDeadlinesHandled,
+	caseDeadlines func(*CumulativeCount) T,
+	caseTombstone func(*Tombstone) T,
+	none func() T,
+) T {
+	switch x.WhichState() {
+	case HandlerDeadlinesHandled_Deadlines_case:
+		return caseDeadlines(x.GetDeadlines())
+	case HandlerDeadlinesHandled_Tombstone_case:
+		return caseTombstone(x.GetTombstone())
+	default:
+		return none()
+	}
+}
+
+// MustSwitch_HandlerDeadlinesCanceled_State invokes one of the given functions based on
+// the value of x.State.
+//
+// It panics if x.State is nil.
+func MustSwitch_HandlerDeadlinesCanceled_State(
+	x *HandlerDeadlinesCanceled,
+	caseDeadlines func(*CumulativeCount),
+	caseTombstone func(*Tombstone),
+) {
+	switch x.WhichState() {
+	case HandlerDeadlinesCanceled_Deadlines_case:
+		caseDeadlines(x.GetDeadlines())
+	case HandlerDeadlinesCanceled_Tombstone_case:
+		caseTombstone(x.GetTombstone())
+	default:
+		panic("MustSwitch_HandlerDeadlinesCanceled_State: x.State is not set")
+	}
+}
+
+// Switch_HandlerDeadlinesCanceled_State invokes one of the given functions based on
+// the value of x.State.
+//
+// It calls none() if x.State is nil.
+func Switch_HandlerDeadlinesCanceled_State(
+	x *HandlerDeadlinesCanceled,
+	caseDeadlines func(*CumulativeCount),
+	caseTombstone func(*Tombstone),
+	none func(),
+) {
+	switch x.WhichState() {
+	case HandlerDeadlinesCanceled_Deadlines_case:
+		caseDeadlines(x.GetDeadlines())
+	case HandlerDeadlinesCanceled_Tombstone_case:
+		caseTombstone(x.GetTombstone())
+	default:
+		none()
+	}
+}
+
+// MustMap_HandlerDeadlinesCanceled_State maps x.State to a value of type T by invoking
+// one of the given functions.
+//
+// It invokes the function that corresponds to the value of x.State,
+// and returns that function's result. It panics if x.State is nil.
+func MustMap_HandlerDeadlinesCanceled_State[T any](
+	x *HandlerDeadlinesCanceled,
+	caseDeadlines func(*CumulativeCount) T,
+	caseTombstone func(*Tombstone) T,
+) T {
+	switch x.WhichState() {
+	case HandlerDeadlinesCanceled_Deadlines_case:
+		return caseDeadlines(x.GetDeadlines())
+	case HandlerDeadlinesCanceled_Tombstone_case:
+		return caseTombstone(x.GetTombstone())
+	default:
+		panic("MustMap_HandlerDeadlinesCanceled_State: x.State is not set")
+	}
+}
+
+// Map_HandlerDeadlinesCanceled_State maps x.State to a value of type T by invoking
+// one of the given functions.
+//
+// It invokes the function that corresponds to the value of x.State,
+// and returns that function's result. It calls none() if x.State is nil.
+func Map_HandlerDeadlinesCanceled_State[T any](
+	x *HandlerDeadlinesCanceled,
+	caseDeadlines func(*CumulativeCount) T,
+	caseTombstone func(*Tombstone) T,
+	none func() T,
+) T {
+	switch x.WhichState() {
+	case HandlerDeadlinesCanceled_Deadlines_case:
+		return caseDeadlines(x.GetDeadlines())
+	case HandlerDeadlinesCanceled_Tombstone_case:
+		return caseTombstone(x.GetTombstone())
+	default:
+		return none()
+	}
+}
+
+// MustSwitch_HandlerEventsRecorded_State invokes one of the given functions based on
+// the value of x.State.
+//
+// It panics if x.State is nil.
+func MustSwitch_HandlerEventsRecorded_State(
+	x *HandlerEventsRecorded,
+	caseEvents func(*CumulativeCount),
+	caseTombstone func(*Tombstone),
+) {
+	switch x.WhichState() {
+	case HandlerEventsRecorded_Events_case:
+		caseEvents(x.GetEvents())
+	case HandlerEventsRecorded_Tombstone_case:
+		caseTombstone(x.GetTombstone())
+	default:
+		panic("MustSwitch_HandlerEventsRecorded_State: x.State is not set")
+	}
+}
+
+// Switch_HandlerEventsRecorded_State invokes one of the given functions based on
+// the value of x.State.
+//
+// It calls none() if x.State is nil.
+func Switch_HandlerEventsRecorded_State(
+	x *HandlerEventsRecorded,
+	caseEvents func(*CumulativeCount),
+	caseTombstone func(*Tombstone),
+	none func(),
+) {
+	switch x.WhichState() {
+	case HandlerEventsRecorded_Events_case:
+		caseEvents(x.GetEvents())
+	case HandlerEventsRecorded_Tombstone_case:
+		caseTombstone(x.GetTombstone())
+	default:
+		none()
+	}
+}
+
+// MustMap_HandlerEventsRecorded_State maps x.State to a value of type T by invoking
+// one of the given functions.
+//
+// It invokes the function that corresponds to the value of x.State,
+// and returns that function's result. It panics if x.State is nil.
+func MustMap_HandlerEventsRecorded_State[T any](
+	x *HandlerEventsRecorded,
+	caseEvents func(*CumulativeCount) T,
+	caseTombstone func(*Tombstone) T,
+) T {
+	switch x.WhichState() {
+	case HandlerEventsRecorded_Events_case:
+		return caseEvents(x.GetEvents())
+	case HandlerEventsRecorded_Tombstone_case:
+		return caseTombstone(x.GetTombstone())
+	default:
+		panic("MustMap_HandlerEventsRecorded_State: x.State is not set")
+	}
+}
+
+// Map_HandlerEventsRecorded_State maps x.State to a value of type T by invoking
+// one of the given functions.
+//
+// It invokes the function that corresponds to the value of x.State,
+// and returns that function's result. It calls none() if x.State is nil.
+func Map_HandlerEventsRecorded_State[T any](
+	x *HandlerEventsRecorded,
+	caseEvents func(*CumulativeCount) T,
+	caseTombstone func(*Tombstone) T,
+	none func() T,
+) T {
+	switch x.WhichState() {
+	case HandlerEventsRecorded_Events_case:
+		return caseEvents(x.GetEvents())
+	case HandlerEventsRecorded_Tombstone_case:
+		return caseTombstone(x.GetTombstone())
+	default:
+		return none()
+	}
+}
+
+// MustSwitch_HandlerEventsHandled_State invokes one of the given functions based on
+// the value of x.State.
+//
+// It panics if x.State is nil.
+func MustSwitch_HandlerEventsHandled_State(
+	x *HandlerEventsHandled,
+	caseEvents func(*CumulativeCount),
+	caseTombstone func(*Tombstone),
+) {
+	switch x.WhichState() {
+	case HandlerEventsHandled_Events_case:
+		caseEvents(x.GetEvents())
+	case HandlerEventsHandled_Tombstone_case:
+		caseTombstone(x.GetTombstone())
+	default:
+		panic("MustSwitch_HandlerEventsHandled_State: x.State is not set")
+	}
+}
+
+// Switch_HandlerEventsHandled_State invokes one of the given functions based on
+// the value of x.State.
+//
+// It calls none() if x.State is nil.
+func Switch_HandlerEventsHandled_State(
+	x *HandlerEventsHandled,
+	caseEvents func(*CumulativeCount),
+	caseTombstone func(*Tombstone),
+	none func(),
+) {
+	switch x.WhichState() {
+	case HandlerEventsHandled_Events_case:
+		caseEvents(x.GetEvents())
+	case HandlerEventsHandled_Tombstone_case:
+		caseTombstone(x.GetTombstone())
+	default:
+		none()
+	}
+}
+
+// MustMap_HandlerEventsHandled_State maps x.State to a value of type T by invoking
+// one of the given functions.
+//
+// It invokes the function that corresponds to the value of x.State,
+// and returns that function's result. It panics if x.State is nil.
+func MustMap_HandlerEventsHandled_State[T any](
+	x *HandlerEventsHandled,
+	caseEvents func(*CumulativeCount) T,
+	caseTombstone func(*Tombstone) T,
+) T {
+	switch x.WhichState() {
+	case HandlerEventsHandled_Events_case:
+		return caseEvents(x.GetEvents())
+	case HandlerEventsHandled_Tombstone_case:
+		return caseTombstone(x.GetTombstone())
+	default:
+		panic("MustMap_HandlerEventsHandled_State: x.State is not set")
+	}
+}
+
+// Map_HandlerEventsHandled_State maps x.State to a value of type T by invoking
+// one of the given functions.
+//
+// It invokes the function that corresponds to the value of x.State,
+// and returns that function's result. It calls none() if x.State is nil.
+func Map_HandlerEventsHandled_State[T any](
+	x *HandlerEventsHandled,
+	caseEvents func(*CumulativeCount) T,
+	caseTombstone func(*Tombstone) T,
+	none func() T,
+) T {
+	switch x.WhichState() {
+	case HandlerEventsHandled_Events_case:
+		return caseEvents(x.GetEvents())
+	case HandlerEventsHandled_Tombstone_case:
+		return caseTombstone(x.GetTombstone())
+	default:
+		return none()
+	}
+}
+
+// MustSwitch_HandlerEventsFailing_State invokes one of the given functions based on
+// the value of x.State.
+//
+// It panics if x.State is nil.
+func MustSwitch_HandlerEventsFailing_State(
+	x *HandlerEventsFailing,
+	caseEvents func(*CurrentCount),
+	caseTombstone func(*Tombstone),
+) {
+	switch x.WhichState() {
+	case HandlerEventsFailing_Events_case:
+		caseEvents(x.GetEvents())
+	case HandlerEventsFailing_Tombstone_case:
+		caseTombstone(x.GetTombstone())
+	default:
+		panic("MustSwitch_HandlerEventsFailing_State: x.State is not set")
+	}
+}
+
+// Switch_HandlerEventsFailing_State invokes one of the given functions based on
+// the value of x.State.
+//
+// It calls none() if x.State is nil.
+func Switch_HandlerEventsFailing_State(
+	x *HandlerEventsFailing,
+	caseEvents func(*CurrentCount),
+	caseTombstone func(*Tombstone),
+	none func(),
+) {
+	switch x.WhichState() {
+	case HandlerEventsFailing_Events_case:
+		caseEvents(x.GetEvents())
+	case HandlerEventsFailing_Tombstone_case:
+		caseTombstone(x.GetTombstone())
+	default:
+		none()
+	}
+}
+
+// MustMap_HandlerEventsFailing_State maps x.State to a value of type T by invoking
+// one of the given functions.
+//
+// It invokes the function that corresponds to the value of x.State,
+// and returns that function's result. It panics if x.State is nil.
+func MustMap_HandlerEventsFailing_State[T any](
+	x *HandlerEventsFailing,
+	caseEvents func(*CurrentCount) T,
+	caseTombstone func(*Tombstone) T,
+) T {
+	switch x.WhichState() {
+	case HandlerEventsFailing_Events_case:
+		return caseEvents(x.GetEvents())
+	case HandlerEventsFailing_Tombstone_case:
+		return caseTombstone(x.GetTombstone())
+	default:
+		panic("MustMap_HandlerEventsFailing_State: x.State is not set")
+	}
+}
+
+// Map_HandlerEventsFailing_State maps x.State to a value of type T by invoking
+// one of the given functions.
+//
+// It invokes the function that corresponds to the value of x.State,
+// and returns that function's result. It calls none() if x.State is nil.
+func Map_HandlerEventsFailing_State[T any](
+	x *HandlerEventsFailing,
+	caseEvents func(*CurrentCount) T,
+	caseTombstone func(*Tombstone) T,
+	none func() T,
+) T {
+	switch x.WhichState() {
+	case HandlerEventsFailing_Events_case:
+		return caseEvents(x.GetEvents())
+	case HandlerEventsFailing_Tombstone_case:
+		return caseTombstone(x.GetTombstone())
+	default:
+		return none()
+	}
+}
+
+// MustSwitch_ProcessInstancesEnded_State invokes one of the given functions based on
+// the value of x.State.
+//
+// It panics if x.State is nil.
+func MustSwitch_ProcessInstancesEnded_State(
+	x *ProcessInstancesEnded,
+	caseInstances func(*CumulativeCount),
+	caseTombstone func(*Tombstone),
+) {
+	switch x.WhichState() {
+	case ProcessInstancesEnded_Instances_case:
+		caseInstances(x.GetInstances())
+	case ProcessInstancesEnded_Tombstone_case:
+		caseTombstone(x.GetTombstone())
+	default:
+		panic("MustSwitch_ProcessInstancesEnded_State: x.State is not set")
+	}
+}
+
+// Switch_ProcessInstancesEnded_State invokes one of the given functions based on
+// the value of x.State.
+//
+// It calls none() if x.State is nil.
+func Switch_ProcessInstancesEnded_State(
+	x *ProcessInstancesEnded,
+	caseInstances func(*CumulativeCount),
+	caseTombstone func(*Tombstone),
+	none func(),
+) {
+	switch x.WhichState() {
+	case ProcessInstancesEnded_Instances_case:
+		caseInstances(x.GetInstances())
+	case ProcessInstancesEnded_Tombstone_case:
+		caseTombstone(x.GetTombstone())
+	default:
+		none()
+	}
+}
+
+// MustMap_ProcessInstancesEnded_State maps x.State to a value of type T by invoking
+// one of the given functions.
+//
+// It invokes the function that corresponds to the value of x.State,
+// and returns that function's result. It panics if x.State is nil.
+func MustMap_ProcessInstancesEnded_State[T any](
+	x *ProcessInstancesEnded,
+	caseInstances func(*CumulativeCount) T,
+	caseTombstone func(*Tombstone) T,
+) T {
+	switch x.WhichState() {
+	case ProcessInstancesEnded_Instances_case:
+		return caseInstances(x.GetInstances())
+	case ProcessInstancesEnded_Tombstone_case:
+		return caseTombstone(x.GetTombstone())
+	default:
+		panic("MustMap_ProcessInstancesEnded_State: x.State is not set")
+	}
+}
+
+// Map_ProcessInstancesEnded_State maps x.State to a value of type T by invoking
+// one of the given functions.
+//
+// It invokes the function that corresponds to the value of x.State,
+// and returns that function's result. It calls none() if x.State is nil.
+func Map_ProcessInstancesEnded_State[T any](
+	x *ProcessInstancesEnded,
+	caseInstances func(*CumulativeCount) T,
+	caseTombstone func(*Tombstone) T,
+	none func() T,
+) T {
+	switch x.WhichState() {
+	case ProcessInstancesEnded_Instances_case:
+		return caseInstances(x.GetInstances())
+	case ProcessInstancesEnded_Tombstone_case:
+		return caseTombstone(x.GetTombstone())
+	default:
+		return none()
+	}
 }
 
 // Format formats x according to the given [fmt] verb.

@@ -25,13 +25,11 @@ const (
 //
 // See the MetricsAPI documentation for a description of the delivery states.
 type QueueDeadlinesScheduled struct {
-	state                   protoimpl.MessageState `protogen:"opaque.v1"`
-	xxx_hidden_Subject      *QueueSubject          `protobuf:"bytes,1,opt,name=subject"`
-	xxx_hidden_CurrentCount uint64                 `protobuf:"varint,2,opt,name=current_count,json=currentCount"`
-	XXX_raceDetectHookData  protoimpl.RaceDetectHookData
-	XXX_presence            [1]uint32
-	unknownFields           protoimpl.UnknownFields
-	sizeCache               protoimpl.SizeCache
+	state              protoimpl.MessageState          `protogen:"opaque.v1"`
+	xxx_hidden_Subject *QueueSubject                   `protobuf:"bytes,1,opt,name=subject"`
+	xxx_hidden_State   isQueueDeadlinesScheduled_State `protobuf_oneof:"state"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
 }
 
 func (x *QueueDeadlinesScheduled) Reset() {
@@ -66,20 +64,42 @@ func (x *QueueDeadlinesScheduled) GetSubject() *QueueSubject {
 	return nil
 }
 
-func (x *QueueDeadlinesScheduled) GetCurrentCount() uint64 {
+func (x *QueueDeadlinesScheduled) GetDeadlines() *CurrentCount {
 	if x != nil {
-		return x.xxx_hidden_CurrentCount
+		if x, ok := x.xxx_hidden_State.(*queueDeadlinesScheduled_Deadlines); ok {
+			return x.Deadlines
+		}
 	}
-	return 0
+	return nil
+}
+
+func (x *QueueDeadlinesScheduled) GetTombstone() *Tombstone {
+	if x != nil {
+		if x, ok := x.xxx_hidden_State.(*queueDeadlinesScheduled_Tombstone); ok {
+			return x.Tombstone
+		}
+	}
+	return nil
 }
 
 func (x *QueueDeadlinesScheduled) SetSubject(v *QueueSubject) {
 	x.xxx_hidden_Subject = v
 }
 
-func (x *QueueDeadlinesScheduled) SetCurrentCount(v uint64) {
-	x.xxx_hidden_CurrentCount = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 2)
+func (x *QueueDeadlinesScheduled) SetDeadlines(v *CurrentCount) {
+	if v == nil {
+		x.xxx_hidden_State = nil
+		return
+	}
+	x.xxx_hidden_State = &queueDeadlinesScheduled_Deadlines{v}
+}
+
+func (x *QueueDeadlinesScheduled) SetTombstone(v *Tombstone) {
+	if v == nil {
+		x.xxx_hidden_State = nil
+		return
+	}
+	x.xxx_hidden_State = &queueDeadlinesScheduled_Tombstone{v}
 }
 
 func (x *QueueDeadlinesScheduled) HasSubject() bool {
@@ -89,20 +109,65 @@ func (x *QueueDeadlinesScheduled) HasSubject() bool {
 	return x.xxx_hidden_Subject != nil
 }
 
-func (x *QueueDeadlinesScheduled) HasCurrentCount() bool {
+func (x *QueueDeadlinesScheduled) HasState() bool {
 	if x == nil {
 		return false
 	}
-	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+	return x.xxx_hidden_State != nil
+}
+
+func (x *QueueDeadlinesScheduled) HasDeadlines() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_State.(*queueDeadlinesScheduled_Deadlines)
+	return ok
+}
+
+func (x *QueueDeadlinesScheduled) HasTombstone() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_State.(*queueDeadlinesScheduled_Tombstone)
+	return ok
 }
 
 func (x *QueueDeadlinesScheduled) ClearSubject() {
 	x.xxx_hidden_Subject = nil
 }
 
-func (x *QueueDeadlinesScheduled) ClearCurrentCount() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
-	x.xxx_hidden_CurrentCount = 0
+func (x *QueueDeadlinesScheduled) ClearState() {
+	x.xxx_hidden_State = nil
+}
+
+func (x *QueueDeadlinesScheduled) ClearDeadlines() {
+	if _, ok := x.xxx_hidden_State.(*queueDeadlinesScheduled_Deadlines); ok {
+		x.xxx_hidden_State = nil
+	}
+}
+
+func (x *QueueDeadlinesScheduled) ClearTombstone() {
+	if _, ok := x.xxx_hidden_State.(*queueDeadlinesScheduled_Tombstone); ok {
+		x.xxx_hidden_State = nil
+	}
+}
+
+const QueueDeadlinesScheduled_State_not_set_case case_QueueDeadlinesScheduled_State = 0
+const QueueDeadlinesScheduled_Deadlines_case case_QueueDeadlinesScheduled_State = 2
+const QueueDeadlinesScheduled_Tombstone_case case_QueueDeadlinesScheduled_State = 3
+
+func (x *QueueDeadlinesScheduled) WhichState() case_QueueDeadlinesScheduled_State {
+	if x == nil {
+		return QueueDeadlinesScheduled_State_not_set_case
+	}
+	switch x.xxx_hidden_State.(type) {
+	case *queueDeadlinesScheduled_Deadlines:
+		return QueueDeadlinesScheduled_Deadlines_case
+	case *queueDeadlinesScheduled_Tombstone:
+		return QueueDeadlinesScheduled_Tombstone_case
+	default:
+		return QueueDeadlinesScheduled_State_not_set_case
+	}
 }
 
 type QueueDeadlinesScheduled_builder struct {
@@ -110,10 +175,16 @@ type QueueDeadlinesScheduled_builder struct {
 
 	// Subject identifies the queue.
 	Subject *QueueSubject
-	// CurrentCount is the number of deadlines in the queue that are waiting for
-	// their scheduled time. It is absent when the engine has stopped reporting
-	// this metric for the subject.
-	CurrentCount *uint64
+	// State is either the metric's value or a tombstone.
+
+	// Fields of oneof xxx_hidden_State:
+	// Deadlines is the number of deadlines in the queue that are waiting for
+	// their scheduled time.
+	Deadlines *CurrentCount
+	// Tombstone is set when the engine has stopped reporting this metric for
+	// the subject.
+	Tombstone *Tombstone
+	// -- end of xxx_hidden_State
 }
 
 func (b0 QueueDeadlinesScheduled_builder) Build() *QueueDeadlinesScheduled {
@@ -121,25 +192,55 @@ func (b0 QueueDeadlinesScheduled_builder) Build() *QueueDeadlinesScheduled {
 	b, x := &b0, m0
 	_, _ = b, x
 	x.xxx_hidden_Subject = b.Subject
-	if b.CurrentCount != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 2)
-		x.xxx_hidden_CurrentCount = *b.CurrentCount
+	if b.Deadlines != nil {
+		x.xxx_hidden_State = &queueDeadlinesScheduled_Deadlines{b.Deadlines}
+	}
+	if b.Tombstone != nil {
+		x.xxx_hidden_State = &queueDeadlinesScheduled_Tombstone{b.Tombstone}
 	}
 	return m0
 }
+
+type case_QueueDeadlinesScheduled_State protoreflect.FieldNumber
+
+func (x case_QueueDeadlinesScheduled_State) String() string {
+	md := file_github_com_dogmatiq_protobuf_metricsgrpc_sample_queue_proto_msgTypes[0].Descriptor()
+	if x == 0 {
+		return "not set"
+	}
+	return protoimpl.X.MessageFieldStringOf(md, protoreflect.FieldNumber(x))
+}
+
+type isQueueDeadlinesScheduled_State interface {
+	isQueueDeadlinesScheduled_State()
+}
+
+type queueDeadlinesScheduled_Deadlines struct {
+	// Deadlines is the number of deadlines in the queue that are waiting for
+	// their scheduled time.
+	Deadlines *CurrentCount `protobuf:"bytes,2,opt,name=deadlines,oneof"`
+}
+
+type queueDeadlinesScheduled_Tombstone struct {
+	// Tombstone is set when the engine has stopped reporting this metric for
+	// the subject.
+	Tombstone *Tombstone `protobuf:"bytes,3,opt,name=tombstone,oneof"`
+}
+
+func (*queueDeadlinesScheduled_Deadlines) isQueueDeadlinesScheduled_State() {}
+
+func (*queueDeadlinesScheduled_Tombstone) isQueueDeadlinesScheduled_State() {}
 
 // QueueCommandsReady is the number of commands in a single logical queue that
 // are in the "ready" delivery state.
 //
 // See the MetricsAPI documentation for a description of the delivery states.
 type QueueCommandsReady struct {
-	state                   protoimpl.MessageState `protogen:"opaque.v1"`
-	xxx_hidden_Subject      *QueueSubject          `protobuf:"bytes,1,opt,name=subject"`
-	xxx_hidden_CurrentCount uint64                 `protobuf:"varint,2,opt,name=current_count,json=currentCount"`
-	XXX_raceDetectHookData  protoimpl.RaceDetectHookData
-	XXX_presence            [1]uint32
-	unknownFields           protoimpl.UnknownFields
-	sizeCache               protoimpl.SizeCache
+	state              protoimpl.MessageState     `protogen:"opaque.v1"`
+	xxx_hidden_Subject *QueueSubject              `protobuf:"bytes,1,opt,name=subject"`
+	xxx_hidden_State   isQueueCommandsReady_State `protobuf_oneof:"state"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
 }
 
 func (x *QueueCommandsReady) Reset() {
@@ -174,20 +275,42 @@ func (x *QueueCommandsReady) GetSubject() *QueueSubject {
 	return nil
 }
 
-func (x *QueueCommandsReady) GetCurrentCount() uint64 {
+func (x *QueueCommandsReady) GetCommands() *CurrentCount {
 	if x != nil {
-		return x.xxx_hidden_CurrentCount
+		if x, ok := x.xxx_hidden_State.(*queueCommandsReady_Commands); ok {
+			return x.Commands
+		}
 	}
-	return 0
+	return nil
+}
+
+func (x *QueueCommandsReady) GetTombstone() *Tombstone {
+	if x != nil {
+		if x, ok := x.xxx_hidden_State.(*queueCommandsReady_Tombstone); ok {
+			return x.Tombstone
+		}
+	}
+	return nil
 }
 
 func (x *QueueCommandsReady) SetSubject(v *QueueSubject) {
 	x.xxx_hidden_Subject = v
 }
 
-func (x *QueueCommandsReady) SetCurrentCount(v uint64) {
-	x.xxx_hidden_CurrentCount = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 2)
+func (x *QueueCommandsReady) SetCommands(v *CurrentCount) {
+	if v == nil {
+		x.xxx_hidden_State = nil
+		return
+	}
+	x.xxx_hidden_State = &queueCommandsReady_Commands{v}
+}
+
+func (x *QueueCommandsReady) SetTombstone(v *Tombstone) {
+	if v == nil {
+		x.xxx_hidden_State = nil
+		return
+	}
+	x.xxx_hidden_State = &queueCommandsReady_Tombstone{v}
 }
 
 func (x *QueueCommandsReady) HasSubject() bool {
@@ -197,20 +320,65 @@ func (x *QueueCommandsReady) HasSubject() bool {
 	return x.xxx_hidden_Subject != nil
 }
 
-func (x *QueueCommandsReady) HasCurrentCount() bool {
+func (x *QueueCommandsReady) HasState() bool {
 	if x == nil {
 		return false
 	}
-	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+	return x.xxx_hidden_State != nil
+}
+
+func (x *QueueCommandsReady) HasCommands() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_State.(*queueCommandsReady_Commands)
+	return ok
+}
+
+func (x *QueueCommandsReady) HasTombstone() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_State.(*queueCommandsReady_Tombstone)
+	return ok
 }
 
 func (x *QueueCommandsReady) ClearSubject() {
 	x.xxx_hidden_Subject = nil
 }
 
-func (x *QueueCommandsReady) ClearCurrentCount() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
-	x.xxx_hidden_CurrentCount = 0
+func (x *QueueCommandsReady) ClearState() {
+	x.xxx_hidden_State = nil
+}
+
+func (x *QueueCommandsReady) ClearCommands() {
+	if _, ok := x.xxx_hidden_State.(*queueCommandsReady_Commands); ok {
+		x.xxx_hidden_State = nil
+	}
+}
+
+func (x *QueueCommandsReady) ClearTombstone() {
+	if _, ok := x.xxx_hidden_State.(*queueCommandsReady_Tombstone); ok {
+		x.xxx_hidden_State = nil
+	}
+}
+
+const QueueCommandsReady_State_not_set_case case_QueueCommandsReady_State = 0
+const QueueCommandsReady_Commands_case case_QueueCommandsReady_State = 2
+const QueueCommandsReady_Tombstone_case case_QueueCommandsReady_State = 3
+
+func (x *QueueCommandsReady) WhichState() case_QueueCommandsReady_State {
+	if x == nil {
+		return QueueCommandsReady_State_not_set_case
+	}
+	switch x.xxx_hidden_State.(type) {
+	case *queueCommandsReady_Commands:
+		return QueueCommandsReady_Commands_case
+	case *queueCommandsReady_Tombstone:
+		return QueueCommandsReady_Tombstone_case
+	default:
+		return QueueCommandsReady_State_not_set_case
+	}
 }
 
 type QueueCommandsReady_builder struct {
@@ -218,10 +386,16 @@ type QueueCommandsReady_builder struct {
 
 	// Subject identifies the queue.
 	Subject *QueueSubject
-	// CurrentCount is the number of commands in the queue that have not had a
-	// failed delivery attempt. It is absent when the engine has stopped reporting
-	// this metric for the subject.
-	CurrentCount *uint64
+	// State is either the metric's value or a tombstone.
+
+	// Fields of oneof xxx_hidden_State:
+	// Commands is the number of commands in the queue that have not had a
+	// failed delivery attempt.
+	Commands *CurrentCount
+	// Tombstone is set when the engine has stopped reporting this metric for
+	// the subject.
+	Tombstone *Tombstone
+	// -- end of xxx_hidden_State
 }
 
 func (b0 QueueCommandsReady_builder) Build() *QueueCommandsReady {
@@ -229,25 +403,55 @@ func (b0 QueueCommandsReady_builder) Build() *QueueCommandsReady {
 	b, x := &b0, m0
 	_, _ = b, x
 	x.xxx_hidden_Subject = b.Subject
-	if b.CurrentCount != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 2)
-		x.xxx_hidden_CurrentCount = *b.CurrentCount
+	if b.Commands != nil {
+		x.xxx_hidden_State = &queueCommandsReady_Commands{b.Commands}
+	}
+	if b.Tombstone != nil {
+		x.xxx_hidden_State = &queueCommandsReady_Tombstone{b.Tombstone}
 	}
 	return m0
 }
+
+type case_QueueCommandsReady_State protoreflect.FieldNumber
+
+func (x case_QueueCommandsReady_State) String() string {
+	md := file_github_com_dogmatiq_protobuf_metricsgrpc_sample_queue_proto_msgTypes[1].Descriptor()
+	if x == 0 {
+		return "not set"
+	}
+	return protoimpl.X.MessageFieldStringOf(md, protoreflect.FieldNumber(x))
+}
+
+type isQueueCommandsReady_State interface {
+	isQueueCommandsReady_State()
+}
+
+type queueCommandsReady_Commands struct {
+	// Commands is the number of commands in the queue that have not had a
+	// failed delivery attempt.
+	Commands *CurrentCount `protobuf:"bytes,2,opt,name=commands,oneof"`
+}
+
+type queueCommandsReady_Tombstone struct {
+	// Tombstone is set when the engine has stopped reporting this metric for
+	// the subject.
+	Tombstone *Tombstone `protobuf:"bytes,3,opt,name=tombstone,oneof"`
+}
+
+func (*queueCommandsReady_Commands) isQueueCommandsReady_State() {}
+
+func (*queueCommandsReady_Tombstone) isQueueCommandsReady_State() {}
 
 // QueueDeadlinesReady is the number of deadlines in a single logical queue that
 // are in the "ready" delivery state.
 //
 // See the MetricsAPI documentation for a description of the delivery states.
 type QueueDeadlinesReady struct {
-	state                   protoimpl.MessageState `protogen:"opaque.v1"`
-	xxx_hidden_Subject      *QueueSubject          `protobuf:"bytes,1,opt,name=subject"`
-	xxx_hidden_CurrentCount uint64                 `protobuf:"varint,2,opt,name=current_count,json=currentCount"`
-	XXX_raceDetectHookData  protoimpl.RaceDetectHookData
-	XXX_presence            [1]uint32
-	unknownFields           protoimpl.UnknownFields
-	sizeCache               protoimpl.SizeCache
+	state              protoimpl.MessageState      `protogen:"opaque.v1"`
+	xxx_hidden_Subject *QueueSubject               `protobuf:"bytes,1,opt,name=subject"`
+	xxx_hidden_State   isQueueDeadlinesReady_State `protobuf_oneof:"state"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
 }
 
 func (x *QueueDeadlinesReady) Reset() {
@@ -282,20 +486,42 @@ func (x *QueueDeadlinesReady) GetSubject() *QueueSubject {
 	return nil
 }
 
-func (x *QueueDeadlinesReady) GetCurrentCount() uint64 {
+func (x *QueueDeadlinesReady) GetDeadlines() *CurrentCount {
 	if x != nil {
-		return x.xxx_hidden_CurrentCount
+		if x, ok := x.xxx_hidden_State.(*queueDeadlinesReady_Deadlines); ok {
+			return x.Deadlines
+		}
 	}
-	return 0
+	return nil
+}
+
+func (x *QueueDeadlinesReady) GetTombstone() *Tombstone {
+	if x != nil {
+		if x, ok := x.xxx_hidden_State.(*queueDeadlinesReady_Tombstone); ok {
+			return x.Tombstone
+		}
+	}
+	return nil
 }
 
 func (x *QueueDeadlinesReady) SetSubject(v *QueueSubject) {
 	x.xxx_hidden_Subject = v
 }
 
-func (x *QueueDeadlinesReady) SetCurrentCount(v uint64) {
-	x.xxx_hidden_CurrentCount = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 2)
+func (x *QueueDeadlinesReady) SetDeadlines(v *CurrentCount) {
+	if v == nil {
+		x.xxx_hidden_State = nil
+		return
+	}
+	x.xxx_hidden_State = &queueDeadlinesReady_Deadlines{v}
+}
+
+func (x *QueueDeadlinesReady) SetTombstone(v *Tombstone) {
+	if v == nil {
+		x.xxx_hidden_State = nil
+		return
+	}
+	x.xxx_hidden_State = &queueDeadlinesReady_Tombstone{v}
 }
 
 func (x *QueueDeadlinesReady) HasSubject() bool {
@@ -305,20 +531,65 @@ func (x *QueueDeadlinesReady) HasSubject() bool {
 	return x.xxx_hidden_Subject != nil
 }
 
-func (x *QueueDeadlinesReady) HasCurrentCount() bool {
+func (x *QueueDeadlinesReady) HasState() bool {
 	if x == nil {
 		return false
 	}
-	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+	return x.xxx_hidden_State != nil
+}
+
+func (x *QueueDeadlinesReady) HasDeadlines() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_State.(*queueDeadlinesReady_Deadlines)
+	return ok
+}
+
+func (x *QueueDeadlinesReady) HasTombstone() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_State.(*queueDeadlinesReady_Tombstone)
+	return ok
 }
 
 func (x *QueueDeadlinesReady) ClearSubject() {
 	x.xxx_hidden_Subject = nil
 }
 
-func (x *QueueDeadlinesReady) ClearCurrentCount() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
-	x.xxx_hidden_CurrentCount = 0
+func (x *QueueDeadlinesReady) ClearState() {
+	x.xxx_hidden_State = nil
+}
+
+func (x *QueueDeadlinesReady) ClearDeadlines() {
+	if _, ok := x.xxx_hidden_State.(*queueDeadlinesReady_Deadlines); ok {
+		x.xxx_hidden_State = nil
+	}
+}
+
+func (x *QueueDeadlinesReady) ClearTombstone() {
+	if _, ok := x.xxx_hidden_State.(*queueDeadlinesReady_Tombstone); ok {
+		x.xxx_hidden_State = nil
+	}
+}
+
+const QueueDeadlinesReady_State_not_set_case case_QueueDeadlinesReady_State = 0
+const QueueDeadlinesReady_Deadlines_case case_QueueDeadlinesReady_State = 2
+const QueueDeadlinesReady_Tombstone_case case_QueueDeadlinesReady_State = 3
+
+func (x *QueueDeadlinesReady) WhichState() case_QueueDeadlinesReady_State {
+	if x == nil {
+		return QueueDeadlinesReady_State_not_set_case
+	}
+	switch x.xxx_hidden_State.(type) {
+	case *queueDeadlinesReady_Deadlines:
+		return QueueDeadlinesReady_Deadlines_case
+	case *queueDeadlinesReady_Tombstone:
+		return QueueDeadlinesReady_Tombstone_case
+	default:
+		return QueueDeadlinesReady_State_not_set_case
+	}
 }
 
 type QueueDeadlinesReady_builder struct {
@@ -326,10 +597,16 @@ type QueueDeadlinesReady_builder struct {
 
 	// Subject identifies the queue.
 	Subject *QueueSubject
-	// CurrentCount is the number of deadlines in the queue whose scheduled time
-	// has been reached, and that have not had a failed delivery attempt. It is
-	// absent when the engine has stopped reporting this metric for the subject.
-	CurrentCount *uint64
+	// State is either the metric's value or a tombstone.
+
+	// Fields of oneof xxx_hidden_State:
+	// Deadlines is the number of deadlines in the queue whose scheduled time
+	// has been reached, and that have not had a failed delivery attempt.
+	Deadlines *CurrentCount
+	// Tombstone is set when the engine has stopped reporting this metric for
+	// the subject.
+	Tombstone *Tombstone
+	// -- end of xxx_hidden_State
 }
 
 func (b0 QueueDeadlinesReady_builder) Build() *QueueDeadlinesReady {
@@ -337,25 +614,55 @@ func (b0 QueueDeadlinesReady_builder) Build() *QueueDeadlinesReady {
 	b, x := &b0, m0
 	_, _ = b, x
 	x.xxx_hidden_Subject = b.Subject
-	if b.CurrentCount != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 2)
-		x.xxx_hidden_CurrentCount = *b.CurrentCount
+	if b.Deadlines != nil {
+		x.xxx_hidden_State = &queueDeadlinesReady_Deadlines{b.Deadlines}
+	}
+	if b.Tombstone != nil {
+		x.xxx_hidden_State = &queueDeadlinesReady_Tombstone{b.Tombstone}
 	}
 	return m0
 }
+
+type case_QueueDeadlinesReady_State protoreflect.FieldNumber
+
+func (x case_QueueDeadlinesReady_State) String() string {
+	md := file_github_com_dogmatiq_protobuf_metricsgrpc_sample_queue_proto_msgTypes[2].Descriptor()
+	if x == 0 {
+		return "not set"
+	}
+	return protoimpl.X.MessageFieldStringOf(md, protoreflect.FieldNumber(x))
+}
+
+type isQueueDeadlinesReady_State interface {
+	isQueueDeadlinesReady_State()
+}
+
+type queueDeadlinesReady_Deadlines struct {
+	// Deadlines is the number of deadlines in the queue whose scheduled time
+	// has been reached, and that have not had a failed delivery attempt.
+	Deadlines *CurrentCount `protobuf:"bytes,2,opt,name=deadlines,oneof"`
+}
+
+type queueDeadlinesReady_Tombstone struct {
+	// Tombstone is set when the engine has stopped reporting this metric for
+	// the subject.
+	Tombstone *Tombstone `protobuf:"bytes,3,opt,name=tombstone,oneof"`
+}
+
+func (*queueDeadlinesReady_Deadlines) isQueueDeadlinesReady_State() {}
+
+func (*queueDeadlinesReady_Tombstone) isQueueDeadlinesReady_State() {}
 
 // QueueCommandsFailing is the number of commands in a single logical queue that
 // are in the "failing" delivery state.
 //
 // See the MetricsAPI documentation for a description of the delivery states.
 type QueueCommandsFailing struct {
-	state                   protoimpl.MessageState `protogen:"opaque.v1"`
-	xxx_hidden_Subject      *QueueSubject          `protobuf:"bytes,1,opt,name=subject"`
-	xxx_hidden_CurrentCount uint64                 `protobuf:"varint,2,opt,name=current_count,json=currentCount"`
-	XXX_raceDetectHookData  protoimpl.RaceDetectHookData
-	XXX_presence            [1]uint32
-	unknownFields           protoimpl.UnknownFields
-	sizeCache               protoimpl.SizeCache
+	state              protoimpl.MessageState       `protogen:"opaque.v1"`
+	xxx_hidden_Subject *QueueSubject                `protobuf:"bytes,1,opt,name=subject"`
+	xxx_hidden_State   isQueueCommandsFailing_State `protobuf_oneof:"state"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
 }
 
 func (x *QueueCommandsFailing) Reset() {
@@ -390,20 +697,42 @@ func (x *QueueCommandsFailing) GetSubject() *QueueSubject {
 	return nil
 }
 
-func (x *QueueCommandsFailing) GetCurrentCount() uint64 {
+func (x *QueueCommandsFailing) GetCommands() *CurrentCount {
 	if x != nil {
-		return x.xxx_hidden_CurrentCount
+		if x, ok := x.xxx_hidden_State.(*queueCommandsFailing_Commands); ok {
+			return x.Commands
+		}
 	}
-	return 0
+	return nil
+}
+
+func (x *QueueCommandsFailing) GetTombstone() *Tombstone {
+	if x != nil {
+		if x, ok := x.xxx_hidden_State.(*queueCommandsFailing_Tombstone); ok {
+			return x.Tombstone
+		}
+	}
+	return nil
 }
 
 func (x *QueueCommandsFailing) SetSubject(v *QueueSubject) {
 	x.xxx_hidden_Subject = v
 }
 
-func (x *QueueCommandsFailing) SetCurrentCount(v uint64) {
-	x.xxx_hidden_CurrentCount = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 2)
+func (x *QueueCommandsFailing) SetCommands(v *CurrentCount) {
+	if v == nil {
+		x.xxx_hidden_State = nil
+		return
+	}
+	x.xxx_hidden_State = &queueCommandsFailing_Commands{v}
+}
+
+func (x *QueueCommandsFailing) SetTombstone(v *Tombstone) {
+	if v == nil {
+		x.xxx_hidden_State = nil
+		return
+	}
+	x.xxx_hidden_State = &queueCommandsFailing_Tombstone{v}
 }
 
 func (x *QueueCommandsFailing) HasSubject() bool {
@@ -413,20 +742,65 @@ func (x *QueueCommandsFailing) HasSubject() bool {
 	return x.xxx_hidden_Subject != nil
 }
 
-func (x *QueueCommandsFailing) HasCurrentCount() bool {
+func (x *QueueCommandsFailing) HasState() bool {
 	if x == nil {
 		return false
 	}
-	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+	return x.xxx_hidden_State != nil
+}
+
+func (x *QueueCommandsFailing) HasCommands() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_State.(*queueCommandsFailing_Commands)
+	return ok
+}
+
+func (x *QueueCommandsFailing) HasTombstone() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_State.(*queueCommandsFailing_Tombstone)
+	return ok
 }
 
 func (x *QueueCommandsFailing) ClearSubject() {
 	x.xxx_hidden_Subject = nil
 }
 
-func (x *QueueCommandsFailing) ClearCurrentCount() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
-	x.xxx_hidden_CurrentCount = 0
+func (x *QueueCommandsFailing) ClearState() {
+	x.xxx_hidden_State = nil
+}
+
+func (x *QueueCommandsFailing) ClearCommands() {
+	if _, ok := x.xxx_hidden_State.(*queueCommandsFailing_Commands); ok {
+		x.xxx_hidden_State = nil
+	}
+}
+
+func (x *QueueCommandsFailing) ClearTombstone() {
+	if _, ok := x.xxx_hidden_State.(*queueCommandsFailing_Tombstone); ok {
+		x.xxx_hidden_State = nil
+	}
+}
+
+const QueueCommandsFailing_State_not_set_case case_QueueCommandsFailing_State = 0
+const QueueCommandsFailing_Commands_case case_QueueCommandsFailing_State = 2
+const QueueCommandsFailing_Tombstone_case case_QueueCommandsFailing_State = 3
+
+func (x *QueueCommandsFailing) WhichState() case_QueueCommandsFailing_State {
+	if x == nil {
+		return QueueCommandsFailing_State_not_set_case
+	}
+	switch x.xxx_hidden_State.(type) {
+	case *queueCommandsFailing_Commands:
+		return QueueCommandsFailing_Commands_case
+	case *queueCommandsFailing_Tombstone:
+		return QueueCommandsFailing_Tombstone_case
+	default:
+		return QueueCommandsFailing_State_not_set_case
+	}
 }
 
 type QueueCommandsFailing_builder struct {
@@ -434,10 +808,16 @@ type QueueCommandsFailing_builder struct {
 
 	// Subject identifies the queue.
 	Subject *QueueSubject
-	// CurrentCount is the number of commands in the queue that have had at least
-	// one failed delivery attempt. It is absent when the engine has stopped
-	// reporting this metric for the subject.
-	CurrentCount *uint64
+	// State is either the metric's value or a tombstone.
+
+	// Fields of oneof xxx_hidden_State:
+	// Commands is the number of commands in the queue that have had at least
+	// one failed delivery attempt.
+	Commands *CurrentCount
+	// Tombstone is set when the engine has stopped reporting this metric for
+	// the subject.
+	Tombstone *Tombstone
+	// -- end of xxx_hidden_State
 }
 
 func (b0 QueueCommandsFailing_builder) Build() *QueueCommandsFailing {
@@ -445,25 +825,55 @@ func (b0 QueueCommandsFailing_builder) Build() *QueueCommandsFailing {
 	b, x := &b0, m0
 	_, _ = b, x
 	x.xxx_hidden_Subject = b.Subject
-	if b.CurrentCount != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 2)
-		x.xxx_hidden_CurrentCount = *b.CurrentCount
+	if b.Commands != nil {
+		x.xxx_hidden_State = &queueCommandsFailing_Commands{b.Commands}
+	}
+	if b.Tombstone != nil {
+		x.xxx_hidden_State = &queueCommandsFailing_Tombstone{b.Tombstone}
 	}
 	return m0
 }
+
+type case_QueueCommandsFailing_State protoreflect.FieldNumber
+
+func (x case_QueueCommandsFailing_State) String() string {
+	md := file_github_com_dogmatiq_protobuf_metricsgrpc_sample_queue_proto_msgTypes[3].Descriptor()
+	if x == 0 {
+		return "not set"
+	}
+	return protoimpl.X.MessageFieldStringOf(md, protoreflect.FieldNumber(x))
+}
+
+type isQueueCommandsFailing_State interface {
+	isQueueCommandsFailing_State()
+}
+
+type queueCommandsFailing_Commands struct {
+	// Commands is the number of commands in the queue that have had at least
+	// one failed delivery attempt.
+	Commands *CurrentCount `protobuf:"bytes,2,opt,name=commands,oneof"`
+}
+
+type queueCommandsFailing_Tombstone struct {
+	// Tombstone is set when the engine has stopped reporting this metric for
+	// the subject.
+	Tombstone *Tombstone `protobuf:"bytes,3,opt,name=tombstone,oneof"`
+}
+
+func (*queueCommandsFailing_Commands) isQueueCommandsFailing_State() {}
+
+func (*queueCommandsFailing_Tombstone) isQueueCommandsFailing_State() {}
 
 // QueueDeadlinesFailing is the number of deadlines in a single logical queue
 // that are in the "failing" delivery state.
 //
 // See the MetricsAPI documentation for a description of the delivery states.
 type QueueDeadlinesFailing struct {
-	state                   protoimpl.MessageState `protogen:"opaque.v1"`
-	xxx_hidden_Subject      *QueueSubject          `protobuf:"bytes,1,opt,name=subject"`
-	xxx_hidden_CurrentCount uint64                 `protobuf:"varint,2,opt,name=current_count,json=currentCount"`
-	XXX_raceDetectHookData  protoimpl.RaceDetectHookData
-	XXX_presence            [1]uint32
-	unknownFields           protoimpl.UnknownFields
-	sizeCache               protoimpl.SizeCache
+	state              protoimpl.MessageState        `protogen:"opaque.v1"`
+	xxx_hidden_Subject *QueueSubject                 `protobuf:"bytes,1,opt,name=subject"`
+	xxx_hidden_State   isQueueDeadlinesFailing_State `protobuf_oneof:"state"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
 }
 
 func (x *QueueDeadlinesFailing) Reset() {
@@ -498,20 +908,42 @@ func (x *QueueDeadlinesFailing) GetSubject() *QueueSubject {
 	return nil
 }
 
-func (x *QueueDeadlinesFailing) GetCurrentCount() uint64 {
+func (x *QueueDeadlinesFailing) GetDeadlines() *CurrentCount {
 	if x != nil {
-		return x.xxx_hidden_CurrentCount
+		if x, ok := x.xxx_hidden_State.(*queueDeadlinesFailing_Deadlines); ok {
+			return x.Deadlines
+		}
 	}
-	return 0
+	return nil
+}
+
+func (x *QueueDeadlinesFailing) GetTombstone() *Tombstone {
+	if x != nil {
+		if x, ok := x.xxx_hidden_State.(*queueDeadlinesFailing_Tombstone); ok {
+			return x.Tombstone
+		}
+	}
+	return nil
 }
 
 func (x *QueueDeadlinesFailing) SetSubject(v *QueueSubject) {
 	x.xxx_hidden_Subject = v
 }
 
-func (x *QueueDeadlinesFailing) SetCurrentCount(v uint64) {
-	x.xxx_hidden_CurrentCount = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 2)
+func (x *QueueDeadlinesFailing) SetDeadlines(v *CurrentCount) {
+	if v == nil {
+		x.xxx_hidden_State = nil
+		return
+	}
+	x.xxx_hidden_State = &queueDeadlinesFailing_Deadlines{v}
+}
+
+func (x *QueueDeadlinesFailing) SetTombstone(v *Tombstone) {
+	if v == nil {
+		x.xxx_hidden_State = nil
+		return
+	}
+	x.xxx_hidden_State = &queueDeadlinesFailing_Tombstone{v}
 }
 
 func (x *QueueDeadlinesFailing) HasSubject() bool {
@@ -521,20 +953,65 @@ func (x *QueueDeadlinesFailing) HasSubject() bool {
 	return x.xxx_hidden_Subject != nil
 }
 
-func (x *QueueDeadlinesFailing) HasCurrentCount() bool {
+func (x *QueueDeadlinesFailing) HasState() bool {
 	if x == nil {
 		return false
 	}
-	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+	return x.xxx_hidden_State != nil
+}
+
+func (x *QueueDeadlinesFailing) HasDeadlines() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_State.(*queueDeadlinesFailing_Deadlines)
+	return ok
+}
+
+func (x *QueueDeadlinesFailing) HasTombstone() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_State.(*queueDeadlinesFailing_Tombstone)
+	return ok
 }
 
 func (x *QueueDeadlinesFailing) ClearSubject() {
 	x.xxx_hidden_Subject = nil
 }
 
-func (x *QueueDeadlinesFailing) ClearCurrentCount() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
-	x.xxx_hidden_CurrentCount = 0
+func (x *QueueDeadlinesFailing) ClearState() {
+	x.xxx_hidden_State = nil
+}
+
+func (x *QueueDeadlinesFailing) ClearDeadlines() {
+	if _, ok := x.xxx_hidden_State.(*queueDeadlinesFailing_Deadlines); ok {
+		x.xxx_hidden_State = nil
+	}
+}
+
+func (x *QueueDeadlinesFailing) ClearTombstone() {
+	if _, ok := x.xxx_hidden_State.(*queueDeadlinesFailing_Tombstone); ok {
+		x.xxx_hidden_State = nil
+	}
+}
+
+const QueueDeadlinesFailing_State_not_set_case case_QueueDeadlinesFailing_State = 0
+const QueueDeadlinesFailing_Deadlines_case case_QueueDeadlinesFailing_State = 2
+const QueueDeadlinesFailing_Tombstone_case case_QueueDeadlinesFailing_State = 3
+
+func (x *QueueDeadlinesFailing) WhichState() case_QueueDeadlinesFailing_State {
+	if x == nil {
+		return QueueDeadlinesFailing_State_not_set_case
+	}
+	switch x.xxx_hidden_State.(type) {
+	case *queueDeadlinesFailing_Deadlines:
+		return QueueDeadlinesFailing_Deadlines_case
+	case *queueDeadlinesFailing_Tombstone:
+		return QueueDeadlinesFailing_Tombstone_case
+	default:
+		return QueueDeadlinesFailing_State_not_set_case
+	}
 }
 
 type QueueDeadlinesFailing_builder struct {
@@ -542,10 +1019,16 @@ type QueueDeadlinesFailing_builder struct {
 
 	// Subject identifies the queue.
 	Subject *QueueSubject
-	// CurrentCount is the number of deadlines in the queue that have had at least
-	// one failed delivery attempt. It is absent when the engine has stopped
-	// reporting this metric for the subject.
-	CurrentCount *uint64
+	// State is either the metric's value or a tombstone.
+
+	// Fields of oneof xxx_hidden_State:
+	// Deadlines is the number of deadlines in the queue that have had at least
+	// one failed delivery attempt.
+	Deadlines *CurrentCount
+	// Tombstone is set when the engine has stopped reporting this metric for
+	// the subject.
+	Tombstone *Tombstone
+	// -- end of xxx_hidden_State
 }
 
 func (b0 QueueDeadlinesFailing_builder) Build() *QueueDeadlinesFailing {
@@ -553,12 +1036,44 @@ func (b0 QueueDeadlinesFailing_builder) Build() *QueueDeadlinesFailing {
 	b, x := &b0, m0
 	_, _ = b, x
 	x.xxx_hidden_Subject = b.Subject
-	if b.CurrentCount != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 2)
-		x.xxx_hidden_CurrentCount = *b.CurrentCount
+	if b.Deadlines != nil {
+		x.xxx_hidden_State = &queueDeadlinesFailing_Deadlines{b.Deadlines}
+	}
+	if b.Tombstone != nil {
+		x.xxx_hidden_State = &queueDeadlinesFailing_Tombstone{b.Tombstone}
 	}
 	return m0
 }
+
+type case_QueueDeadlinesFailing_State protoreflect.FieldNumber
+
+func (x case_QueueDeadlinesFailing_State) String() string {
+	md := file_github_com_dogmatiq_protobuf_metricsgrpc_sample_queue_proto_msgTypes[4].Descriptor()
+	if x == 0 {
+		return "not set"
+	}
+	return protoimpl.X.MessageFieldStringOf(md, protoreflect.FieldNumber(x))
+}
+
+type isQueueDeadlinesFailing_State interface {
+	isQueueDeadlinesFailing_State()
+}
+
+type queueDeadlinesFailing_Deadlines struct {
+	// Deadlines is the number of deadlines in the queue that have had at least
+	// one failed delivery attempt.
+	Deadlines *CurrentCount `protobuf:"bytes,2,opt,name=deadlines,oneof"`
+}
+
+type queueDeadlinesFailing_Tombstone struct {
+	// Tombstone is set when the engine has stopped reporting this metric for
+	// the subject.
+	Tombstone *Tombstone `protobuf:"bytes,3,opt,name=tombstone,oneof"`
+}
+
+func (*queueDeadlinesFailing_Deadlines) isQueueDeadlinesFailing_State() {}
+
+func (*queueDeadlinesFailing_Tombstone) isQueueDeadlinesFailing_State() {}
 
 // QueueCommandsOrphaned is the number of commands in a single logical queue
 // that are in the "orphaned" delivery state. Each command type has its own
@@ -566,13 +1081,11 @@ func (b0 QueueDeadlinesFailing_builder) Build() *QueueDeadlinesFailing {
 //
 // See the MetricsAPI documentation for a description of the delivery states.
 type QueueCommandsOrphaned struct {
-	state                   protoimpl.MessageState   `protogen:"opaque.v1"`
-	xxx_hidden_Subject      *QueueMessageTypeSubject `protobuf:"bytes,1,opt,name=subject"`
-	xxx_hidden_CurrentCount uint64                   `protobuf:"varint,2,opt,name=current_count,json=currentCount"`
-	XXX_raceDetectHookData  protoimpl.RaceDetectHookData
-	XXX_presence            [1]uint32
-	unknownFields           protoimpl.UnknownFields
-	sizeCache               protoimpl.SizeCache
+	state              protoimpl.MessageState        `protogen:"opaque.v1"`
+	xxx_hidden_Subject *QueueMessageTypeSubject      `protobuf:"bytes,1,opt,name=subject"`
+	xxx_hidden_State   isQueueCommandsOrphaned_State `protobuf_oneof:"state"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
 }
 
 func (x *QueueCommandsOrphaned) Reset() {
@@ -607,20 +1120,42 @@ func (x *QueueCommandsOrphaned) GetSubject() *QueueMessageTypeSubject {
 	return nil
 }
 
-func (x *QueueCommandsOrphaned) GetCurrentCount() uint64 {
+func (x *QueueCommandsOrphaned) GetCommands() *CurrentCount {
 	if x != nil {
-		return x.xxx_hidden_CurrentCount
+		if x, ok := x.xxx_hidden_State.(*queueCommandsOrphaned_Commands); ok {
+			return x.Commands
+		}
 	}
-	return 0
+	return nil
+}
+
+func (x *QueueCommandsOrphaned) GetTombstone() *Tombstone {
+	if x != nil {
+		if x, ok := x.xxx_hidden_State.(*queueCommandsOrphaned_Tombstone); ok {
+			return x.Tombstone
+		}
+	}
+	return nil
 }
 
 func (x *QueueCommandsOrphaned) SetSubject(v *QueueMessageTypeSubject) {
 	x.xxx_hidden_Subject = v
 }
 
-func (x *QueueCommandsOrphaned) SetCurrentCount(v uint64) {
-	x.xxx_hidden_CurrentCount = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 2)
+func (x *QueueCommandsOrphaned) SetCommands(v *CurrentCount) {
+	if v == nil {
+		x.xxx_hidden_State = nil
+		return
+	}
+	x.xxx_hidden_State = &queueCommandsOrphaned_Commands{v}
+}
+
+func (x *QueueCommandsOrphaned) SetTombstone(v *Tombstone) {
+	if v == nil {
+		x.xxx_hidden_State = nil
+		return
+	}
+	x.xxx_hidden_State = &queueCommandsOrphaned_Tombstone{v}
 }
 
 func (x *QueueCommandsOrphaned) HasSubject() bool {
@@ -630,20 +1165,65 @@ func (x *QueueCommandsOrphaned) HasSubject() bool {
 	return x.xxx_hidden_Subject != nil
 }
 
-func (x *QueueCommandsOrphaned) HasCurrentCount() bool {
+func (x *QueueCommandsOrphaned) HasState() bool {
 	if x == nil {
 		return false
 	}
-	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+	return x.xxx_hidden_State != nil
+}
+
+func (x *QueueCommandsOrphaned) HasCommands() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_State.(*queueCommandsOrphaned_Commands)
+	return ok
+}
+
+func (x *QueueCommandsOrphaned) HasTombstone() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_State.(*queueCommandsOrphaned_Tombstone)
+	return ok
 }
 
 func (x *QueueCommandsOrphaned) ClearSubject() {
 	x.xxx_hidden_Subject = nil
 }
 
-func (x *QueueCommandsOrphaned) ClearCurrentCount() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
-	x.xxx_hidden_CurrentCount = 0
+func (x *QueueCommandsOrphaned) ClearState() {
+	x.xxx_hidden_State = nil
+}
+
+func (x *QueueCommandsOrphaned) ClearCommands() {
+	if _, ok := x.xxx_hidden_State.(*queueCommandsOrphaned_Commands); ok {
+		x.xxx_hidden_State = nil
+	}
+}
+
+func (x *QueueCommandsOrphaned) ClearTombstone() {
+	if _, ok := x.xxx_hidden_State.(*queueCommandsOrphaned_Tombstone); ok {
+		x.xxx_hidden_State = nil
+	}
+}
+
+const QueueCommandsOrphaned_State_not_set_case case_QueueCommandsOrphaned_State = 0
+const QueueCommandsOrphaned_Commands_case case_QueueCommandsOrphaned_State = 2
+const QueueCommandsOrphaned_Tombstone_case case_QueueCommandsOrphaned_State = 3
+
+func (x *QueueCommandsOrphaned) WhichState() case_QueueCommandsOrphaned_State {
+	if x == nil {
+		return QueueCommandsOrphaned_State_not_set_case
+	}
+	switch x.xxx_hidden_State.(type) {
+	case *queueCommandsOrphaned_Commands:
+		return QueueCommandsOrphaned_Commands_case
+	case *queueCommandsOrphaned_Tombstone:
+		return QueueCommandsOrphaned_Tombstone_case
+	default:
+		return QueueCommandsOrphaned_State_not_set_case
+	}
 }
 
 type QueueCommandsOrphaned_builder struct {
@@ -651,10 +1231,16 @@ type QueueCommandsOrphaned_builder struct {
 
 	// Subject identifies the queue and the type of command that is counted.
 	Subject *QueueMessageTypeSubject
-	// CurrentCount is the number of commands in the queue that can't be
-	// delivered, because the application does not have a handler for them. It is
-	// absent when the engine has stopped reporting this metric for the subject.
-	CurrentCount *uint64
+	// State is either the metric's value or a tombstone.
+
+	// Fields of oneof xxx_hidden_State:
+	// Commands is the number of commands in the queue that can't be delivered,
+	// because the application does not have a handler for them.
+	Commands *CurrentCount
+	// Tombstone is set when the engine has stopped reporting this metric for
+	// the subject.
+	Tombstone *Tombstone
+	// -- end of xxx_hidden_State
 }
 
 func (b0 QueueCommandsOrphaned_builder) Build() *QueueCommandsOrphaned {
@@ -662,12 +1248,44 @@ func (b0 QueueCommandsOrphaned_builder) Build() *QueueCommandsOrphaned {
 	b, x := &b0, m0
 	_, _ = b, x
 	x.xxx_hidden_Subject = b.Subject
-	if b.CurrentCount != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 2)
-		x.xxx_hidden_CurrentCount = *b.CurrentCount
+	if b.Commands != nil {
+		x.xxx_hidden_State = &queueCommandsOrphaned_Commands{b.Commands}
+	}
+	if b.Tombstone != nil {
+		x.xxx_hidden_State = &queueCommandsOrphaned_Tombstone{b.Tombstone}
 	}
 	return m0
 }
+
+type case_QueueCommandsOrphaned_State protoreflect.FieldNumber
+
+func (x case_QueueCommandsOrphaned_State) String() string {
+	md := file_github_com_dogmatiq_protobuf_metricsgrpc_sample_queue_proto_msgTypes[5].Descriptor()
+	if x == 0 {
+		return "not set"
+	}
+	return protoimpl.X.MessageFieldStringOf(md, protoreflect.FieldNumber(x))
+}
+
+type isQueueCommandsOrphaned_State interface {
+	isQueueCommandsOrphaned_State()
+}
+
+type queueCommandsOrphaned_Commands struct {
+	// Commands is the number of commands in the queue that can't be delivered,
+	// because the application does not have a handler for them.
+	Commands *CurrentCount `protobuf:"bytes,2,opt,name=commands,oneof"`
+}
+
+type queueCommandsOrphaned_Tombstone struct {
+	// Tombstone is set when the engine has stopped reporting this metric for
+	// the subject.
+	Tombstone *Tombstone `protobuf:"bytes,3,opt,name=tombstone,oneof"`
+}
+
+func (*queueCommandsOrphaned_Commands) isQueueCommandsOrphaned_State() {}
+
+func (*queueCommandsOrphaned_Tombstone) isQueueCommandsOrphaned_State() {}
 
 // QueueDeadlinesOrphaned is the number of deadlines in a single logical queue
 // that are in the "orphaned" delivery state. Each deadline type has its own
@@ -675,13 +1293,11 @@ func (b0 QueueCommandsOrphaned_builder) Build() *QueueCommandsOrphaned {
 //
 // See the MetricsAPI documentation for a description of the delivery states.
 type QueueDeadlinesOrphaned struct {
-	state                   protoimpl.MessageState   `protogen:"opaque.v1"`
-	xxx_hidden_Subject      *QueueMessageTypeSubject `protobuf:"bytes,1,opt,name=subject"`
-	xxx_hidden_CurrentCount uint64                   `protobuf:"varint,2,opt,name=current_count,json=currentCount"`
-	XXX_raceDetectHookData  protoimpl.RaceDetectHookData
-	XXX_presence            [1]uint32
-	unknownFields           protoimpl.UnknownFields
-	sizeCache               protoimpl.SizeCache
+	state              protoimpl.MessageState         `protogen:"opaque.v1"`
+	xxx_hidden_Subject *QueueMessageTypeSubject       `protobuf:"bytes,1,opt,name=subject"`
+	xxx_hidden_State   isQueueDeadlinesOrphaned_State `protobuf_oneof:"state"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
 }
 
 func (x *QueueDeadlinesOrphaned) Reset() {
@@ -716,20 +1332,42 @@ func (x *QueueDeadlinesOrphaned) GetSubject() *QueueMessageTypeSubject {
 	return nil
 }
 
-func (x *QueueDeadlinesOrphaned) GetCurrentCount() uint64 {
+func (x *QueueDeadlinesOrphaned) GetDeadlines() *CurrentCount {
 	if x != nil {
-		return x.xxx_hidden_CurrentCount
+		if x, ok := x.xxx_hidden_State.(*queueDeadlinesOrphaned_Deadlines); ok {
+			return x.Deadlines
+		}
 	}
-	return 0
+	return nil
+}
+
+func (x *QueueDeadlinesOrphaned) GetTombstone() *Tombstone {
+	if x != nil {
+		if x, ok := x.xxx_hidden_State.(*queueDeadlinesOrphaned_Tombstone); ok {
+			return x.Tombstone
+		}
+	}
+	return nil
 }
 
 func (x *QueueDeadlinesOrphaned) SetSubject(v *QueueMessageTypeSubject) {
 	x.xxx_hidden_Subject = v
 }
 
-func (x *QueueDeadlinesOrphaned) SetCurrentCount(v uint64) {
-	x.xxx_hidden_CurrentCount = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 2)
+func (x *QueueDeadlinesOrphaned) SetDeadlines(v *CurrentCount) {
+	if v == nil {
+		x.xxx_hidden_State = nil
+		return
+	}
+	x.xxx_hidden_State = &queueDeadlinesOrphaned_Deadlines{v}
+}
+
+func (x *QueueDeadlinesOrphaned) SetTombstone(v *Tombstone) {
+	if v == nil {
+		x.xxx_hidden_State = nil
+		return
+	}
+	x.xxx_hidden_State = &queueDeadlinesOrphaned_Tombstone{v}
 }
 
 func (x *QueueDeadlinesOrphaned) HasSubject() bool {
@@ -739,20 +1377,65 @@ func (x *QueueDeadlinesOrphaned) HasSubject() bool {
 	return x.xxx_hidden_Subject != nil
 }
 
-func (x *QueueDeadlinesOrphaned) HasCurrentCount() bool {
+func (x *QueueDeadlinesOrphaned) HasState() bool {
 	if x == nil {
 		return false
 	}
-	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+	return x.xxx_hidden_State != nil
+}
+
+func (x *QueueDeadlinesOrphaned) HasDeadlines() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_State.(*queueDeadlinesOrphaned_Deadlines)
+	return ok
+}
+
+func (x *QueueDeadlinesOrphaned) HasTombstone() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_State.(*queueDeadlinesOrphaned_Tombstone)
+	return ok
 }
 
 func (x *QueueDeadlinesOrphaned) ClearSubject() {
 	x.xxx_hidden_Subject = nil
 }
 
-func (x *QueueDeadlinesOrphaned) ClearCurrentCount() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
-	x.xxx_hidden_CurrentCount = 0
+func (x *QueueDeadlinesOrphaned) ClearState() {
+	x.xxx_hidden_State = nil
+}
+
+func (x *QueueDeadlinesOrphaned) ClearDeadlines() {
+	if _, ok := x.xxx_hidden_State.(*queueDeadlinesOrphaned_Deadlines); ok {
+		x.xxx_hidden_State = nil
+	}
+}
+
+func (x *QueueDeadlinesOrphaned) ClearTombstone() {
+	if _, ok := x.xxx_hidden_State.(*queueDeadlinesOrphaned_Tombstone); ok {
+		x.xxx_hidden_State = nil
+	}
+}
+
+const QueueDeadlinesOrphaned_State_not_set_case case_QueueDeadlinesOrphaned_State = 0
+const QueueDeadlinesOrphaned_Deadlines_case case_QueueDeadlinesOrphaned_State = 2
+const QueueDeadlinesOrphaned_Tombstone_case case_QueueDeadlinesOrphaned_State = 3
+
+func (x *QueueDeadlinesOrphaned) WhichState() case_QueueDeadlinesOrphaned_State {
+	if x == nil {
+		return QueueDeadlinesOrphaned_State_not_set_case
+	}
+	switch x.xxx_hidden_State.(type) {
+	case *queueDeadlinesOrphaned_Deadlines:
+		return QueueDeadlinesOrphaned_Deadlines_case
+	case *queueDeadlinesOrphaned_Tombstone:
+		return QueueDeadlinesOrphaned_Tombstone_case
+	default:
+		return QueueDeadlinesOrphaned_State_not_set_case
+	}
 }
 
 type QueueDeadlinesOrphaned_builder struct {
@@ -760,10 +1443,16 @@ type QueueDeadlinesOrphaned_builder struct {
 
 	// Subject identifies the queue and the type of deadline that is counted.
 	Subject *QueueMessageTypeSubject
-	// CurrentCount is the number of deadlines in the queue that can't be
-	// delivered to the handler that scheduled them. It is absent when the engine
-	// has stopped reporting this metric for the subject.
-	CurrentCount *uint64
+	// State is either the metric's value or a tombstone.
+
+	// Fields of oneof xxx_hidden_State:
+	// Deadlines is the number of deadlines in the queue that can't be delivered
+	// to the handler that scheduled them.
+	Deadlines *CurrentCount
+	// Tombstone is set when the engine has stopped reporting this metric for
+	// the subject.
+	Tombstone *Tombstone
+	// -- end of xxx_hidden_State
 }
 
 func (b0 QueueDeadlinesOrphaned_builder) Build() *QueueDeadlinesOrphaned {
@@ -771,24 +1460,54 @@ func (b0 QueueDeadlinesOrphaned_builder) Build() *QueueDeadlinesOrphaned {
 	b, x := &b0, m0
 	_, _ = b, x
 	x.xxx_hidden_Subject = b.Subject
-	if b.CurrentCount != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 2)
-		x.xxx_hidden_CurrentCount = *b.CurrentCount
+	if b.Deadlines != nil {
+		x.xxx_hidden_State = &queueDeadlinesOrphaned_Deadlines{b.Deadlines}
+	}
+	if b.Tombstone != nil {
+		x.xxx_hidden_State = &queueDeadlinesOrphaned_Tombstone{b.Tombstone}
 	}
 	return m0
 }
+
+type case_QueueDeadlinesOrphaned_State protoreflect.FieldNumber
+
+func (x case_QueueDeadlinesOrphaned_State) String() string {
+	md := file_github_com_dogmatiq_protobuf_metricsgrpc_sample_queue_proto_msgTypes[6].Descriptor()
+	if x == 0 {
+		return "not set"
+	}
+	return protoimpl.X.MessageFieldStringOf(md, protoreflect.FieldNumber(x))
+}
+
+type isQueueDeadlinesOrphaned_State interface {
+	isQueueDeadlinesOrphaned_State()
+}
+
+type queueDeadlinesOrphaned_Deadlines struct {
+	// Deadlines is the number of deadlines in the queue that can't be delivered
+	// to the handler that scheduled them.
+	Deadlines *CurrentCount `protobuf:"bytes,2,opt,name=deadlines,oneof"`
+}
+
+type queueDeadlinesOrphaned_Tombstone struct {
+	// Tombstone is set when the engine has stopped reporting this metric for
+	// the subject.
+	Tombstone *Tombstone `protobuf:"bytes,3,opt,name=tombstone,oneof"`
+}
+
+func (*queueDeadlinesOrphaned_Deadlines) isQueueDeadlinesOrphaned_State() {}
+
+func (*queueDeadlinesOrphaned_Tombstone) isQueueDeadlinesOrphaned_State() {}
 
 // QueueCommandsRemoved is the cumulative count of the commands that have been
 // removed from a single logical queue, because they were delivered or for any
 // other reason.
 type QueueCommandsRemoved struct {
-	state                      protoimpl.MessageState `protogen:"opaque.v1"`
-	xxx_hidden_Subject         *QueueSubject          `protobuf:"bytes,1,opt,name=subject"`
-	xxx_hidden_CumulativeCount uint64                 `protobuf:"varint,2,opt,name=cumulative_count,json=cumulativeCount"`
-	XXX_raceDetectHookData     protoimpl.RaceDetectHookData
-	XXX_presence               [1]uint32
-	unknownFields              protoimpl.UnknownFields
-	sizeCache                  protoimpl.SizeCache
+	state              protoimpl.MessageState       `protogen:"opaque.v1"`
+	xxx_hidden_Subject *QueueSubject                `protobuf:"bytes,1,opt,name=subject"`
+	xxx_hidden_State   isQueueCommandsRemoved_State `protobuf_oneof:"state"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
 }
 
 func (x *QueueCommandsRemoved) Reset() {
@@ -823,20 +1542,42 @@ func (x *QueueCommandsRemoved) GetSubject() *QueueSubject {
 	return nil
 }
 
-func (x *QueueCommandsRemoved) GetCumulativeCount() uint64 {
+func (x *QueueCommandsRemoved) GetCommands() *CumulativeCount {
 	if x != nil {
-		return x.xxx_hidden_CumulativeCount
+		if x, ok := x.xxx_hidden_State.(*queueCommandsRemoved_Commands); ok {
+			return x.Commands
+		}
 	}
-	return 0
+	return nil
+}
+
+func (x *QueueCommandsRemoved) GetTombstone() *Tombstone {
+	if x != nil {
+		if x, ok := x.xxx_hidden_State.(*queueCommandsRemoved_Tombstone); ok {
+			return x.Tombstone
+		}
+	}
+	return nil
 }
 
 func (x *QueueCommandsRemoved) SetSubject(v *QueueSubject) {
 	x.xxx_hidden_Subject = v
 }
 
-func (x *QueueCommandsRemoved) SetCumulativeCount(v uint64) {
-	x.xxx_hidden_CumulativeCount = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 2)
+func (x *QueueCommandsRemoved) SetCommands(v *CumulativeCount) {
+	if v == nil {
+		x.xxx_hidden_State = nil
+		return
+	}
+	x.xxx_hidden_State = &queueCommandsRemoved_Commands{v}
+}
+
+func (x *QueueCommandsRemoved) SetTombstone(v *Tombstone) {
+	if v == nil {
+		x.xxx_hidden_State = nil
+		return
+	}
+	x.xxx_hidden_State = &queueCommandsRemoved_Tombstone{v}
 }
 
 func (x *QueueCommandsRemoved) HasSubject() bool {
@@ -846,20 +1587,65 @@ func (x *QueueCommandsRemoved) HasSubject() bool {
 	return x.xxx_hidden_Subject != nil
 }
 
-func (x *QueueCommandsRemoved) HasCumulativeCount() bool {
+func (x *QueueCommandsRemoved) HasState() bool {
 	if x == nil {
 		return false
 	}
-	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+	return x.xxx_hidden_State != nil
+}
+
+func (x *QueueCommandsRemoved) HasCommands() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_State.(*queueCommandsRemoved_Commands)
+	return ok
+}
+
+func (x *QueueCommandsRemoved) HasTombstone() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_State.(*queueCommandsRemoved_Tombstone)
+	return ok
 }
 
 func (x *QueueCommandsRemoved) ClearSubject() {
 	x.xxx_hidden_Subject = nil
 }
 
-func (x *QueueCommandsRemoved) ClearCumulativeCount() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
-	x.xxx_hidden_CumulativeCount = 0
+func (x *QueueCommandsRemoved) ClearState() {
+	x.xxx_hidden_State = nil
+}
+
+func (x *QueueCommandsRemoved) ClearCommands() {
+	if _, ok := x.xxx_hidden_State.(*queueCommandsRemoved_Commands); ok {
+		x.xxx_hidden_State = nil
+	}
+}
+
+func (x *QueueCommandsRemoved) ClearTombstone() {
+	if _, ok := x.xxx_hidden_State.(*queueCommandsRemoved_Tombstone); ok {
+		x.xxx_hidden_State = nil
+	}
+}
+
+const QueueCommandsRemoved_State_not_set_case case_QueueCommandsRemoved_State = 0
+const QueueCommandsRemoved_Commands_case case_QueueCommandsRemoved_State = 2
+const QueueCommandsRemoved_Tombstone_case case_QueueCommandsRemoved_State = 3
+
+func (x *QueueCommandsRemoved) WhichState() case_QueueCommandsRemoved_State {
+	if x == nil {
+		return QueueCommandsRemoved_State_not_set_case
+	}
+	switch x.xxx_hidden_State.(type) {
+	case *queueCommandsRemoved_Commands:
+		return QueueCommandsRemoved_Commands_case
+	case *queueCommandsRemoved_Tombstone:
+		return QueueCommandsRemoved_Tombstone_case
+	default:
+		return QueueCommandsRemoved_State_not_set_case
+	}
 }
 
 type QueueCommandsRemoved_builder struct {
@@ -867,10 +1653,15 @@ type QueueCommandsRemoved_builder struct {
 
 	// Subject identifies the queue.
 	Subject *QueueSubject
-	// CumulativeCount is the number of commands that have been removed from the
-	// queue. It is absent when the engine has stopped reporting this metric for
+	// State is either the metric's value or a tombstone.
+
+	// Fields of oneof xxx_hidden_State:
+	// Commands is the number of commands that have been removed from the queue.
+	Commands *CumulativeCount
+	// Tombstone is set when the engine has stopped reporting this metric for
 	// the subject.
-	CumulativeCount *uint64
+	Tombstone *Tombstone
+	// -- end of xxx_hidden_State
 }
 
 func (b0 QueueCommandsRemoved_builder) Build() *QueueCommandsRemoved {
@@ -878,24 +1669,53 @@ func (b0 QueueCommandsRemoved_builder) Build() *QueueCommandsRemoved {
 	b, x := &b0, m0
 	_, _ = b, x
 	x.xxx_hidden_Subject = b.Subject
-	if b.CumulativeCount != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 2)
-		x.xxx_hidden_CumulativeCount = *b.CumulativeCount
+	if b.Commands != nil {
+		x.xxx_hidden_State = &queueCommandsRemoved_Commands{b.Commands}
+	}
+	if b.Tombstone != nil {
+		x.xxx_hidden_State = &queueCommandsRemoved_Tombstone{b.Tombstone}
 	}
 	return m0
 }
+
+type case_QueueCommandsRemoved_State protoreflect.FieldNumber
+
+func (x case_QueueCommandsRemoved_State) String() string {
+	md := file_github_com_dogmatiq_protobuf_metricsgrpc_sample_queue_proto_msgTypes[7].Descriptor()
+	if x == 0 {
+		return "not set"
+	}
+	return protoimpl.X.MessageFieldStringOf(md, protoreflect.FieldNumber(x))
+}
+
+type isQueueCommandsRemoved_State interface {
+	isQueueCommandsRemoved_State()
+}
+
+type queueCommandsRemoved_Commands struct {
+	// Commands is the number of commands that have been removed from the queue.
+	Commands *CumulativeCount `protobuf:"bytes,2,opt,name=commands,oneof"`
+}
+
+type queueCommandsRemoved_Tombstone struct {
+	// Tombstone is set when the engine has stopped reporting this metric for
+	// the subject.
+	Tombstone *Tombstone `protobuf:"bytes,3,opt,name=tombstone,oneof"`
+}
+
+func (*queueCommandsRemoved_Commands) isQueueCommandsRemoved_State() {}
+
+func (*queueCommandsRemoved_Tombstone) isQueueCommandsRemoved_State() {}
 
 // QueueDeadlinesRemoved is the cumulative count of the deadlines that have been
 // removed from a single logical queue, because they were delivered or for any
 // other reason.
 type QueueDeadlinesRemoved struct {
-	state                      protoimpl.MessageState `protogen:"opaque.v1"`
-	xxx_hidden_Subject         *QueueSubject          `protobuf:"bytes,1,opt,name=subject"`
-	xxx_hidden_CumulativeCount uint64                 `protobuf:"varint,2,opt,name=cumulative_count,json=cumulativeCount"`
-	XXX_raceDetectHookData     protoimpl.RaceDetectHookData
-	XXX_presence               [1]uint32
-	unknownFields              protoimpl.UnknownFields
-	sizeCache                  protoimpl.SizeCache
+	state              protoimpl.MessageState        `protogen:"opaque.v1"`
+	xxx_hidden_Subject *QueueSubject                 `protobuf:"bytes,1,opt,name=subject"`
+	xxx_hidden_State   isQueueDeadlinesRemoved_State `protobuf_oneof:"state"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
 }
 
 func (x *QueueDeadlinesRemoved) Reset() {
@@ -930,20 +1750,42 @@ func (x *QueueDeadlinesRemoved) GetSubject() *QueueSubject {
 	return nil
 }
 
-func (x *QueueDeadlinesRemoved) GetCumulativeCount() uint64 {
+func (x *QueueDeadlinesRemoved) GetDeadlines() *CumulativeCount {
 	if x != nil {
-		return x.xxx_hidden_CumulativeCount
+		if x, ok := x.xxx_hidden_State.(*queueDeadlinesRemoved_Deadlines); ok {
+			return x.Deadlines
+		}
 	}
-	return 0
+	return nil
+}
+
+func (x *QueueDeadlinesRemoved) GetTombstone() *Tombstone {
+	if x != nil {
+		if x, ok := x.xxx_hidden_State.(*queueDeadlinesRemoved_Tombstone); ok {
+			return x.Tombstone
+		}
+	}
+	return nil
 }
 
 func (x *QueueDeadlinesRemoved) SetSubject(v *QueueSubject) {
 	x.xxx_hidden_Subject = v
 }
 
-func (x *QueueDeadlinesRemoved) SetCumulativeCount(v uint64) {
-	x.xxx_hidden_CumulativeCount = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 2)
+func (x *QueueDeadlinesRemoved) SetDeadlines(v *CumulativeCount) {
+	if v == nil {
+		x.xxx_hidden_State = nil
+		return
+	}
+	x.xxx_hidden_State = &queueDeadlinesRemoved_Deadlines{v}
+}
+
+func (x *QueueDeadlinesRemoved) SetTombstone(v *Tombstone) {
+	if v == nil {
+		x.xxx_hidden_State = nil
+		return
+	}
+	x.xxx_hidden_State = &queueDeadlinesRemoved_Tombstone{v}
 }
 
 func (x *QueueDeadlinesRemoved) HasSubject() bool {
@@ -953,20 +1795,65 @@ func (x *QueueDeadlinesRemoved) HasSubject() bool {
 	return x.xxx_hidden_Subject != nil
 }
 
-func (x *QueueDeadlinesRemoved) HasCumulativeCount() bool {
+func (x *QueueDeadlinesRemoved) HasState() bool {
 	if x == nil {
 		return false
 	}
-	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+	return x.xxx_hidden_State != nil
+}
+
+func (x *QueueDeadlinesRemoved) HasDeadlines() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_State.(*queueDeadlinesRemoved_Deadlines)
+	return ok
+}
+
+func (x *QueueDeadlinesRemoved) HasTombstone() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_State.(*queueDeadlinesRemoved_Tombstone)
+	return ok
 }
 
 func (x *QueueDeadlinesRemoved) ClearSubject() {
 	x.xxx_hidden_Subject = nil
 }
 
-func (x *QueueDeadlinesRemoved) ClearCumulativeCount() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
-	x.xxx_hidden_CumulativeCount = 0
+func (x *QueueDeadlinesRemoved) ClearState() {
+	x.xxx_hidden_State = nil
+}
+
+func (x *QueueDeadlinesRemoved) ClearDeadlines() {
+	if _, ok := x.xxx_hidden_State.(*queueDeadlinesRemoved_Deadlines); ok {
+		x.xxx_hidden_State = nil
+	}
+}
+
+func (x *QueueDeadlinesRemoved) ClearTombstone() {
+	if _, ok := x.xxx_hidden_State.(*queueDeadlinesRemoved_Tombstone); ok {
+		x.xxx_hidden_State = nil
+	}
+}
+
+const QueueDeadlinesRemoved_State_not_set_case case_QueueDeadlinesRemoved_State = 0
+const QueueDeadlinesRemoved_Deadlines_case case_QueueDeadlinesRemoved_State = 2
+const QueueDeadlinesRemoved_Tombstone_case case_QueueDeadlinesRemoved_State = 3
+
+func (x *QueueDeadlinesRemoved) WhichState() case_QueueDeadlinesRemoved_State {
+	if x == nil {
+		return QueueDeadlinesRemoved_State_not_set_case
+	}
+	switch x.xxx_hidden_State.(type) {
+	case *queueDeadlinesRemoved_Deadlines:
+		return QueueDeadlinesRemoved_Deadlines_case
+	case *queueDeadlinesRemoved_Tombstone:
+		return QueueDeadlinesRemoved_Tombstone_case
+	default:
+		return QueueDeadlinesRemoved_State_not_set_case
+	}
 }
 
 type QueueDeadlinesRemoved_builder struct {
@@ -974,10 +1861,16 @@ type QueueDeadlinesRemoved_builder struct {
 
 	// Subject identifies the queue.
 	Subject *QueueSubject
-	// CumulativeCount is the number of deadlines that have been removed from the
-	// queue. It is absent when the engine has stopped reporting this metric for
+	// State is either the metric's value or a tombstone.
+
+	// Fields of oneof xxx_hidden_State:
+	// Deadlines is the number of deadlines that have been removed from the
+	// queue.
+	Deadlines *CumulativeCount
+	// Tombstone is set when the engine has stopped reporting this metric for
 	// the subject.
-	CumulativeCount *uint64
+	Tombstone *Tombstone
+	// -- end of xxx_hidden_State
 }
 
 func (b0 QueueDeadlinesRemoved_builder) Build() *QueueDeadlinesRemoved {
@@ -985,12 +1878,44 @@ func (b0 QueueDeadlinesRemoved_builder) Build() *QueueDeadlinesRemoved {
 	b, x := &b0, m0
 	_, _ = b, x
 	x.xxx_hidden_Subject = b.Subject
-	if b.CumulativeCount != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 2)
-		x.xxx_hidden_CumulativeCount = *b.CumulativeCount
+	if b.Deadlines != nil {
+		x.xxx_hidden_State = &queueDeadlinesRemoved_Deadlines{b.Deadlines}
+	}
+	if b.Tombstone != nil {
+		x.xxx_hidden_State = &queueDeadlinesRemoved_Tombstone{b.Tombstone}
 	}
 	return m0
 }
+
+type case_QueueDeadlinesRemoved_State protoreflect.FieldNumber
+
+func (x case_QueueDeadlinesRemoved_State) String() string {
+	md := file_github_com_dogmatiq_protobuf_metricsgrpc_sample_queue_proto_msgTypes[8].Descriptor()
+	if x == 0 {
+		return "not set"
+	}
+	return protoimpl.X.MessageFieldStringOf(md, protoreflect.FieldNumber(x))
+}
+
+type isQueueDeadlinesRemoved_State interface {
+	isQueueDeadlinesRemoved_State()
+}
+
+type queueDeadlinesRemoved_Deadlines struct {
+	// Deadlines is the number of deadlines that have been removed from the
+	// queue.
+	Deadlines *CumulativeCount `protobuf:"bytes,2,opt,name=deadlines,oneof"`
+}
+
+type queueDeadlinesRemoved_Tombstone struct {
+	// Tombstone is set when the engine has stopped reporting this metric for
+	// the subject.
+	Tombstone *Tombstone `protobuf:"bytes,3,opt,name=tombstone,oneof"`
+}
+
+func (*queueDeadlinesRemoved_Deadlines) isQueueDeadlinesRemoved_State() {}
+
+func (*queueDeadlinesRemoved_Tombstone) isQueueDeadlinesRemoved_State() {}
 
 // ProcessInstanceQueueBindings is the number of a process handler's instances
 // that are in progress and bound to one queue, or to none, which is the queue
@@ -1001,13 +1926,11 @@ func (b0 QueueDeadlinesRemoved_builder) Build() *QueueDeadlinesRemoved {
 // The number of the handler's instances that are in progress is the total
 // across the queues, and the instances that are bound to none.
 type ProcessInstanceQueueBindings struct {
-	state                   protoimpl.MessageState `protogen:"opaque.v1"`
-	xxx_hidden_Subject      *HandlerQueueSubject   `protobuf:"bytes,1,opt,name=subject"`
-	xxx_hidden_CurrentCount uint64                 `protobuf:"varint,2,opt,name=current_count,json=currentCount"`
-	XXX_raceDetectHookData  protoimpl.RaceDetectHookData
-	XXX_presence            [1]uint32
-	unknownFields           protoimpl.UnknownFields
-	sizeCache               protoimpl.SizeCache
+	state              protoimpl.MessageState               `protogen:"opaque.v1"`
+	xxx_hidden_Subject *HandlerQueueSubject                 `protobuf:"bytes,1,opt,name=subject"`
+	xxx_hidden_State   isProcessInstanceQueueBindings_State `protobuf_oneof:"state"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
 }
 
 func (x *ProcessInstanceQueueBindings) Reset() {
@@ -1042,20 +1965,42 @@ func (x *ProcessInstanceQueueBindings) GetSubject() *HandlerQueueSubject {
 	return nil
 }
 
-func (x *ProcessInstanceQueueBindings) GetCurrentCount() uint64 {
+func (x *ProcessInstanceQueueBindings) GetInstances() *CurrentCount {
 	if x != nil {
-		return x.xxx_hidden_CurrentCount
+		if x, ok := x.xxx_hidden_State.(*processInstanceQueueBindings_Instances); ok {
+			return x.Instances
+		}
 	}
-	return 0
+	return nil
+}
+
+func (x *ProcessInstanceQueueBindings) GetTombstone() *Tombstone {
+	if x != nil {
+		if x, ok := x.xxx_hidden_State.(*processInstanceQueueBindings_Tombstone); ok {
+			return x.Tombstone
+		}
+	}
+	return nil
 }
 
 func (x *ProcessInstanceQueueBindings) SetSubject(v *HandlerQueueSubject) {
 	x.xxx_hidden_Subject = v
 }
 
-func (x *ProcessInstanceQueueBindings) SetCurrentCount(v uint64) {
-	x.xxx_hidden_CurrentCount = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 2)
+func (x *ProcessInstanceQueueBindings) SetInstances(v *CurrentCount) {
+	if v == nil {
+		x.xxx_hidden_State = nil
+		return
+	}
+	x.xxx_hidden_State = &processInstanceQueueBindings_Instances{v}
+}
+
+func (x *ProcessInstanceQueueBindings) SetTombstone(v *Tombstone) {
+	if v == nil {
+		x.xxx_hidden_State = nil
+		return
+	}
+	x.xxx_hidden_State = &processInstanceQueueBindings_Tombstone{v}
 }
 
 func (x *ProcessInstanceQueueBindings) HasSubject() bool {
@@ -1065,20 +2010,65 @@ func (x *ProcessInstanceQueueBindings) HasSubject() bool {
 	return x.xxx_hidden_Subject != nil
 }
 
-func (x *ProcessInstanceQueueBindings) HasCurrentCount() bool {
+func (x *ProcessInstanceQueueBindings) HasState() bool {
 	if x == nil {
 		return false
 	}
-	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+	return x.xxx_hidden_State != nil
+}
+
+func (x *ProcessInstanceQueueBindings) HasInstances() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_State.(*processInstanceQueueBindings_Instances)
+	return ok
+}
+
+func (x *ProcessInstanceQueueBindings) HasTombstone() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_State.(*processInstanceQueueBindings_Tombstone)
+	return ok
 }
 
 func (x *ProcessInstanceQueueBindings) ClearSubject() {
 	x.xxx_hidden_Subject = nil
 }
 
-func (x *ProcessInstanceQueueBindings) ClearCurrentCount() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
-	x.xxx_hidden_CurrentCount = 0
+func (x *ProcessInstanceQueueBindings) ClearState() {
+	x.xxx_hidden_State = nil
+}
+
+func (x *ProcessInstanceQueueBindings) ClearInstances() {
+	if _, ok := x.xxx_hidden_State.(*processInstanceQueueBindings_Instances); ok {
+		x.xxx_hidden_State = nil
+	}
+}
+
+func (x *ProcessInstanceQueueBindings) ClearTombstone() {
+	if _, ok := x.xxx_hidden_State.(*processInstanceQueueBindings_Tombstone); ok {
+		x.xxx_hidden_State = nil
+	}
+}
+
+const ProcessInstanceQueueBindings_State_not_set_case case_ProcessInstanceQueueBindings_State = 0
+const ProcessInstanceQueueBindings_Instances_case case_ProcessInstanceQueueBindings_State = 2
+const ProcessInstanceQueueBindings_Tombstone_case case_ProcessInstanceQueueBindings_State = 3
+
+func (x *ProcessInstanceQueueBindings) WhichState() case_ProcessInstanceQueueBindings_State {
+	if x == nil {
+		return ProcessInstanceQueueBindings_State_not_set_case
+	}
+	switch x.xxx_hidden_State.(type) {
+	case *processInstanceQueueBindings_Instances:
+		return ProcessInstanceQueueBindings_Instances_case
+	case *processInstanceQueueBindings_Tombstone:
+		return ProcessInstanceQueueBindings_Tombstone_case
+	default:
+		return ProcessInstanceQueueBindings_State_not_set_case
+	}
 }
 
 type ProcessInstanceQueueBindings_builder struct {
@@ -1087,10 +2077,15 @@ type ProcessInstanceQueueBindings_builder struct {
 	// Subject identifies the handler, and the queue that the instances are bound
 	// to if they are bound to one.
 	Subject *HandlerQueueSubject
-	// CurrentCount is the number of instances bound to the queue, or to none. It
-	// is absent when the engine has stopped reporting this metric for the
-	// subject.
-	CurrentCount *uint64
+	// State is either the metric's value or a tombstone.
+
+	// Fields of oneof xxx_hidden_State:
+	// Instances is the number of instances bound to the queue, or to none.
+	Instances *CurrentCount
+	// Tombstone is set when the engine has stopped reporting this metric for
+	// the subject.
+	Tombstone *Tombstone
+	// -- end of xxx_hidden_State
 }
 
 func (b0 ProcessInstanceQueueBindings_builder) Build() *ProcessInstanceQueueBindings {
@@ -1098,48 +2093,99 @@ func (b0 ProcessInstanceQueueBindings_builder) Build() *ProcessInstanceQueueBind
 	b, x := &b0, m0
 	_, _ = b, x
 	x.xxx_hidden_Subject = b.Subject
-	if b.CurrentCount != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 2)
-		x.xxx_hidden_CurrentCount = *b.CurrentCount
+	if b.Instances != nil {
+		x.xxx_hidden_State = &processInstanceQueueBindings_Instances{b.Instances}
+	}
+	if b.Tombstone != nil {
+		x.xxx_hidden_State = &processInstanceQueueBindings_Tombstone{b.Tombstone}
 	}
 	return m0
 }
+
+type case_ProcessInstanceQueueBindings_State protoreflect.FieldNumber
+
+func (x case_ProcessInstanceQueueBindings_State) String() string {
+	md := file_github_com_dogmatiq_protobuf_metricsgrpc_sample_queue_proto_msgTypes[9].Descriptor()
+	if x == 0 {
+		return "not set"
+	}
+	return protoimpl.X.MessageFieldStringOf(md, protoreflect.FieldNumber(x))
+}
+
+type isProcessInstanceQueueBindings_State interface {
+	isProcessInstanceQueueBindings_State()
+}
+
+type processInstanceQueueBindings_Instances struct {
+	// Instances is the number of instances bound to the queue, or to none.
+	Instances *CurrentCount `protobuf:"bytes,2,opt,name=instances,oneof"`
+}
+
+type processInstanceQueueBindings_Tombstone struct {
+	// Tombstone is set when the engine has stopped reporting this metric for
+	// the subject.
+	Tombstone *Tombstone `protobuf:"bytes,3,opt,name=tombstone,oneof"`
+}
+
+func (*processInstanceQueueBindings_Instances) isProcessInstanceQueueBindings_State() {}
+
+func (*processInstanceQueueBindings_Tombstone) isProcessInstanceQueueBindings_State() {}
 
 var File_github_com_dogmatiq_protobuf_metricsgrpc_sample_queue_proto protoreflect.FileDescriptor
 
 const file_github_com_dogmatiq_protobuf_metricsgrpc_sample_queue_proto_rawDesc = "" +
 	"\n" +
-	";github.com/dogmatiq/protobuf/metricsgrpc/sample_queue.proto\x12\x16dogma.metrics.v1alpha1\x1a6github.com/dogmatiq/protobuf/metricsgrpc/subject.proto\"\x85\x01\n" +
+	";github.com/dogmatiq/protobuf/metricsgrpc/sample_queue.proto\x12\x16dogma.metrics.v1alpha1\x1a6github.com/dogmatiq/protobuf/metricsgrpc/subject.proto\x1a8github.com/dogmatiq/protobuf/metricsgrpc/tombstone.proto\x1a4github.com/dogmatiq/protobuf/metricsgrpc/value.proto\"\xeb\x01\n" +
 	"\x17QueueDeadlinesScheduled\x12>\n" +
-	"\asubject\x18\x01 \x01(\v2$.dogma.metrics.v1alpha1.QueueSubjectR\asubject\x12*\n" +
-	"\rcurrent_count\x18\x02 \x01(\x04B\x05\xaa\x01\x02\b\x01R\fcurrentCount\"\x80\x01\n" +
+	"\asubject\x18\x01 \x01(\v2$.dogma.metrics.v1alpha1.QueueSubjectR\asubject\x12D\n" +
+	"\tdeadlines\x18\x02 \x01(\v2$.dogma.metrics.v1alpha1.CurrentCountH\x00R\tdeadlines\x12A\n" +
+	"\ttombstone\x18\x03 \x01(\v2!.dogma.metrics.v1alpha1.TombstoneH\x00R\ttombstoneB\a\n" +
+	"\x05state\"\xe4\x01\n" +
 	"\x12QueueCommandsReady\x12>\n" +
-	"\asubject\x18\x01 \x01(\v2$.dogma.metrics.v1alpha1.QueueSubjectR\asubject\x12*\n" +
-	"\rcurrent_count\x18\x02 \x01(\x04B\x05\xaa\x01\x02\b\x01R\fcurrentCount\"\x81\x01\n" +
+	"\asubject\x18\x01 \x01(\v2$.dogma.metrics.v1alpha1.QueueSubjectR\asubject\x12B\n" +
+	"\bcommands\x18\x02 \x01(\v2$.dogma.metrics.v1alpha1.CurrentCountH\x00R\bcommands\x12A\n" +
+	"\ttombstone\x18\x03 \x01(\v2!.dogma.metrics.v1alpha1.TombstoneH\x00R\ttombstoneB\a\n" +
+	"\x05state\"\xe7\x01\n" +
 	"\x13QueueDeadlinesReady\x12>\n" +
-	"\asubject\x18\x01 \x01(\v2$.dogma.metrics.v1alpha1.QueueSubjectR\asubject\x12*\n" +
-	"\rcurrent_count\x18\x02 \x01(\x04B\x05\xaa\x01\x02\b\x01R\fcurrentCount\"\x82\x01\n" +
+	"\asubject\x18\x01 \x01(\v2$.dogma.metrics.v1alpha1.QueueSubjectR\asubject\x12D\n" +
+	"\tdeadlines\x18\x02 \x01(\v2$.dogma.metrics.v1alpha1.CurrentCountH\x00R\tdeadlines\x12A\n" +
+	"\ttombstone\x18\x03 \x01(\v2!.dogma.metrics.v1alpha1.TombstoneH\x00R\ttombstoneB\a\n" +
+	"\x05state\"\xe6\x01\n" +
 	"\x14QueueCommandsFailing\x12>\n" +
-	"\asubject\x18\x01 \x01(\v2$.dogma.metrics.v1alpha1.QueueSubjectR\asubject\x12*\n" +
-	"\rcurrent_count\x18\x02 \x01(\x04B\x05\xaa\x01\x02\b\x01R\fcurrentCount\"\x83\x01\n" +
+	"\asubject\x18\x01 \x01(\v2$.dogma.metrics.v1alpha1.QueueSubjectR\asubject\x12B\n" +
+	"\bcommands\x18\x02 \x01(\v2$.dogma.metrics.v1alpha1.CurrentCountH\x00R\bcommands\x12A\n" +
+	"\ttombstone\x18\x03 \x01(\v2!.dogma.metrics.v1alpha1.TombstoneH\x00R\ttombstoneB\a\n" +
+	"\x05state\"\xe9\x01\n" +
 	"\x15QueueDeadlinesFailing\x12>\n" +
-	"\asubject\x18\x01 \x01(\v2$.dogma.metrics.v1alpha1.QueueSubjectR\asubject\x12*\n" +
-	"\rcurrent_count\x18\x02 \x01(\x04B\x05\xaa\x01\x02\b\x01R\fcurrentCount\"\x8e\x01\n" +
+	"\asubject\x18\x01 \x01(\v2$.dogma.metrics.v1alpha1.QueueSubjectR\asubject\x12D\n" +
+	"\tdeadlines\x18\x02 \x01(\v2$.dogma.metrics.v1alpha1.CurrentCountH\x00R\tdeadlines\x12A\n" +
+	"\ttombstone\x18\x03 \x01(\v2!.dogma.metrics.v1alpha1.TombstoneH\x00R\ttombstoneB\a\n" +
+	"\x05state\"\xf2\x01\n" +
 	"\x15QueueCommandsOrphaned\x12I\n" +
-	"\asubject\x18\x01 \x01(\v2/.dogma.metrics.v1alpha1.QueueMessageTypeSubjectR\asubject\x12*\n" +
-	"\rcurrent_count\x18\x02 \x01(\x04B\x05\xaa\x01\x02\b\x01R\fcurrentCount\"\x8f\x01\n" +
+	"\asubject\x18\x01 \x01(\v2/.dogma.metrics.v1alpha1.QueueMessageTypeSubjectR\asubject\x12B\n" +
+	"\bcommands\x18\x02 \x01(\v2$.dogma.metrics.v1alpha1.CurrentCountH\x00R\bcommands\x12A\n" +
+	"\ttombstone\x18\x03 \x01(\v2!.dogma.metrics.v1alpha1.TombstoneH\x00R\ttombstoneB\a\n" +
+	"\x05state\"\xf5\x01\n" +
 	"\x16QueueDeadlinesOrphaned\x12I\n" +
-	"\asubject\x18\x01 \x01(\v2/.dogma.metrics.v1alpha1.QueueMessageTypeSubjectR\asubject\x12*\n" +
-	"\rcurrent_count\x18\x02 \x01(\x04B\x05\xaa\x01\x02\b\x01R\fcurrentCount\"\x88\x01\n" +
+	"\asubject\x18\x01 \x01(\v2/.dogma.metrics.v1alpha1.QueueMessageTypeSubjectR\asubject\x12D\n" +
+	"\tdeadlines\x18\x02 \x01(\v2$.dogma.metrics.v1alpha1.CurrentCountH\x00R\tdeadlines\x12A\n" +
+	"\ttombstone\x18\x03 \x01(\v2!.dogma.metrics.v1alpha1.TombstoneH\x00R\ttombstoneB\a\n" +
+	"\x05state\"\xe9\x01\n" +
 	"\x14QueueCommandsRemoved\x12>\n" +
-	"\asubject\x18\x01 \x01(\v2$.dogma.metrics.v1alpha1.QueueSubjectR\asubject\x120\n" +
-	"\x10cumulative_count\x18\x02 \x01(\x04B\x05\xaa\x01\x02\b\x01R\x0fcumulativeCount\"\x89\x01\n" +
+	"\asubject\x18\x01 \x01(\v2$.dogma.metrics.v1alpha1.QueueSubjectR\asubject\x12E\n" +
+	"\bcommands\x18\x02 \x01(\v2'.dogma.metrics.v1alpha1.CumulativeCountH\x00R\bcommands\x12A\n" +
+	"\ttombstone\x18\x03 \x01(\v2!.dogma.metrics.v1alpha1.TombstoneH\x00R\ttombstoneB\a\n" +
+	"\x05state\"\xec\x01\n" +
 	"\x15QueueDeadlinesRemoved\x12>\n" +
-	"\asubject\x18\x01 \x01(\v2$.dogma.metrics.v1alpha1.QueueSubjectR\asubject\x120\n" +
-	"\x10cumulative_count\x18\x02 \x01(\x04B\x05\xaa\x01\x02\b\x01R\x0fcumulativeCount\"\x91\x01\n" +
+	"\asubject\x18\x01 \x01(\v2$.dogma.metrics.v1alpha1.QueueSubjectR\asubject\x12G\n" +
+	"\tdeadlines\x18\x02 \x01(\v2'.dogma.metrics.v1alpha1.CumulativeCountH\x00R\tdeadlines\x12A\n" +
+	"\ttombstone\x18\x03 \x01(\v2!.dogma.metrics.v1alpha1.TombstoneH\x00R\ttombstoneB\a\n" +
+	"\x05state\"\xf7\x01\n" +
 	"\x1cProcessInstanceQueueBindings\x12E\n" +
-	"\asubject\x18\x01 \x01(\v2+.dogma.metrics.v1alpha1.HandlerQueueSubjectR\asubject\x12*\n" +
-	"\rcurrent_count\x18\x02 \x01(\x04B\x05\xaa\x01\x02\b\x01R\fcurrentCountB*Z(github.com/dogmatiq/protobuf/metricsgrpcb\beditionsp\xe9\a"
+	"\asubject\x18\x01 \x01(\v2+.dogma.metrics.v1alpha1.HandlerQueueSubjectR\asubject\x12D\n" +
+	"\tinstances\x18\x02 \x01(\v2$.dogma.metrics.v1alpha1.CurrentCountH\x00R\tinstances\x12A\n" +
+	"\ttombstone\x18\x03 \x01(\v2!.dogma.metrics.v1alpha1.TombstoneH\x00R\ttombstoneB\a\n" +
+	"\x05stateB*Z(github.com/dogmatiq/protobuf/metricsgrpcb\beditionsp\xe9\a"
 
 var file_github_com_dogmatiq_protobuf_metricsgrpc_sample_queue_proto_msgTypes = make([]protoimpl.MessageInfo, 10)
 var file_github_com_dogmatiq_protobuf_metricsgrpc_sample_queue_proto_goTypes = []any{
@@ -1154,25 +2200,48 @@ var file_github_com_dogmatiq_protobuf_metricsgrpc_sample_queue_proto_goTypes = [
 	(*QueueDeadlinesRemoved)(nil),        // 8: dogma.metrics.v1alpha1.QueueDeadlinesRemoved
 	(*ProcessInstanceQueueBindings)(nil), // 9: dogma.metrics.v1alpha1.ProcessInstanceQueueBindings
 	(*QueueSubject)(nil),                 // 10: dogma.metrics.v1alpha1.QueueSubject
-	(*QueueMessageTypeSubject)(nil),      // 11: dogma.metrics.v1alpha1.QueueMessageTypeSubject
-	(*HandlerQueueSubject)(nil),          // 12: dogma.metrics.v1alpha1.HandlerQueueSubject
+	(*CurrentCount)(nil),                 // 11: dogma.metrics.v1alpha1.CurrentCount
+	(*Tombstone)(nil),                    // 12: dogma.metrics.v1alpha1.Tombstone
+	(*QueueMessageTypeSubject)(nil),      // 13: dogma.metrics.v1alpha1.QueueMessageTypeSubject
+	(*CumulativeCount)(nil),              // 14: dogma.metrics.v1alpha1.CumulativeCount
+	(*HandlerQueueSubject)(nil),          // 15: dogma.metrics.v1alpha1.HandlerQueueSubject
 }
 var file_github_com_dogmatiq_protobuf_metricsgrpc_sample_queue_proto_depIdxs = []int32{
 	10, // 0: dogma.metrics.v1alpha1.QueueDeadlinesScheduled.subject:type_name -> dogma.metrics.v1alpha1.QueueSubject
-	10, // 1: dogma.metrics.v1alpha1.QueueCommandsReady.subject:type_name -> dogma.metrics.v1alpha1.QueueSubject
-	10, // 2: dogma.metrics.v1alpha1.QueueDeadlinesReady.subject:type_name -> dogma.metrics.v1alpha1.QueueSubject
-	10, // 3: dogma.metrics.v1alpha1.QueueCommandsFailing.subject:type_name -> dogma.metrics.v1alpha1.QueueSubject
-	10, // 4: dogma.metrics.v1alpha1.QueueDeadlinesFailing.subject:type_name -> dogma.metrics.v1alpha1.QueueSubject
-	11, // 5: dogma.metrics.v1alpha1.QueueCommandsOrphaned.subject:type_name -> dogma.metrics.v1alpha1.QueueMessageTypeSubject
-	11, // 6: dogma.metrics.v1alpha1.QueueDeadlinesOrphaned.subject:type_name -> dogma.metrics.v1alpha1.QueueMessageTypeSubject
-	10, // 7: dogma.metrics.v1alpha1.QueueCommandsRemoved.subject:type_name -> dogma.metrics.v1alpha1.QueueSubject
-	10, // 8: dogma.metrics.v1alpha1.QueueDeadlinesRemoved.subject:type_name -> dogma.metrics.v1alpha1.QueueSubject
-	12, // 9: dogma.metrics.v1alpha1.ProcessInstanceQueueBindings.subject:type_name -> dogma.metrics.v1alpha1.HandlerQueueSubject
-	10, // [10:10] is the sub-list for method output_type
-	10, // [10:10] is the sub-list for method input_type
-	10, // [10:10] is the sub-list for extension type_name
-	10, // [10:10] is the sub-list for extension extendee
-	0,  // [0:10] is the sub-list for field type_name
+	11, // 1: dogma.metrics.v1alpha1.QueueDeadlinesScheduled.deadlines:type_name -> dogma.metrics.v1alpha1.CurrentCount
+	12, // 2: dogma.metrics.v1alpha1.QueueDeadlinesScheduled.tombstone:type_name -> dogma.metrics.v1alpha1.Tombstone
+	10, // 3: dogma.metrics.v1alpha1.QueueCommandsReady.subject:type_name -> dogma.metrics.v1alpha1.QueueSubject
+	11, // 4: dogma.metrics.v1alpha1.QueueCommandsReady.commands:type_name -> dogma.metrics.v1alpha1.CurrentCount
+	12, // 5: dogma.metrics.v1alpha1.QueueCommandsReady.tombstone:type_name -> dogma.metrics.v1alpha1.Tombstone
+	10, // 6: dogma.metrics.v1alpha1.QueueDeadlinesReady.subject:type_name -> dogma.metrics.v1alpha1.QueueSubject
+	11, // 7: dogma.metrics.v1alpha1.QueueDeadlinesReady.deadlines:type_name -> dogma.metrics.v1alpha1.CurrentCount
+	12, // 8: dogma.metrics.v1alpha1.QueueDeadlinesReady.tombstone:type_name -> dogma.metrics.v1alpha1.Tombstone
+	10, // 9: dogma.metrics.v1alpha1.QueueCommandsFailing.subject:type_name -> dogma.metrics.v1alpha1.QueueSubject
+	11, // 10: dogma.metrics.v1alpha1.QueueCommandsFailing.commands:type_name -> dogma.metrics.v1alpha1.CurrentCount
+	12, // 11: dogma.metrics.v1alpha1.QueueCommandsFailing.tombstone:type_name -> dogma.metrics.v1alpha1.Tombstone
+	10, // 12: dogma.metrics.v1alpha1.QueueDeadlinesFailing.subject:type_name -> dogma.metrics.v1alpha1.QueueSubject
+	11, // 13: dogma.metrics.v1alpha1.QueueDeadlinesFailing.deadlines:type_name -> dogma.metrics.v1alpha1.CurrentCount
+	12, // 14: dogma.metrics.v1alpha1.QueueDeadlinesFailing.tombstone:type_name -> dogma.metrics.v1alpha1.Tombstone
+	13, // 15: dogma.metrics.v1alpha1.QueueCommandsOrphaned.subject:type_name -> dogma.metrics.v1alpha1.QueueMessageTypeSubject
+	11, // 16: dogma.metrics.v1alpha1.QueueCommandsOrphaned.commands:type_name -> dogma.metrics.v1alpha1.CurrentCount
+	12, // 17: dogma.metrics.v1alpha1.QueueCommandsOrphaned.tombstone:type_name -> dogma.metrics.v1alpha1.Tombstone
+	13, // 18: dogma.metrics.v1alpha1.QueueDeadlinesOrphaned.subject:type_name -> dogma.metrics.v1alpha1.QueueMessageTypeSubject
+	11, // 19: dogma.metrics.v1alpha1.QueueDeadlinesOrphaned.deadlines:type_name -> dogma.metrics.v1alpha1.CurrentCount
+	12, // 20: dogma.metrics.v1alpha1.QueueDeadlinesOrphaned.tombstone:type_name -> dogma.metrics.v1alpha1.Tombstone
+	10, // 21: dogma.metrics.v1alpha1.QueueCommandsRemoved.subject:type_name -> dogma.metrics.v1alpha1.QueueSubject
+	14, // 22: dogma.metrics.v1alpha1.QueueCommandsRemoved.commands:type_name -> dogma.metrics.v1alpha1.CumulativeCount
+	12, // 23: dogma.metrics.v1alpha1.QueueCommandsRemoved.tombstone:type_name -> dogma.metrics.v1alpha1.Tombstone
+	10, // 24: dogma.metrics.v1alpha1.QueueDeadlinesRemoved.subject:type_name -> dogma.metrics.v1alpha1.QueueSubject
+	14, // 25: dogma.metrics.v1alpha1.QueueDeadlinesRemoved.deadlines:type_name -> dogma.metrics.v1alpha1.CumulativeCount
+	12, // 26: dogma.metrics.v1alpha1.QueueDeadlinesRemoved.tombstone:type_name -> dogma.metrics.v1alpha1.Tombstone
+	15, // 27: dogma.metrics.v1alpha1.ProcessInstanceQueueBindings.subject:type_name -> dogma.metrics.v1alpha1.HandlerQueueSubject
+	11, // 28: dogma.metrics.v1alpha1.ProcessInstanceQueueBindings.instances:type_name -> dogma.metrics.v1alpha1.CurrentCount
+	12, // 29: dogma.metrics.v1alpha1.ProcessInstanceQueueBindings.tombstone:type_name -> dogma.metrics.v1alpha1.Tombstone
+	30, // [30:30] is the sub-list for method output_type
+	30, // [30:30] is the sub-list for method input_type
+	30, // [30:30] is the sub-list for extension type_name
+	30, // [30:30] is the sub-list for extension extendee
+	0,  // [0:30] is the sub-list for field type_name
 }
 
 func init() { file_github_com_dogmatiq_protobuf_metricsgrpc_sample_queue_proto_init() }
@@ -1181,6 +2250,48 @@ func file_github_com_dogmatiq_protobuf_metricsgrpc_sample_queue_proto_init() {
 		return
 	}
 	file_github_com_dogmatiq_protobuf_metricsgrpc_subject_proto_init()
+	file_github_com_dogmatiq_protobuf_metricsgrpc_tombstone_proto_init()
+	file_github_com_dogmatiq_protobuf_metricsgrpc_value_proto_init()
+	file_github_com_dogmatiq_protobuf_metricsgrpc_sample_queue_proto_msgTypes[0].OneofWrappers = []any{
+		(*queueDeadlinesScheduled_Deadlines)(nil),
+		(*queueDeadlinesScheduled_Tombstone)(nil),
+	}
+	file_github_com_dogmatiq_protobuf_metricsgrpc_sample_queue_proto_msgTypes[1].OneofWrappers = []any{
+		(*queueCommandsReady_Commands)(nil),
+		(*queueCommandsReady_Tombstone)(nil),
+	}
+	file_github_com_dogmatiq_protobuf_metricsgrpc_sample_queue_proto_msgTypes[2].OneofWrappers = []any{
+		(*queueDeadlinesReady_Deadlines)(nil),
+		(*queueDeadlinesReady_Tombstone)(nil),
+	}
+	file_github_com_dogmatiq_protobuf_metricsgrpc_sample_queue_proto_msgTypes[3].OneofWrappers = []any{
+		(*queueCommandsFailing_Commands)(nil),
+		(*queueCommandsFailing_Tombstone)(nil),
+	}
+	file_github_com_dogmatiq_protobuf_metricsgrpc_sample_queue_proto_msgTypes[4].OneofWrappers = []any{
+		(*queueDeadlinesFailing_Deadlines)(nil),
+		(*queueDeadlinesFailing_Tombstone)(nil),
+	}
+	file_github_com_dogmatiq_protobuf_metricsgrpc_sample_queue_proto_msgTypes[5].OneofWrappers = []any{
+		(*queueCommandsOrphaned_Commands)(nil),
+		(*queueCommandsOrphaned_Tombstone)(nil),
+	}
+	file_github_com_dogmatiq_protobuf_metricsgrpc_sample_queue_proto_msgTypes[6].OneofWrappers = []any{
+		(*queueDeadlinesOrphaned_Deadlines)(nil),
+		(*queueDeadlinesOrphaned_Tombstone)(nil),
+	}
+	file_github_com_dogmatiq_protobuf_metricsgrpc_sample_queue_proto_msgTypes[7].OneofWrappers = []any{
+		(*queueCommandsRemoved_Commands)(nil),
+		(*queueCommandsRemoved_Tombstone)(nil),
+	}
+	file_github_com_dogmatiq_protobuf_metricsgrpc_sample_queue_proto_msgTypes[8].OneofWrappers = []any{
+		(*queueDeadlinesRemoved_Deadlines)(nil),
+		(*queueDeadlinesRemoved_Tombstone)(nil),
+	}
+	file_github_com_dogmatiq_protobuf_metricsgrpc_sample_queue_proto_msgTypes[9].OneofWrappers = []any{
+		(*processInstanceQueueBindings_Instances)(nil),
+		(*processInstanceQueueBindings_Tombstone)(nil),
+	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{

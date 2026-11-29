@@ -13,7 +13,61 @@ import (
 	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
 )
 
-// TryGetCreatedAt returns the CreatedAt value if x.Value is set to CreatedAt.
+// TryGetLength returns the Length value if x.State is set to Length.
+// Otherwise, ok is false and v is the zero-value.
+func (x *EventStreamLength) TryGetLength() (v *Watermark, ok bool) {
+	if x.HasLength() {
+		return x.GetLength(), true
+	}
+	return v, false
+}
+
+// TryGetTombstone returns the Tombstone value if x.State is set to Tombstone.
+// Otherwise, ok is false and v is the zero-value.
+func (x *EventStreamLength) TryGetTombstone() (v *Tombstone, ok bool) {
+	if x.HasTombstone() {
+		return x.GetTombstone(), true
+	}
+	return v, false
+}
+
+// TryGetInstances returns the Instances value if x.State is set to Instances.
+// Otherwise, ok is false and v is the zero-value.
+func (x *AggregateInstanceEventStreamBindings) TryGetInstances() (v *CurrentCount, ok bool) {
+	if x.HasInstances() {
+		return x.GetInstances(), true
+	}
+	return v, false
+}
+
+// TryGetTombstone returns the Tombstone value if x.State is set to Tombstone.
+// Otherwise, ok is false and v is the zero-value.
+func (x *AggregateInstanceEventStreamBindings) TryGetTombstone() (v *Tombstone, ok bool) {
+	if x.HasTombstone() {
+		return x.GetTombstone(), true
+	}
+	return v, false
+}
+
+// TryGetLag returns the Lag value if x.State is set to Lag.
+// Otherwise, ok is false and v is the zero-value.
+func (x *HandlerEventStreamLag) TryGetLag() (v *Gauge, ok bool) {
+	if x.HasLag() {
+		return x.GetLag(), true
+	}
+	return v, false
+}
+
+// TryGetTombstone returns the Tombstone value if x.State is set to Tombstone.
+// Otherwise, ok is false and v is the zero-value.
+func (x *HandlerEventStreamLag) TryGetTombstone() (v *Tombstone, ok bool) {
+	if x.HasTombstone() {
+		return x.GetTombstone(), true
+	}
+	return v, false
+}
+
+// TryGetCreatedAt returns the CreatedAt value if x.State is set to CreatedAt.
 // Otherwise, ok is false and v is the zero-value.
 func (x *HandlerEventStreamStaleness) TryGetCreatedAt() (v *timestamppb.Timestamp, ok bool) {
 	if x.HasCreatedAt() {
@@ -22,11 +76,20 @@ func (x *HandlerEventStreamStaleness) TryGetCreatedAt() (v *timestamppb.Timestam
 	return v, false
 }
 
-// TryGetCaughtUp returns the CaughtUp value if x.Value is set to CaughtUp.
+// TryGetCaughtUp returns the CaughtUp value if x.State is set to CaughtUp.
 // Otherwise, ok is false and v is the zero-value.
 func (x *HandlerEventStreamStaleness) TryGetCaughtUp() (v *emptypb.Empty, ok bool) {
 	if x.HasCaughtUp() {
 		return x.GetCaughtUp(), true
+	}
+	return v, false
+}
+
+// TryGetTombstone returns the Tombstone value if x.State is set to Tombstone.
+// Otherwise, ok is false and v is the zero-value.
+func (x *HandlerEventStreamStaleness) TryGetTombstone() (v *Tombstone, ok bool) {
+	if x.HasTombstone() {
+		return x.GetTombstone(), true
 	}
 	return v, false
 }
@@ -50,8 +113,11 @@ func (b *EventStreamLengthBuilder) From(x *EventStreamLength) *EventStreamLength
 	if x.HasSubject() {
 		b.prototype.SetSubject(x.GetSubject())
 	}
-	if x.HasWatermark() {
-		b.prototype.SetWatermark(x.GetWatermark())
+	if x.HasLength() {
+		b.prototype.SetLength(x.GetLength())
+	}
+	if x.HasTombstone() {
+		b.prototype.SetTombstone(x.GetTombstone())
 	}
 	return b
 }
@@ -65,8 +131,11 @@ func (b *EventStreamLengthBuilder) Build() *EventStreamLength {
 	if b.prototype.HasSubject() {
 		m.SetSubject(b.prototype.GetSubject())
 	}
-	if b.prototype.HasWatermark() {
-		m.SetWatermark(b.prototype.GetWatermark())
+	if b.prototype.HasLength() {
+		m.SetLength(b.prototype.GetLength())
+	}
+	if b.prototype.HasTombstone() {
+		m.SetTombstone(b.prototype.GetTombstone())
 	}
 	return m
 }
@@ -78,10 +147,17 @@ func (b *EventStreamLengthBuilder) WithSubject(v *EventStreamSubject) *EventStre
 	return b
 }
 
-// WithWatermark configures the builder to set the Watermark field to v,
+// WithLength configures the builder to set the Length field to v,
 // then returns b.
-func (b *EventStreamLengthBuilder) WithWatermark(v uint64) *EventStreamLengthBuilder {
-	b.prototype.SetWatermark(v)
+func (b *EventStreamLengthBuilder) WithLength(v *Watermark) *EventStreamLengthBuilder {
+	b.prototype.SetLength(v)
+	return b
+}
+
+// WithTombstone configures the builder to set the Tombstone field to v,
+// then returns b.
+func (b *EventStreamLengthBuilder) WithTombstone(v *Tombstone) *EventStreamLengthBuilder {
+	b.prototype.SetTombstone(v)
 	return b
 }
 
@@ -104,8 +180,11 @@ func (b *AggregateInstanceEventStreamBindingsBuilder) From(x *AggregateInstanceE
 	if x.HasSubject() {
 		b.prototype.SetSubject(x.GetSubject())
 	}
-	if x.HasCurrentCount() {
-		b.prototype.SetCurrentCount(x.GetCurrentCount())
+	if x.HasInstances() {
+		b.prototype.SetInstances(x.GetInstances())
+	}
+	if x.HasTombstone() {
+		b.prototype.SetTombstone(x.GetTombstone())
 	}
 	return b
 }
@@ -119,8 +198,11 @@ func (b *AggregateInstanceEventStreamBindingsBuilder) Build() *AggregateInstance
 	if b.prototype.HasSubject() {
 		m.SetSubject(b.prototype.GetSubject())
 	}
-	if b.prototype.HasCurrentCount() {
-		m.SetCurrentCount(b.prototype.GetCurrentCount())
+	if b.prototype.HasInstances() {
+		m.SetInstances(b.prototype.GetInstances())
+	}
+	if b.prototype.HasTombstone() {
+		m.SetTombstone(b.prototype.GetTombstone())
 	}
 	return m
 }
@@ -132,10 +214,17 @@ func (b *AggregateInstanceEventStreamBindingsBuilder) WithSubject(v *HandlerEven
 	return b
 }
 
-// WithCurrentCount configures the builder to set the CurrentCount field to v,
+// WithInstances configures the builder to set the Instances field to v,
 // then returns b.
-func (b *AggregateInstanceEventStreamBindingsBuilder) WithCurrentCount(v uint64) *AggregateInstanceEventStreamBindingsBuilder {
-	b.prototype.SetCurrentCount(v)
+func (b *AggregateInstanceEventStreamBindingsBuilder) WithInstances(v *CurrentCount) *AggregateInstanceEventStreamBindingsBuilder {
+	b.prototype.SetInstances(v)
+	return b
+}
+
+// WithTombstone configures the builder to set the Tombstone field to v,
+// then returns b.
+func (b *AggregateInstanceEventStreamBindingsBuilder) WithTombstone(v *Tombstone) *AggregateInstanceEventStreamBindingsBuilder {
+	b.prototype.SetTombstone(v)
 	return b
 }
 
@@ -158,8 +247,11 @@ func (b *HandlerEventStreamLagBuilder) From(x *HandlerEventStreamLag) *HandlerEv
 	if x.HasSubject() {
 		b.prototype.SetSubject(x.GetSubject())
 	}
-	if x.HasGauge() {
-		b.prototype.SetGauge(x.GetGauge())
+	if x.HasLag() {
+		b.prototype.SetLag(x.GetLag())
+	}
+	if x.HasTombstone() {
+		b.prototype.SetTombstone(x.GetTombstone())
 	}
 	return b
 }
@@ -173,8 +265,11 @@ func (b *HandlerEventStreamLagBuilder) Build() *HandlerEventStreamLag {
 	if b.prototype.HasSubject() {
 		m.SetSubject(b.prototype.GetSubject())
 	}
-	if b.prototype.HasGauge() {
-		m.SetGauge(b.prototype.GetGauge())
+	if b.prototype.HasLag() {
+		m.SetLag(b.prototype.GetLag())
+	}
+	if b.prototype.HasTombstone() {
+		m.SetTombstone(b.prototype.GetTombstone())
 	}
 	return m
 }
@@ -186,10 +281,17 @@ func (b *HandlerEventStreamLagBuilder) WithSubject(v *HandlerEventStreamSubject)
 	return b
 }
 
-// WithGauge configures the builder to set the Gauge field to v,
+// WithLag configures the builder to set the Lag field to v,
 // then returns b.
-func (b *HandlerEventStreamLagBuilder) WithGauge(v uint64) *HandlerEventStreamLagBuilder {
-	b.prototype.SetGauge(v)
+func (b *HandlerEventStreamLagBuilder) WithLag(v *Gauge) *HandlerEventStreamLagBuilder {
+	b.prototype.SetLag(v)
+	return b
+}
+
+// WithTombstone configures the builder to set the Tombstone field to v,
+// then returns b.
+func (b *HandlerEventStreamLagBuilder) WithTombstone(v *Tombstone) *HandlerEventStreamLagBuilder {
+	b.prototype.SetTombstone(v)
 	return b
 }
 
@@ -218,6 +320,9 @@ func (b *HandlerEventStreamStalenessBuilder) From(x *HandlerEventStreamStaleness
 	if x.HasCaughtUp() {
 		b.prototype.SetCaughtUp(x.GetCaughtUp())
 	}
+	if x.HasTombstone() {
+		b.prototype.SetTombstone(x.GetTombstone())
+	}
 	return b
 }
 
@@ -235,6 +340,9 @@ func (b *HandlerEventStreamStalenessBuilder) Build() *HandlerEventStreamStalenes
 	}
 	if b.prototype.HasCaughtUp() {
 		m.SetCaughtUp(b.prototype.GetCaughtUp())
+	}
+	if b.prototype.HasTombstone() {
+		m.SetTombstone(b.prototype.GetTombstone())
 	}
 	return m
 }
@@ -260,81 +368,340 @@ func (b *HandlerEventStreamStalenessBuilder) WithCaughtUp(v *emptypb.Empty) *Han
 	return b
 }
 
-// MustSwitch_HandlerEventStreamStaleness_Value invokes one of the given functions based on
-// the value of x.Value.
+// WithTombstone configures the builder to set the Tombstone field to v,
+// then returns b.
+func (b *HandlerEventStreamStalenessBuilder) WithTombstone(v *Tombstone) *HandlerEventStreamStalenessBuilder {
+	b.prototype.SetTombstone(v)
+	return b
+}
+
+// MustSwitch_EventStreamLength_State invokes one of the given functions based on
+// the value of x.State.
 //
-// It panics if x.Value is nil.
-func MustSwitch_HandlerEventStreamStaleness_Value(
-	x *HandlerEventStreamStaleness,
-	caseCreatedAt func(*timestamppb.Timestamp),
-	caseCaughtUp func(*emptypb.Empty),
+// It panics if x.State is nil.
+func MustSwitch_EventStreamLength_State(
+	x *EventStreamLength,
+	caseLength func(*Watermark),
+	caseTombstone func(*Tombstone),
 ) {
-	switch x.WhichValue() {
-	case HandlerEventStreamStaleness_CreatedAt_case:
-		caseCreatedAt(x.GetCreatedAt())
-	case HandlerEventStreamStaleness_CaughtUp_case:
-		caseCaughtUp(x.GetCaughtUp())
+	switch x.WhichState() {
+	case EventStreamLength_Length_case:
+		caseLength(x.GetLength())
+	case EventStreamLength_Tombstone_case:
+		caseTombstone(x.GetTombstone())
 	default:
-		panic("MustSwitch_HandlerEventStreamStaleness_Value: x.Value is not set")
+		panic("MustSwitch_EventStreamLength_State: x.State is not set")
 	}
 }
 
-// Switch_HandlerEventStreamStaleness_Value invokes one of the given functions based on
-// the value of x.Value.
+// Switch_EventStreamLength_State invokes one of the given functions based on
+// the value of x.State.
 //
-// It calls none() if x.Value is nil.
-func Switch_HandlerEventStreamStaleness_Value(
-	x *HandlerEventStreamStaleness,
-	caseCreatedAt func(*timestamppb.Timestamp),
-	caseCaughtUp func(*emptypb.Empty),
+// It calls none() if x.State is nil.
+func Switch_EventStreamLength_State(
+	x *EventStreamLength,
+	caseLength func(*Watermark),
+	caseTombstone func(*Tombstone),
 	none func(),
 ) {
-	switch x.WhichValue() {
-	case HandlerEventStreamStaleness_CreatedAt_case:
-		caseCreatedAt(x.GetCreatedAt())
-	case HandlerEventStreamStaleness_CaughtUp_case:
-		caseCaughtUp(x.GetCaughtUp())
+	switch x.WhichState() {
+	case EventStreamLength_Length_case:
+		caseLength(x.GetLength())
+	case EventStreamLength_Tombstone_case:
+		caseTombstone(x.GetTombstone())
 	default:
 		none()
 	}
 }
 
-// MustMap_HandlerEventStreamStaleness_Value maps x.Value to a value of type T by invoking
+// MustMap_EventStreamLength_State maps x.State to a value of type T by invoking
 // one of the given functions.
 //
-// It invokes the function that corresponds to the value of x.Value,
-// and returns that function's result. It panics if x.Value is nil.
-func MustMap_HandlerEventStreamStaleness_Value[T any](
-	x *HandlerEventStreamStaleness,
-	caseCreatedAt func(*timestamppb.Timestamp) T,
-	caseCaughtUp func(*emptypb.Empty) T,
+// It invokes the function that corresponds to the value of x.State,
+// and returns that function's result. It panics if x.State is nil.
+func MustMap_EventStreamLength_State[T any](
+	x *EventStreamLength,
+	caseLength func(*Watermark) T,
+	caseTombstone func(*Tombstone) T,
 ) T {
-	switch x.WhichValue() {
-	case HandlerEventStreamStaleness_CreatedAt_case:
-		return caseCreatedAt(x.GetCreatedAt())
-	case HandlerEventStreamStaleness_CaughtUp_case:
-		return caseCaughtUp(x.GetCaughtUp())
+	switch x.WhichState() {
+	case EventStreamLength_Length_case:
+		return caseLength(x.GetLength())
+	case EventStreamLength_Tombstone_case:
+		return caseTombstone(x.GetTombstone())
 	default:
-		panic("MustMap_HandlerEventStreamStaleness_Value: x.Value is not set")
+		panic("MustMap_EventStreamLength_State: x.State is not set")
 	}
 }
 
-// Map_HandlerEventStreamStaleness_Value maps x.Value to a value of type T by invoking
+// Map_EventStreamLength_State maps x.State to a value of type T by invoking
 // one of the given functions.
 //
-// It invokes the function that corresponds to the value of x.Value,
-// and returns that function's result. It calls none() if x.Value is nil.
-func Map_HandlerEventStreamStaleness_Value[T any](
+// It invokes the function that corresponds to the value of x.State,
+// and returns that function's result. It calls none() if x.State is nil.
+func Map_EventStreamLength_State[T any](
+	x *EventStreamLength,
+	caseLength func(*Watermark) T,
+	caseTombstone func(*Tombstone) T,
+	none func() T,
+) T {
+	switch x.WhichState() {
+	case EventStreamLength_Length_case:
+		return caseLength(x.GetLength())
+	case EventStreamLength_Tombstone_case:
+		return caseTombstone(x.GetTombstone())
+	default:
+		return none()
+	}
+}
+
+// MustSwitch_AggregateInstanceEventStreamBindings_State invokes one of the given functions based on
+// the value of x.State.
+//
+// It panics if x.State is nil.
+func MustSwitch_AggregateInstanceEventStreamBindings_State(
+	x *AggregateInstanceEventStreamBindings,
+	caseInstances func(*CurrentCount),
+	caseTombstone func(*Tombstone),
+) {
+	switch x.WhichState() {
+	case AggregateInstanceEventStreamBindings_Instances_case:
+		caseInstances(x.GetInstances())
+	case AggregateInstanceEventStreamBindings_Tombstone_case:
+		caseTombstone(x.GetTombstone())
+	default:
+		panic("MustSwitch_AggregateInstanceEventStreamBindings_State: x.State is not set")
+	}
+}
+
+// Switch_AggregateInstanceEventStreamBindings_State invokes one of the given functions based on
+// the value of x.State.
+//
+// It calls none() if x.State is nil.
+func Switch_AggregateInstanceEventStreamBindings_State(
+	x *AggregateInstanceEventStreamBindings,
+	caseInstances func(*CurrentCount),
+	caseTombstone func(*Tombstone),
+	none func(),
+) {
+	switch x.WhichState() {
+	case AggregateInstanceEventStreamBindings_Instances_case:
+		caseInstances(x.GetInstances())
+	case AggregateInstanceEventStreamBindings_Tombstone_case:
+		caseTombstone(x.GetTombstone())
+	default:
+		none()
+	}
+}
+
+// MustMap_AggregateInstanceEventStreamBindings_State maps x.State to a value of type T by invoking
+// one of the given functions.
+//
+// It invokes the function that corresponds to the value of x.State,
+// and returns that function's result. It panics if x.State is nil.
+func MustMap_AggregateInstanceEventStreamBindings_State[T any](
+	x *AggregateInstanceEventStreamBindings,
+	caseInstances func(*CurrentCount) T,
+	caseTombstone func(*Tombstone) T,
+) T {
+	switch x.WhichState() {
+	case AggregateInstanceEventStreamBindings_Instances_case:
+		return caseInstances(x.GetInstances())
+	case AggregateInstanceEventStreamBindings_Tombstone_case:
+		return caseTombstone(x.GetTombstone())
+	default:
+		panic("MustMap_AggregateInstanceEventStreamBindings_State: x.State is not set")
+	}
+}
+
+// Map_AggregateInstanceEventStreamBindings_State maps x.State to a value of type T by invoking
+// one of the given functions.
+//
+// It invokes the function that corresponds to the value of x.State,
+// and returns that function's result. It calls none() if x.State is nil.
+func Map_AggregateInstanceEventStreamBindings_State[T any](
+	x *AggregateInstanceEventStreamBindings,
+	caseInstances func(*CurrentCount) T,
+	caseTombstone func(*Tombstone) T,
+	none func() T,
+) T {
+	switch x.WhichState() {
+	case AggregateInstanceEventStreamBindings_Instances_case:
+		return caseInstances(x.GetInstances())
+	case AggregateInstanceEventStreamBindings_Tombstone_case:
+		return caseTombstone(x.GetTombstone())
+	default:
+		return none()
+	}
+}
+
+// MustSwitch_HandlerEventStreamLag_State invokes one of the given functions based on
+// the value of x.State.
+//
+// It panics if x.State is nil.
+func MustSwitch_HandlerEventStreamLag_State(
+	x *HandlerEventStreamLag,
+	caseLag func(*Gauge),
+	caseTombstone func(*Tombstone),
+) {
+	switch x.WhichState() {
+	case HandlerEventStreamLag_Lag_case:
+		caseLag(x.GetLag())
+	case HandlerEventStreamLag_Tombstone_case:
+		caseTombstone(x.GetTombstone())
+	default:
+		panic("MustSwitch_HandlerEventStreamLag_State: x.State is not set")
+	}
+}
+
+// Switch_HandlerEventStreamLag_State invokes one of the given functions based on
+// the value of x.State.
+//
+// It calls none() if x.State is nil.
+func Switch_HandlerEventStreamLag_State(
+	x *HandlerEventStreamLag,
+	caseLag func(*Gauge),
+	caseTombstone func(*Tombstone),
+	none func(),
+) {
+	switch x.WhichState() {
+	case HandlerEventStreamLag_Lag_case:
+		caseLag(x.GetLag())
+	case HandlerEventStreamLag_Tombstone_case:
+		caseTombstone(x.GetTombstone())
+	default:
+		none()
+	}
+}
+
+// MustMap_HandlerEventStreamLag_State maps x.State to a value of type T by invoking
+// one of the given functions.
+//
+// It invokes the function that corresponds to the value of x.State,
+// and returns that function's result. It panics if x.State is nil.
+func MustMap_HandlerEventStreamLag_State[T any](
+	x *HandlerEventStreamLag,
+	caseLag func(*Gauge) T,
+	caseTombstone func(*Tombstone) T,
+) T {
+	switch x.WhichState() {
+	case HandlerEventStreamLag_Lag_case:
+		return caseLag(x.GetLag())
+	case HandlerEventStreamLag_Tombstone_case:
+		return caseTombstone(x.GetTombstone())
+	default:
+		panic("MustMap_HandlerEventStreamLag_State: x.State is not set")
+	}
+}
+
+// Map_HandlerEventStreamLag_State maps x.State to a value of type T by invoking
+// one of the given functions.
+//
+// It invokes the function that corresponds to the value of x.State,
+// and returns that function's result. It calls none() if x.State is nil.
+func Map_HandlerEventStreamLag_State[T any](
+	x *HandlerEventStreamLag,
+	caseLag func(*Gauge) T,
+	caseTombstone func(*Tombstone) T,
+	none func() T,
+) T {
+	switch x.WhichState() {
+	case HandlerEventStreamLag_Lag_case:
+		return caseLag(x.GetLag())
+	case HandlerEventStreamLag_Tombstone_case:
+		return caseTombstone(x.GetTombstone())
+	default:
+		return none()
+	}
+}
+
+// MustSwitch_HandlerEventStreamStaleness_State invokes one of the given functions based on
+// the value of x.State.
+//
+// It panics if x.State is nil.
+func MustSwitch_HandlerEventStreamStaleness_State(
+	x *HandlerEventStreamStaleness,
+	caseCreatedAt func(*timestamppb.Timestamp),
+	caseCaughtUp func(*emptypb.Empty),
+	caseTombstone func(*Tombstone),
+) {
+	switch x.WhichState() {
+	case HandlerEventStreamStaleness_CreatedAt_case:
+		caseCreatedAt(x.GetCreatedAt())
+	case HandlerEventStreamStaleness_CaughtUp_case:
+		caseCaughtUp(x.GetCaughtUp())
+	case HandlerEventStreamStaleness_Tombstone_case:
+		caseTombstone(x.GetTombstone())
+	default:
+		panic("MustSwitch_HandlerEventStreamStaleness_State: x.State is not set")
+	}
+}
+
+// Switch_HandlerEventStreamStaleness_State invokes one of the given functions based on
+// the value of x.State.
+//
+// It calls none() if x.State is nil.
+func Switch_HandlerEventStreamStaleness_State(
+	x *HandlerEventStreamStaleness,
+	caseCreatedAt func(*timestamppb.Timestamp),
+	caseCaughtUp func(*emptypb.Empty),
+	caseTombstone func(*Tombstone),
+	none func(),
+) {
+	switch x.WhichState() {
+	case HandlerEventStreamStaleness_CreatedAt_case:
+		caseCreatedAt(x.GetCreatedAt())
+	case HandlerEventStreamStaleness_CaughtUp_case:
+		caseCaughtUp(x.GetCaughtUp())
+	case HandlerEventStreamStaleness_Tombstone_case:
+		caseTombstone(x.GetTombstone())
+	default:
+		none()
+	}
+}
+
+// MustMap_HandlerEventStreamStaleness_State maps x.State to a value of type T by invoking
+// one of the given functions.
+//
+// It invokes the function that corresponds to the value of x.State,
+// and returns that function's result. It panics if x.State is nil.
+func MustMap_HandlerEventStreamStaleness_State[T any](
 	x *HandlerEventStreamStaleness,
 	caseCreatedAt func(*timestamppb.Timestamp) T,
 	caseCaughtUp func(*emptypb.Empty) T,
-	none func() T,
+	caseTombstone func(*Tombstone) T,
 ) T {
-	switch x.WhichValue() {
+	switch x.WhichState() {
 	case HandlerEventStreamStaleness_CreatedAt_case:
 		return caseCreatedAt(x.GetCreatedAt())
 	case HandlerEventStreamStaleness_CaughtUp_case:
 		return caseCaughtUp(x.GetCaughtUp())
+	case HandlerEventStreamStaleness_Tombstone_case:
+		return caseTombstone(x.GetTombstone())
+	default:
+		panic("MustMap_HandlerEventStreamStaleness_State: x.State is not set")
+	}
+}
+
+// Map_HandlerEventStreamStaleness_State maps x.State to a value of type T by invoking
+// one of the given functions.
+//
+// It invokes the function that corresponds to the value of x.State,
+// and returns that function's result. It calls none() if x.State is nil.
+func Map_HandlerEventStreamStaleness_State[T any](
+	x *HandlerEventStreamStaleness,
+	caseCreatedAt func(*timestamppb.Timestamp) T,
+	caseCaughtUp func(*emptypb.Empty) T,
+	caseTombstone func(*Tombstone) T,
+	none func() T,
+) T {
+	switch x.WhichState() {
+	case HandlerEventStreamStaleness_CreatedAt_case:
+		return caseCreatedAt(x.GetCreatedAt())
+	case HandlerEventStreamStaleness_CaughtUp_case:
+		return caseCaughtUp(x.GetCaughtUp())
+	case HandlerEventStreamStaleness_Tombstone_case:
+		return caseTombstone(x.GetTombstone())
 	default:
 		return none()
 	}

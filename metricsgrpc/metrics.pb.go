@@ -441,9 +441,12 @@ func (b0 WatchMetricsResponse_Preamble_builder) Build() *WatchMetricsResponse_Pr
 	return m0
 }
 
-// Sample holds the value of one metric for one subject. A Sample whose value
-// is absent is a tombstone, which means that the engine has stopped reporting
-// that metric for that subject.
+// Sample holds the state of one metric for one subject. The state is either a
+// value or a tombstone. The engine sends a tombstone state when it stops
+// reporting that metric for that subject.
+//
+// A Sample whose metric lacks a subject or a state is invalid. The engine
+// must not send one, and a client that receives one anyway must ignore it.
 //
 // A Sample replaces any earlier Sample of the same metric and subject on the
 // same response stream.
@@ -451,13 +454,7 @@ func (b0 WatchMetricsResponse_Preamble_builder) Build() *WatchMetricsResponse_Pr
 // The engine chooses how often it measures each metric. It sends a new Sample
 // each time it measures a value that differs from the last one that it sent
 // on the stream for the same metric and subject, including when the new value
-// is zero. A subject whose count falls to zero gets a zero or a tombstone,
-// depending on whether the engine keeps measuring it.
-//
-// Some metrics report a cumulative count, such as the number of events that a
-// handler has recorded since the engine started counting. The doc of each
-// says so. Within one response stream, the engine lowers a cumulative count
-// only by starting again from zero.
+// is zero.
 type WatchMetricsResponse_Sample struct {
 	state               protoimpl.MessageState               `protogen:"opaque.v1"`
 	xxx_hidden_Revision []byte                               `protobuf:"bytes,1,opt,name=revision"`
@@ -1427,12 +1424,11 @@ type WatchMetricsResponse_Sample_builder struct {
 	// An engine should give the same revision to every sample from one
 	// measurement.
 	//
-	// If this Sample is a tombstone, its revision is greater than that of the
-	// previous Sample of the same metric and subject on the same response
-	// stream, if there is one.
+	// Each Sample has a greater revision than the previous Sample of the same
+	// metric and subject on the same response stream.
 	Revision []byte
 	// Metric identifies which metric the sample is for. Each case holds the
-	// message of one metric, which holds the sample's subject and its value.
+	// message of one metric, which holds the sample's subject and its state.
 	// The engine always sets one case. A client that finds none of them set
 	// ignores the Sample, because it is for a metric that the client does not
 	// know.

@@ -3,4 +3,8 @@ export * from "./revision.js";
 export * from "./sample_eventstream_pb.js";
 export * from "./sample_handler_pb.js";
 export * from "./sample_queue_pb.js";
+export * from "./subject.js";
 export * from "./subject_pb.js";
+export * from "./tombstone_pb.js";
+export * from "./value.js";
+export * from "./value_pb.js";

@@ -5,6 +5,23 @@ option go_package = "github.com/dogmatiq/protobuf/metricsgrpc";
 
 import "github.com/dogmatiq/protobuf/uuidpb/uuid.proto";
 
+// Subject is what a metric describes, such as one queue or one handler.
+//
+// It holds any one of the subject messages. Each metric's message has a subject
+// field of one of those types.
+message Subject {
+  // Kind is one of the subject messages.
+  oneof kind {
+    EventStreamSubject        event_stream         = 1;
+    HandlerSubject            handler              = 2;
+    HandlerEventStreamSubject handler_event_stream = 3;
+    HandlerMessageTypeSubject handler_message_type = 4;
+    HandlerQueueSubject       handler_queue        = 5;
+    QueueSubject              queue                = 6;
+    QueueMessageTypeSubject   queue_message_type   = 7;
+  }
+}
+
 // QueueSubject identifies one queue as the subject of a metric.
 message QueueSubject {
   // QueueId is the ID of the queue.

@@ -26,13 +26,11 @@ const (
 // ordered sequence of events in which each event has an offset. The first
 // event's offset is 0.
 type EventStreamLength struct {
-	state                  protoimpl.MessageState `protogen:"opaque.v1"`
-	xxx_hidden_Subject     *EventStreamSubject    `protobuf:"bytes,1,opt,name=subject"`
-	xxx_hidden_Watermark   uint64                 `protobuf:"varint,2,opt,name=watermark"`
-	XXX_raceDetectHookData protoimpl.RaceDetectHookData
-	XXX_presence           [1]uint32
-	unknownFields          protoimpl.UnknownFields
-	sizeCache              protoimpl.SizeCache
+	state              protoimpl.MessageState    `protogen:"opaque.v1"`
+	xxx_hidden_Subject *EventStreamSubject       `protobuf:"bytes,1,opt,name=subject"`
+	xxx_hidden_State   isEventStreamLength_State `protobuf_oneof:"state"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
 }
 
 func (x *EventStreamLength) Reset() {
@@ -67,20 +65,42 @@ func (x *EventStreamLength) GetSubject() *EventStreamSubject {
 	return nil
 }
 
-func (x *EventStreamLength) GetWatermark() uint64 {
+func (x *EventStreamLength) GetLength() *Watermark {
 	if x != nil {
-		return x.xxx_hidden_Watermark
+		if x, ok := x.xxx_hidden_State.(*eventStreamLength_Length); ok {
+			return x.Length
+		}
 	}
-	return 0
+	return nil
+}
+
+func (x *EventStreamLength) GetTombstone() *Tombstone {
+	if x != nil {
+		if x, ok := x.xxx_hidden_State.(*eventStreamLength_Tombstone); ok {
+			return x.Tombstone
+		}
+	}
+	return nil
 }
 
 func (x *EventStreamLength) SetSubject(v *EventStreamSubject) {
 	x.xxx_hidden_Subject = v
 }
 
-func (x *EventStreamLength) SetWatermark(v uint64) {
-	x.xxx_hidden_Watermark = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 2)
+func (x *EventStreamLength) SetLength(v *Watermark) {
+	if v == nil {
+		x.xxx_hidden_State = nil
+		return
+	}
+	x.xxx_hidden_State = &eventStreamLength_Length{v}
+}
+
+func (x *EventStreamLength) SetTombstone(v *Tombstone) {
+	if v == nil {
+		x.xxx_hidden_State = nil
+		return
+	}
+	x.xxx_hidden_State = &eventStreamLength_Tombstone{v}
 }
 
 func (x *EventStreamLength) HasSubject() bool {
@@ -90,20 +110,65 @@ func (x *EventStreamLength) HasSubject() bool {
 	return x.xxx_hidden_Subject != nil
 }
 
-func (x *EventStreamLength) HasWatermark() bool {
+func (x *EventStreamLength) HasState() bool {
 	if x == nil {
 		return false
 	}
-	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+	return x.xxx_hidden_State != nil
+}
+
+func (x *EventStreamLength) HasLength() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_State.(*eventStreamLength_Length)
+	return ok
+}
+
+func (x *EventStreamLength) HasTombstone() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_State.(*eventStreamLength_Tombstone)
+	return ok
 }
 
 func (x *EventStreamLength) ClearSubject() {
 	x.xxx_hidden_Subject = nil
 }
 
-func (x *EventStreamLength) ClearWatermark() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
-	x.xxx_hidden_Watermark = 0
+func (x *EventStreamLength) ClearState() {
+	x.xxx_hidden_State = nil
+}
+
+func (x *EventStreamLength) ClearLength() {
+	if _, ok := x.xxx_hidden_State.(*eventStreamLength_Length); ok {
+		x.xxx_hidden_State = nil
+	}
+}
+
+func (x *EventStreamLength) ClearTombstone() {
+	if _, ok := x.xxx_hidden_State.(*eventStreamLength_Tombstone); ok {
+		x.xxx_hidden_State = nil
+	}
+}
+
+const EventStreamLength_State_not_set_case case_EventStreamLength_State = 0
+const EventStreamLength_Length_case case_EventStreamLength_State = 2
+const EventStreamLength_Tombstone_case case_EventStreamLength_State = 3
+
+func (x *EventStreamLength) WhichState() case_EventStreamLength_State {
+	if x == nil {
+		return EventStreamLength_State_not_set_case
+	}
+	switch x.xxx_hidden_State.(type) {
+	case *eventStreamLength_Length:
+		return EventStreamLength_Length_case
+	case *eventStreamLength_Tombstone:
+		return EventStreamLength_Tombstone_case
+	default:
+		return EventStreamLength_State_not_set_case
+	}
 }
 
 type EventStreamLength_builder struct {
@@ -111,16 +176,16 @@ type EventStreamLength_builder struct {
 
 	// Subject identifies the event stream.
 	Subject *EventStreamSubject
-	// Watermark is the number of events on the stream, which is also the offset
-	// at which the next event will be appended. It never decreases, so a client
-	// that has seen a value knows that the stream has at least that many events.
-	// It is absent when the engine has stopped reporting this metric for the
-	// subject.
-	//
-	// While ownership of the stream moves from one node to another, both may
-	// report it. Both counts are positions on the same stream, so the value for
-	// the whole cluster is the greatest value that any node reports.
-	Watermark *uint64
+	// State is either the metric's value or a tombstone.
+
+	// Fields of oneof xxx_hidden_State:
+	// Length is the number of events on the stream, which is also the offset at
+	// which the next event will be appended.
+	Length *Watermark
+	// Tombstone is set when the engine has stopped reporting this metric for
+	// the subject.
+	Tombstone *Tombstone
+	// -- end of xxx_hidden_State
 }
 
 func (b0 EventStreamLength_builder) Build() *EventStreamLength {
@@ -128,12 +193,44 @@ func (b0 EventStreamLength_builder) Build() *EventStreamLength {
 	b, x := &b0, m0
 	_, _ = b, x
 	x.xxx_hidden_Subject = b.Subject
-	if b.Watermark != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 2)
-		x.xxx_hidden_Watermark = *b.Watermark
+	if b.Length != nil {
+		x.xxx_hidden_State = &eventStreamLength_Length{b.Length}
+	}
+	if b.Tombstone != nil {
+		x.xxx_hidden_State = &eventStreamLength_Tombstone{b.Tombstone}
 	}
 	return m0
 }
+
+type case_EventStreamLength_State protoreflect.FieldNumber
+
+func (x case_EventStreamLength_State) String() string {
+	md := file_github_com_dogmatiq_protobuf_metricsgrpc_sample_eventstream_proto_msgTypes[0].Descriptor()
+	if x == 0 {
+		return "not set"
+	}
+	return protoimpl.X.MessageFieldStringOf(md, protoreflect.FieldNumber(x))
+}
+
+type isEventStreamLength_State interface {
+	isEventStreamLength_State()
+}
+
+type eventStreamLength_Length struct {
+	// Length is the number of events on the stream, which is also the offset at
+	// which the next event will be appended.
+	Length *Watermark `protobuf:"bytes,2,opt,name=length,oneof"`
+}
+
+type eventStreamLength_Tombstone struct {
+	// Tombstone is set when the engine has stopped reporting this metric for
+	// the subject.
+	Tombstone *Tombstone `protobuf:"bytes,3,opt,name=tombstone,oneof"`
+}
+
+func (*eventStreamLength_Length) isEventStreamLength_State() {}
+
+func (*eventStreamLength_Tombstone) isEventStreamLength_State() {}
 
 // AggregateInstanceEventStreamBindings is the number of an aggregate handler's
 // instances that are bound to one event stream, which is the stream that their
@@ -141,13 +238,11 @@ func (b0 EventStreamLength_builder) Build() *EventStreamLength {
 //
 // The number of the handler's instances is the total across the event streams.
 type AggregateInstanceEventStreamBindings struct {
-	state                   protoimpl.MessageState     `protogen:"opaque.v1"`
-	xxx_hidden_Subject      *HandlerEventStreamSubject `protobuf:"bytes,1,opt,name=subject"`
-	xxx_hidden_CurrentCount uint64                     `protobuf:"varint,2,opt,name=current_count,json=currentCount"`
-	XXX_raceDetectHookData  protoimpl.RaceDetectHookData
-	XXX_presence            [1]uint32
-	unknownFields           protoimpl.UnknownFields
-	sizeCache               protoimpl.SizeCache
+	state              protoimpl.MessageState                       `protogen:"opaque.v1"`
+	xxx_hidden_Subject *HandlerEventStreamSubject                   `protobuf:"bytes,1,opt,name=subject"`
+	xxx_hidden_State   isAggregateInstanceEventStreamBindings_State `protobuf_oneof:"state"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
 }
 
 func (x *AggregateInstanceEventStreamBindings) Reset() {
@@ -182,20 +277,42 @@ func (x *AggregateInstanceEventStreamBindings) GetSubject() *HandlerEventStreamS
 	return nil
 }
 
-func (x *AggregateInstanceEventStreamBindings) GetCurrentCount() uint64 {
+func (x *AggregateInstanceEventStreamBindings) GetInstances() *CurrentCount {
 	if x != nil {
-		return x.xxx_hidden_CurrentCount
+		if x, ok := x.xxx_hidden_State.(*aggregateInstanceEventStreamBindings_Instances); ok {
+			return x.Instances
+		}
 	}
-	return 0
+	return nil
+}
+
+func (x *AggregateInstanceEventStreamBindings) GetTombstone() *Tombstone {
+	if x != nil {
+		if x, ok := x.xxx_hidden_State.(*aggregateInstanceEventStreamBindings_Tombstone); ok {
+			return x.Tombstone
+		}
+	}
+	return nil
 }
 
 func (x *AggregateInstanceEventStreamBindings) SetSubject(v *HandlerEventStreamSubject) {
 	x.xxx_hidden_Subject = v
 }
 
-func (x *AggregateInstanceEventStreamBindings) SetCurrentCount(v uint64) {
-	x.xxx_hidden_CurrentCount = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 2)
+func (x *AggregateInstanceEventStreamBindings) SetInstances(v *CurrentCount) {
+	if v == nil {
+		x.xxx_hidden_State = nil
+		return
+	}
+	x.xxx_hidden_State = &aggregateInstanceEventStreamBindings_Instances{v}
+}
+
+func (x *AggregateInstanceEventStreamBindings) SetTombstone(v *Tombstone) {
+	if v == nil {
+		x.xxx_hidden_State = nil
+		return
+	}
+	x.xxx_hidden_State = &aggregateInstanceEventStreamBindings_Tombstone{v}
 }
 
 func (x *AggregateInstanceEventStreamBindings) HasSubject() bool {
@@ -205,20 +322,65 @@ func (x *AggregateInstanceEventStreamBindings) HasSubject() bool {
 	return x.xxx_hidden_Subject != nil
 }
 
-func (x *AggregateInstanceEventStreamBindings) HasCurrentCount() bool {
+func (x *AggregateInstanceEventStreamBindings) HasState() bool {
 	if x == nil {
 		return false
 	}
-	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+	return x.xxx_hidden_State != nil
+}
+
+func (x *AggregateInstanceEventStreamBindings) HasInstances() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_State.(*aggregateInstanceEventStreamBindings_Instances)
+	return ok
+}
+
+func (x *AggregateInstanceEventStreamBindings) HasTombstone() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_State.(*aggregateInstanceEventStreamBindings_Tombstone)
+	return ok
 }
 
 func (x *AggregateInstanceEventStreamBindings) ClearSubject() {
 	x.xxx_hidden_Subject = nil
 }
 
-func (x *AggregateInstanceEventStreamBindings) ClearCurrentCount() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
-	x.xxx_hidden_CurrentCount = 0
+func (x *AggregateInstanceEventStreamBindings) ClearState() {
+	x.xxx_hidden_State = nil
+}
+
+func (x *AggregateInstanceEventStreamBindings) ClearInstances() {
+	if _, ok := x.xxx_hidden_State.(*aggregateInstanceEventStreamBindings_Instances); ok {
+		x.xxx_hidden_State = nil
+	}
+}
+
+func (x *AggregateInstanceEventStreamBindings) ClearTombstone() {
+	if _, ok := x.xxx_hidden_State.(*aggregateInstanceEventStreamBindings_Tombstone); ok {
+		x.xxx_hidden_State = nil
+	}
+}
+
+const AggregateInstanceEventStreamBindings_State_not_set_case case_AggregateInstanceEventStreamBindings_State = 0
+const AggregateInstanceEventStreamBindings_Instances_case case_AggregateInstanceEventStreamBindings_State = 2
+const AggregateInstanceEventStreamBindings_Tombstone_case case_AggregateInstanceEventStreamBindings_State = 3
+
+func (x *AggregateInstanceEventStreamBindings) WhichState() case_AggregateInstanceEventStreamBindings_State {
+	if x == nil {
+		return AggregateInstanceEventStreamBindings_State_not_set_case
+	}
+	switch x.xxx_hidden_State.(type) {
+	case *aggregateInstanceEventStreamBindings_Instances:
+		return AggregateInstanceEventStreamBindings_Instances_case
+	case *aggregateInstanceEventStreamBindings_Tombstone:
+		return AggregateInstanceEventStreamBindings_Tombstone_case
+	default:
+		return AggregateInstanceEventStreamBindings_State_not_set_case
+	}
 }
 
 type AggregateInstanceEventStreamBindings_builder struct {
@@ -227,9 +389,15 @@ type AggregateInstanceEventStreamBindings_builder struct {
 	// Subject identifies the handler and the event stream that the instances are
 	// bound to.
 	Subject *HandlerEventStreamSubject
-	// CurrentCount is the number of instances bound to the event stream. It is
-	// absent when the engine has stopped reporting this metric for the subject.
-	CurrentCount *uint64
+	// State is either the metric's value or a tombstone.
+
+	// Fields of oneof xxx_hidden_State:
+	// Instances is the number of instances bound to the event stream.
+	Instances *CurrentCount
+	// Tombstone is set when the engine has stopped reporting this metric for
+	// the subject.
+	Tombstone *Tombstone
+	// -- end of xxx_hidden_State
 }
 
 func (b0 AggregateInstanceEventStreamBindings_builder) Build() *AggregateInstanceEventStreamBindings {
@@ -237,11 +405,44 @@ func (b0 AggregateInstanceEventStreamBindings_builder) Build() *AggregateInstanc
 	b, x := &b0, m0
 	_, _ = b, x
 	x.xxx_hidden_Subject = b.Subject
-	if b.CurrentCount != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 2)
-		x.xxx_hidden_CurrentCount = *b.CurrentCount
+	if b.Instances != nil {
+		x.xxx_hidden_State = &aggregateInstanceEventStreamBindings_Instances{b.Instances}
+	}
+	if b.Tombstone != nil {
+		x.xxx_hidden_State = &aggregateInstanceEventStreamBindings_Tombstone{b.Tombstone}
 	}
 	return m0
+}
+
+type case_AggregateInstanceEventStreamBindings_State protoreflect.FieldNumber
+
+func (x case_AggregateInstanceEventStreamBindings_State) String() string {
+	md := file_github_com_dogmatiq_protobuf_metricsgrpc_sample_eventstream_proto_msgTypes[1].Descriptor()
+	if x == 0 {
+		return "not set"
+	}
+	return protoimpl.X.MessageFieldStringOf(md, protoreflect.FieldNumber(x))
+}
+
+type isAggregateInstanceEventStreamBindings_State interface {
+	isAggregateInstanceEventStreamBindings_State()
+}
+
+type aggregateInstanceEventStreamBindings_Instances struct {
+	// Instances is the number of instances bound to the event stream.
+	Instances *CurrentCount `protobuf:"bytes,2,opt,name=instances,oneof"`
+}
+
+type aggregateInstanceEventStreamBindings_Tombstone struct {
+	// Tombstone is set when the engine has stopped reporting this metric for
+	// the subject.
+	Tombstone *Tombstone `protobuf:"bytes,3,opt,name=tombstone,oneof"`
+}
+
+func (*aggregateInstanceEventStreamBindings_Instances) isAggregateInstanceEventStreamBindings_State() {
+}
+
+func (*aggregateInstanceEventStreamBindings_Tombstone) isAggregateInstanceEventStreamBindings_State() {
 }
 
 // HandlerEventStreamLag is the number of events on one event stream, of any
@@ -256,13 +457,11 @@ func (b0 AggregateInstanceEventStreamBindings_builder) Build() *AggregateInstanc
 // counts the events that it knows are on the stream, which can be fewer than
 // the stream has.
 type HandlerEventStreamLag struct {
-	state                  protoimpl.MessageState     `protogen:"opaque.v1"`
-	xxx_hidden_Subject     *HandlerEventStreamSubject `protobuf:"bytes,1,opt,name=subject"`
-	xxx_hidden_Gauge       uint64                     `protobuf:"varint,2,opt,name=gauge"`
-	XXX_raceDetectHookData protoimpl.RaceDetectHookData
-	XXX_presence           [1]uint32
-	unknownFields          protoimpl.UnknownFields
-	sizeCache              protoimpl.SizeCache
+	state              protoimpl.MessageState        `protogen:"opaque.v1"`
+	xxx_hidden_Subject *HandlerEventStreamSubject    `protobuf:"bytes,1,opt,name=subject"`
+	xxx_hidden_State   isHandlerEventStreamLag_State `protobuf_oneof:"state"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
 }
 
 func (x *HandlerEventStreamLag) Reset() {
@@ -297,20 +496,42 @@ func (x *HandlerEventStreamLag) GetSubject() *HandlerEventStreamSubject {
 	return nil
 }
 
-func (x *HandlerEventStreamLag) GetGauge() uint64 {
+func (x *HandlerEventStreamLag) GetLag() *Gauge {
 	if x != nil {
-		return x.xxx_hidden_Gauge
+		if x, ok := x.xxx_hidden_State.(*handlerEventStreamLag_Lag); ok {
+			return x.Lag
+		}
 	}
-	return 0
+	return nil
+}
+
+func (x *HandlerEventStreamLag) GetTombstone() *Tombstone {
+	if x != nil {
+		if x, ok := x.xxx_hidden_State.(*handlerEventStreamLag_Tombstone); ok {
+			return x.Tombstone
+		}
+	}
+	return nil
 }
 
 func (x *HandlerEventStreamLag) SetSubject(v *HandlerEventStreamSubject) {
 	x.xxx_hidden_Subject = v
 }
 
-func (x *HandlerEventStreamLag) SetGauge(v uint64) {
-	x.xxx_hidden_Gauge = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 2)
+func (x *HandlerEventStreamLag) SetLag(v *Gauge) {
+	if v == nil {
+		x.xxx_hidden_State = nil
+		return
+	}
+	x.xxx_hidden_State = &handlerEventStreamLag_Lag{v}
+}
+
+func (x *HandlerEventStreamLag) SetTombstone(v *Tombstone) {
+	if v == nil {
+		x.xxx_hidden_State = nil
+		return
+	}
+	x.xxx_hidden_State = &handlerEventStreamLag_Tombstone{v}
 }
 
 func (x *HandlerEventStreamLag) HasSubject() bool {
@@ -320,20 +541,65 @@ func (x *HandlerEventStreamLag) HasSubject() bool {
 	return x.xxx_hidden_Subject != nil
 }
 
-func (x *HandlerEventStreamLag) HasGauge() bool {
+func (x *HandlerEventStreamLag) HasState() bool {
 	if x == nil {
 		return false
 	}
-	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+	return x.xxx_hidden_State != nil
+}
+
+func (x *HandlerEventStreamLag) HasLag() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_State.(*handlerEventStreamLag_Lag)
+	return ok
+}
+
+func (x *HandlerEventStreamLag) HasTombstone() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_State.(*handlerEventStreamLag_Tombstone)
+	return ok
 }
 
 func (x *HandlerEventStreamLag) ClearSubject() {
 	x.xxx_hidden_Subject = nil
 }
 
-func (x *HandlerEventStreamLag) ClearGauge() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
-	x.xxx_hidden_Gauge = 0
+func (x *HandlerEventStreamLag) ClearState() {
+	x.xxx_hidden_State = nil
+}
+
+func (x *HandlerEventStreamLag) ClearLag() {
+	if _, ok := x.xxx_hidden_State.(*handlerEventStreamLag_Lag); ok {
+		x.xxx_hidden_State = nil
+	}
+}
+
+func (x *HandlerEventStreamLag) ClearTombstone() {
+	if _, ok := x.xxx_hidden_State.(*handlerEventStreamLag_Tombstone); ok {
+		x.xxx_hidden_State = nil
+	}
+}
+
+const HandlerEventStreamLag_State_not_set_case case_HandlerEventStreamLag_State = 0
+const HandlerEventStreamLag_Lag_case case_HandlerEventStreamLag_State = 2
+const HandlerEventStreamLag_Tombstone_case case_HandlerEventStreamLag_State = 3
+
+func (x *HandlerEventStreamLag) WhichState() case_HandlerEventStreamLag_State {
+	if x == nil {
+		return HandlerEventStreamLag_State_not_set_case
+	}
+	switch x.xxx_hidden_State.(type) {
+	case *handlerEventStreamLag_Lag:
+		return HandlerEventStreamLag_Lag_case
+	case *handlerEventStreamLag_Tombstone:
+		return HandlerEventStreamLag_Tombstone_case
+	default:
+		return HandlerEventStreamLag_State_not_set_case
+	}
 }
 
 type HandlerEventStreamLag_builder struct {
@@ -341,14 +607,17 @@ type HandlerEventStreamLag_builder struct {
 
 	// Subject identifies the handler and the event stream.
 	Subject *HandlerEventStreamSubject
-	// Gauge is the number of events after the offset that the handler has
+	// State is either the metric's value or a tombstone.
+
+	// Fields of oneof xxx_hidden_State:
+	// Lag is the number of events after the offset that the handler has
 	// reached. It is zero when the handler has handled or skipped every event
-	// that the engine knows is on the stream. It is absent when the engine has
-	// stopped reporting this metric for the subject.
-	//
-	// Several nodes can report the lag of one handler on one stream, so adding
-	// their values counts the same events more than once.
-	Gauge *uint64
+	// that the engine knows is on the stream.
+	Lag *Gauge
+	// Tombstone is set when the engine has stopped reporting this metric for
+	// the subject.
+	Tombstone *Tombstone
+	// -- end of xxx_hidden_State
 }
 
 func (b0 HandlerEventStreamLag_builder) Build() *HandlerEventStreamLag {
@@ -356,12 +625,45 @@ func (b0 HandlerEventStreamLag_builder) Build() *HandlerEventStreamLag {
 	b, x := &b0, m0
 	_, _ = b, x
 	x.xxx_hidden_Subject = b.Subject
-	if b.Gauge != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 2)
-		x.xxx_hidden_Gauge = *b.Gauge
+	if b.Lag != nil {
+		x.xxx_hidden_State = &handlerEventStreamLag_Lag{b.Lag}
+	}
+	if b.Tombstone != nil {
+		x.xxx_hidden_State = &handlerEventStreamLag_Tombstone{b.Tombstone}
 	}
 	return m0
 }
+
+type case_HandlerEventStreamLag_State protoreflect.FieldNumber
+
+func (x case_HandlerEventStreamLag_State) String() string {
+	md := file_github_com_dogmatiq_protobuf_metricsgrpc_sample_eventstream_proto_msgTypes[2].Descriptor()
+	if x == 0 {
+		return "not set"
+	}
+	return protoimpl.X.MessageFieldStringOf(md, protoreflect.FieldNumber(x))
+}
+
+type isHandlerEventStreamLag_State interface {
+	isHandlerEventStreamLag_State()
+}
+
+type handlerEventStreamLag_Lag struct {
+	// Lag is the number of events after the offset that the handler has
+	// reached. It is zero when the handler has handled or skipped every event
+	// that the engine knows is on the stream.
+	Lag *Gauge `protobuf:"bytes,2,opt,name=lag,oneof"`
+}
+
+type handlerEventStreamLag_Tombstone struct {
+	// Tombstone is set when the engine has stopped reporting this metric for
+	// the subject.
+	Tombstone *Tombstone `protobuf:"bytes,3,opt,name=tombstone,oneof"`
+}
+
+func (*handlerEventStreamLag_Lag) isHandlerEventStreamLag_State() {}
+
+func (*handlerEventStreamLag_Tombstone) isHandlerEventStreamLag_State() {}
 
 // HandlerEventStreamStaleness is the creation time of the oldest event on one
 // event stream that one handler has neither handled nor skipped. The time that
@@ -377,11 +679,11 @@ func (b0 HandlerEventStreamLag_builder) Build() *HandlerEventStreamLag {
 //
 // The stream may be one of another engine's event streams, and the engine may
 // not have received the event yet. An engine that does not know the creation
-// time sends a tombstone.
+// time sends a tombstone state.
 type HandlerEventStreamStaleness struct {
 	state              protoimpl.MessageState              `protogen:"opaque.v1"`
 	xxx_hidden_Subject *HandlerEventStreamSubject          `protobuf:"bytes,1,opt,name=subject"`
-	xxx_hidden_Value   isHandlerEventStreamStaleness_Value `protobuf_oneof:"value"`
+	xxx_hidden_State   isHandlerEventStreamStaleness_State `protobuf_oneof:"state"`
 	unknownFields      protoimpl.UnknownFields
 	sizeCache          protoimpl.SizeCache
 }
@@ -420,7 +722,7 @@ func (x *HandlerEventStreamStaleness) GetSubject() *HandlerEventStreamSubject {
 
 func (x *HandlerEventStreamStaleness) GetCreatedAt() *timestamppb.Timestamp {
 	if x != nil {
-		if x, ok := x.xxx_hidden_Value.(*handlerEventStreamStaleness_CreatedAt); ok {
+		if x, ok := x.xxx_hidden_State.(*handlerEventStreamStaleness_CreatedAt); ok {
 			return x.CreatedAt
 		}
 	}
@@ -429,8 +731,17 @@ func (x *HandlerEventStreamStaleness) GetCreatedAt() *timestamppb.Timestamp {
 
 func (x *HandlerEventStreamStaleness) GetCaughtUp() *emptypb.Empty {
 	if x != nil {
-		if x, ok := x.xxx_hidden_Value.(*handlerEventStreamStaleness_CaughtUp); ok {
+		if x, ok := x.xxx_hidden_State.(*handlerEventStreamStaleness_CaughtUp); ok {
 			return x.CaughtUp
+		}
+	}
+	return nil
+}
+
+func (x *HandlerEventStreamStaleness) GetTombstone() *Tombstone {
+	if x != nil {
+		if x, ok := x.xxx_hidden_State.(*handlerEventStreamStaleness_Tombstone); ok {
+			return x.Tombstone
 		}
 	}
 	return nil
@@ -442,18 +753,26 @@ func (x *HandlerEventStreamStaleness) SetSubject(v *HandlerEventStreamSubject) {
 
 func (x *HandlerEventStreamStaleness) SetCreatedAt(v *timestamppb.Timestamp) {
 	if v == nil {
-		x.xxx_hidden_Value = nil
+		x.xxx_hidden_State = nil
 		return
 	}
-	x.xxx_hidden_Value = &handlerEventStreamStaleness_CreatedAt{v}
+	x.xxx_hidden_State = &handlerEventStreamStaleness_CreatedAt{v}
 }
 
 func (x *HandlerEventStreamStaleness) SetCaughtUp(v *emptypb.Empty) {
 	if v == nil {
-		x.xxx_hidden_Value = nil
+		x.xxx_hidden_State = nil
 		return
 	}
-	x.xxx_hidden_Value = &handlerEventStreamStaleness_CaughtUp{v}
+	x.xxx_hidden_State = &handlerEventStreamStaleness_CaughtUp{v}
+}
+
+func (x *HandlerEventStreamStaleness) SetTombstone(v *Tombstone) {
+	if v == nil {
+		x.xxx_hidden_State = nil
+		return
+	}
+	x.xxx_hidden_State = &handlerEventStreamStaleness_Tombstone{v}
 }
 
 func (x *HandlerEventStreamStaleness) HasSubject() bool {
@@ -463,18 +782,18 @@ func (x *HandlerEventStreamStaleness) HasSubject() bool {
 	return x.xxx_hidden_Subject != nil
 }
 
-func (x *HandlerEventStreamStaleness) HasValue() bool {
+func (x *HandlerEventStreamStaleness) HasState() bool {
 	if x == nil {
 		return false
 	}
-	return x.xxx_hidden_Value != nil
+	return x.xxx_hidden_State != nil
 }
 
 func (x *HandlerEventStreamStaleness) HasCreatedAt() bool {
 	if x == nil {
 		return false
 	}
-	_, ok := x.xxx_hidden_Value.(*handlerEventStreamStaleness_CreatedAt)
+	_, ok := x.xxx_hidden_State.(*handlerEventStreamStaleness_CreatedAt)
 	return ok
 }
 
@@ -482,7 +801,15 @@ func (x *HandlerEventStreamStaleness) HasCaughtUp() bool {
 	if x == nil {
 		return false
 	}
-	_, ok := x.xxx_hidden_Value.(*handlerEventStreamStaleness_CaughtUp)
+	_, ok := x.xxx_hidden_State.(*handlerEventStreamStaleness_CaughtUp)
+	return ok
+}
+
+func (x *HandlerEventStreamStaleness) HasTombstone() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_State.(*handlerEventStreamStaleness_Tombstone)
 	return ok
 }
 
@@ -490,37 +817,46 @@ func (x *HandlerEventStreamStaleness) ClearSubject() {
 	x.xxx_hidden_Subject = nil
 }
 
-func (x *HandlerEventStreamStaleness) ClearValue() {
-	x.xxx_hidden_Value = nil
+func (x *HandlerEventStreamStaleness) ClearState() {
+	x.xxx_hidden_State = nil
 }
 
 func (x *HandlerEventStreamStaleness) ClearCreatedAt() {
-	if _, ok := x.xxx_hidden_Value.(*handlerEventStreamStaleness_CreatedAt); ok {
-		x.xxx_hidden_Value = nil
+	if _, ok := x.xxx_hidden_State.(*handlerEventStreamStaleness_CreatedAt); ok {
+		x.xxx_hidden_State = nil
 	}
 }
 
 func (x *HandlerEventStreamStaleness) ClearCaughtUp() {
-	if _, ok := x.xxx_hidden_Value.(*handlerEventStreamStaleness_CaughtUp); ok {
-		x.xxx_hidden_Value = nil
+	if _, ok := x.xxx_hidden_State.(*handlerEventStreamStaleness_CaughtUp); ok {
+		x.xxx_hidden_State = nil
 	}
 }
 
-const HandlerEventStreamStaleness_Value_not_set_case case_HandlerEventStreamStaleness_Value = 0
-const HandlerEventStreamStaleness_CreatedAt_case case_HandlerEventStreamStaleness_Value = 2
-const HandlerEventStreamStaleness_CaughtUp_case case_HandlerEventStreamStaleness_Value = 3
-
-func (x *HandlerEventStreamStaleness) WhichValue() case_HandlerEventStreamStaleness_Value {
-	if x == nil {
-		return HandlerEventStreamStaleness_Value_not_set_case
+func (x *HandlerEventStreamStaleness) ClearTombstone() {
+	if _, ok := x.xxx_hidden_State.(*handlerEventStreamStaleness_Tombstone); ok {
+		x.xxx_hidden_State = nil
 	}
-	switch x.xxx_hidden_Value.(type) {
+}
+
+const HandlerEventStreamStaleness_State_not_set_case case_HandlerEventStreamStaleness_State = 0
+const HandlerEventStreamStaleness_CreatedAt_case case_HandlerEventStreamStaleness_State = 2
+const HandlerEventStreamStaleness_CaughtUp_case case_HandlerEventStreamStaleness_State = 3
+const HandlerEventStreamStaleness_Tombstone_case case_HandlerEventStreamStaleness_State = 4
+
+func (x *HandlerEventStreamStaleness) WhichState() case_HandlerEventStreamStaleness_State {
+	if x == nil {
+		return HandlerEventStreamStaleness_State_not_set_case
+	}
+	switch x.xxx_hidden_State.(type) {
 	case *handlerEventStreamStaleness_CreatedAt:
 		return HandlerEventStreamStaleness_CreatedAt_case
 	case *handlerEventStreamStaleness_CaughtUp:
 		return HandlerEventStreamStaleness_CaughtUp_case
+	case *handlerEventStreamStaleness_Tombstone:
+		return HandlerEventStreamStaleness_Tombstone_case
 	default:
-		return HandlerEventStreamStaleness_Value_not_set_case
+		return HandlerEventStreamStaleness_State_not_set_case
 	}
 }
 
@@ -529,11 +865,10 @@ type HandlerEventStreamStaleness_builder struct {
 
 	// Subject identifies the handler and the event stream.
 	Subject *HandlerEventStreamSubject
-	// Value has one case for a handler that is behind, and one for a handler that
-	// has caught up. Neither case is set when the engine has stopped reporting
-	// this metric for the subject.
+	// State is created_at while the handler is behind, caught_up when it has
+	// caught up, or a tombstone.
 
-	// Fields of oneof xxx_hidden_Value:
+	// Fields of oneof xxx_hidden_State:
 	// CreatedAt is the creation time of the oldest event on the stream that the
 	// handler has neither handled nor skipped, as the created_at of the event's
 	// envelope gives it.
@@ -541,7 +876,10 @@ type HandlerEventStreamStaleness_builder struct {
 	// CaughtUp is set when the handler has handled or skipped every event that
 	// the engine knows is on the stream.
 	CaughtUp *emptypb.Empty
-	// -- end of xxx_hidden_Value
+	// Tombstone is set when the engine has stopped reporting this metric for
+	// the subject.
+	Tombstone *Tombstone
+	// -- end of xxx_hidden_State
 }
 
 func (b0 HandlerEventStreamStaleness_builder) Build() *HandlerEventStreamStaleness {
@@ -550,17 +888,20 @@ func (b0 HandlerEventStreamStaleness_builder) Build() *HandlerEventStreamStalene
 	_, _ = b, x
 	x.xxx_hidden_Subject = b.Subject
 	if b.CreatedAt != nil {
-		x.xxx_hidden_Value = &handlerEventStreamStaleness_CreatedAt{b.CreatedAt}
+		x.xxx_hidden_State = &handlerEventStreamStaleness_CreatedAt{b.CreatedAt}
 	}
 	if b.CaughtUp != nil {
-		x.xxx_hidden_Value = &handlerEventStreamStaleness_CaughtUp{b.CaughtUp}
+		x.xxx_hidden_State = &handlerEventStreamStaleness_CaughtUp{b.CaughtUp}
+	}
+	if b.Tombstone != nil {
+		x.xxx_hidden_State = &handlerEventStreamStaleness_Tombstone{b.Tombstone}
 	}
 	return m0
 }
 
-type case_HandlerEventStreamStaleness_Value protoreflect.FieldNumber
+type case_HandlerEventStreamStaleness_State protoreflect.FieldNumber
 
-func (x case_HandlerEventStreamStaleness_Value) String() string {
+func (x case_HandlerEventStreamStaleness_State) String() string {
 	md := file_github_com_dogmatiq_protobuf_metricsgrpc_sample_eventstream_proto_msgTypes[3].Descriptor()
 	if x == 0 {
 		return "not set"
@@ -568,8 +909,8 @@ func (x case_HandlerEventStreamStaleness_Value) String() string {
 	return protoimpl.X.MessageFieldStringOf(md, protoreflect.FieldNumber(x))
 }
 
-type isHandlerEventStreamStaleness_Value interface {
-	isHandlerEventStreamStaleness_Value()
+type isHandlerEventStreamStaleness_State interface {
+	isHandlerEventStreamStaleness_State()
 }
 
 type handlerEventStreamStaleness_CreatedAt struct {
@@ -585,30 +926,45 @@ type handlerEventStreamStaleness_CaughtUp struct {
 	CaughtUp *emptypb.Empty `protobuf:"bytes,3,opt,name=caught_up,json=caughtUp,oneof"`
 }
 
-func (*handlerEventStreamStaleness_CreatedAt) isHandlerEventStreamStaleness_Value() {}
+type handlerEventStreamStaleness_Tombstone struct {
+	// Tombstone is set when the engine has stopped reporting this metric for
+	// the subject.
+	Tombstone *Tombstone `protobuf:"bytes,4,opt,name=tombstone,oneof"`
+}
 
-func (*handlerEventStreamStaleness_CaughtUp) isHandlerEventStreamStaleness_Value() {}
+func (*handlerEventStreamStaleness_CreatedAt) isHandlerEventStreamStaleness_State() {}
+
+func (*handlerEventStreamStaleness_CaughtUp) isHandlerEventStreamStaleness_State() {}
+
+func (*handlerEventStreamStaleness_Tombstone) isHandlerEventStreamStaleness_State() {}
 
 var File_github_com_dogmatiq_protobuf_metricsgrpc_sample_eventstream_proto protoreflect.FileDescriptor
 
 const file_github_com_dogmatiq_protobuf_metricsgrpc_sample_eventstream_proto_rawDesc = "" +
 	"\n" +
-	"Agithub.com/dogmatiq/protobuf/metricsgrpc/sample_eventstream.proto\x12\x16dogma.metrics.v1alpha1\x1a\x1bgoogle/protobuf/empty.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a6github.com/dogmatiq/protobuf/metricsgrpc/subject.proto\"~\n" +
+	"Agithub.com/dogmatiq/protobuf/metricsgrpc/sample_eventstream.proto\x12\x16dogma.metrics.v1alpha1\x1a\x1bgoogle/protobuf/empty.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a6github.com/dogmatiq/protobuf/metricsgrpc/subject.proto\x1a8github.com/dogmatiq/protobuf/metricsgrpc/tombstone.proto\x1a4github.com/dogmatiq/protobuf/metricsgrpc/value.proto\"\xe2\x01\n" +
 	"\x11EventStreamLength\x12D\n" +
-	"\asubject\x18\x01 \x01(\v2*.dogma.metrics.v1alpha1.EventStreamSubjectR\asubject\x12#\n" +
-	"\twatermark\x18\x02 \x01(\x04B\x05\xaa\x01\x02\b\x01R\twatermark\"\x9f\x01\n" +
+	"\asubject\x18\x01 \x01(\v2*.dogma.metrics.v1alpha1.EventStreamSubjectR\asubject\x12;\n" +
+	"\x06length\x18\x02 \x01(\v2!.dogma.metrics.v1alpha1.WatermarkH\x00R\x06length\x12A\n" +
+	"\ttombstone\x18\x03 \x01(\v2!.dogma.metrics.v1alpha1.TombstoneH\x00R\ttombstoneB\a\n" +
+	"\x05state\"\x85\x02\n" +
 	"$AggregateInstanceEventStreamBindings\x12K\n" +
-	"\asubject\x18\x01 \x01(\v21.dogma.metrics.v1alpha1.HandlerEventStreamSubjectR\asubject\x12*\n" +
-	"\rcurrent_count\x18\x02 \x01(\x04B\x05\xaa\x01\x02\b\x01R\fcurrentCount\"\x81\x01\n" +
+	"\asubject\x18\x01 \x01(\v21.dogma.metrics.v1alpha1.HandlerEventStreamSubjectR\asubject\x12D\n" +
+	"\tinstances\x18\x02 \x01(\v2$.dogma.metrics.v1alpha1.CurrentCountH\x00R\tinstances\x12A\n" +
+	"\ttombstone\x18\x03 \x01(\v2!.dogma.metrics.v1alpha1.TombstoneH\x00R\ttombstoneB\a\n" +
+	"\x05state\"\xe3\x01\n" +
 	"\x15HandlerEventStreamLag\x12K\n" +
-	"\asubject\x18\x01 \x01(\v21.dogma.metrics.v1alpha1.HandlerEventStreamSubjectR\asubject\x12\x1b\n" +
-	"\x05gauge\x18\x02 \x01(\x04B\x05\xaa\x01\x02\b\x01R\x05gauge\"\xe7\x01\n" +
+	"\asubject\x18\x01 \x01(\v21.dogma.metrics.v1alpha1.HandlerEventStreamSubjectR\asubject\x121\n" +
+	"\x03lag\x18\x02 \x01(\v2\x1d.dogma.metrics.v1alpha1.GaugeH\x00R\x03lag\x12A\n" +
+	"\ttombstone\x18\x03 \x01(\v2!.dogma.metrics.v1alpha1.TombstoneH\x00R\ttombstoneB\a\n" +
+	"\x05state\"\xaa\x02\n" +
 	"\x1bHandlerEventStreamStaleness\x12K\n" +
 	"\asubject\x18\x01 \x01(\v21.dogma.metrics.v1alpha1.HandlerEventStreamSubjectR\asubject\x12;\n" +
 	"\n" +
 	"created_at\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampH\x00R\tcreatedAt\x125\n" +
-	"\tcaught_up\x18\x03 \x01(\v2\x16.google.protobuf.EmptyH\x00R\bcaughtUpB\a\n" +
-	"\x05valueB*Z(github.com/dogmatiq/protobuf/metricsgrpcb\beditionsp\xe9\a"
+	"\tcaught_up\x18\x03 \x01(\v2\x16.google.protobuf.EmptyH\x00R\bcaughtUp\x12A\n" +
+	"\ttombstone\x18\x04 \x01(\v2!.dogma.metrics.v1alpha1.TombstoneH\x00R\ttombstoneB\a\n" +
+	"\x05stateB*Z(github.com/dogmatiq/protobuf/metricsgrpcb\beditionsp\xe9\a"
 
 var file_github_com_dogmatiq_protobuf_metricsgrpc_sample_eventstream_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
 var file_github_com_dogmatiq_protobuf_metricsgrpc_sample_eventstream_proto_goTypes = []any{
@@ -617,22 +973,33 @@ var file_github_com_dogmatiq_protobuf_metricsgrpc_sample_eventstream_proto_goTyp
 	(*HandlerEventStreamLag)(nil),                // 2: dogma.metrics.v1alpha1.HandlerEventStreamLag
 	(*HandlerEventStreamStaleness)(nil),          // 3: dogma.metrics.v1alpha1.HandlerEventStreamStaleness
 	(*EventStreamSubject)(nil),                   // 4: dogma.metrics.v1alpha1.EventStreamSubject
-	(*HandlerEventStreamSubject)(nil),            // 5: dogma.metrics.v1alpha1.HandlerEventStreamSubject
-	(*timestamppb.Timestamp)(nil),                // 6: google.protobuf.Timestamp
-	(*emptypb.Empty)(nil),                        // 7: google.protobuf.Empty
+	(*Watermark)(nil),                            // 5: dogma.metrics.v1alpha1.Watermark
+	(*Tombstone)(nil),                            // 6: dogma.metrics.v1alpha1.Tombstone
+	(*HandlerEventStreamSubject)(nil),            // 7: dogma.metrics.v1alpha1.HandlerEventStreamSubject
+	(*CurrentCount)(nil),                         // 8: dogma.metrics.v1alpha1.CurrentCount
+	(*Gauge)(nil),                                // 9: dogma.metrics.v1alpha1.Gauge
+	(*timestamppb.Timestamp)(nil),                // 10: google.protobuf.Timestamp
+	(*emptypb.Empty)(nil),                        // 11: google.protobuf.Empty
 }
 var file_github_com_dogmatiq_protobuf_metricsgrpc_sample_eventstream_proto_depIdxs = []int32{
-	4, // 0: dogma.metrics.v1alpha1.EventStreamLength.subject:type_name -> dogma.metrics.v1alpha1.EventStreamSubject
-	5, // 1: dogma.metrics.v1alpha1.AggregateInstanceEventStreamBindings.subject:type_name -> dogma.metrics.v1alpha1.HandlerEventStreamSubject
-	5, // 2: dogma.metrics.v1alpha1.HandlerEventStreamLag.subject:type_name -> dogma.metrics.v1alpha1.HandlerEventStreamSubject
-	5, // 3: dogma.metrics.v1alpha1.HandlerEventStreamStaleness.subject:type_name -> dogma.metrics.v1alpha1.HandlerEventStreamSubject
-	6, // 4: dogma.metrics.v1alpha1.HandlerEventStreamStaleness.created_at:type_name -> google.protobuf.Timestamp
-	7, // 5: dogma.metrics.v1alpha1.HandlerEventStreamStaleness.caught_up:type_name -> google.protobuf.Empty
-	6, // [6:6] is the sub-list for method output_type
-	6, // [6:6] is the sub-list for method input_type
-	6, // [6:6] is the sub-list for extension type_name
-	6, // [6:6] is the sub-list for extension extendee
-	0, // [0:6] is the sub-list for field type_name
+	4,  // 0: dogma.metrics.v1alpha1.EventStreamLength.subject:type_name -> dogma.metrics.v1alpha1.EventStreamSubject
+	5,  // 1: dogma.metrics.v1alpha1.EventStreamLength.length:type_name -> dogma.metrics.v1alpha1.Watermark
+	6,  // 2: dogma.metrics.v1alpha1.EventStreamLength.tombstone:type_name -> dogma.metrics.v1alpha1.Tombstone
+	7,  // 3: dogma.metrics.v1alpha1.AggregateInstanceEventStreamBindings.subject:type_name -> dogma.metrics.v1alpha1.HandlerEventStreamSubject
+	8,  // 4: dogma.metrics.v1alpha1.AggregateInstanceEventStreamBindings.instances:type_name -> dogma.metrics.v1alpha1.CurrentCount
+	6,  // 5: dogma.metrics.v1alpha1.AggregateInstanceEventStreamBindings.tombstone:type_name -> dogma.metrics.v1alpha1.Tombstone
+	7,  // 6: dogma.metrics.v1alpha1.HandlerEventStreamLag.subject:type_name -> dogma.metrics.v1alpha1.HandlerEventStreamSubject
+	9,  // 7: dogma.metrics.v1alpha1.HandlerEventStreamLag.lag:type_name -> dogma.metrics.v1alpha1.Gauge
+	6,  // 8: dogma.metrics.v1alpha1.HandlerEventStreamLag.tombstone:type_name -> dogma.metrics.v1alpha1.Tombstone
+	7,  // 9: dogma.metrics.v1alpha1.HandlerEventStreamStaleness.subject:type_name -> dogma.metrics.v1alpha1.HandlerEventStreamSubject
+	10, // 10: dogma.metrics.v1alpha1.HandlerEventStreamStaleness.created_at:type_name -> google.protobuf.Timestamp
+	11, // 11: dogma.metrics.v1alpha1.HandlerEventStreamStaleness.caught_up:type_name -> google.protobuf.Empty
+	6,  // 12: dogma.metrics.v1alpha1.HandlerEventStreamStaleness.tombstone:type_name -> dogma.metrics.v1alpha1.Tombstone
+	13, // [13:13] is the sub-list for method output_type
+	13, // [13:13] is the sub-list for method input_type
+	13, // [13:13] is the sub-list for extension type_name
+	13, // [13:13] is the sub-list for extension extendee
+	0,  // [0:13] is the sub-list for field type_name
 }
 
 func init() { file_github_com_dogmatiq_protobuf_metricsgrpc_sample_eventstream_proto_init() }
@@ -641,9 +1008,24 @@ func file_github_com_dogmatiq_protobuf_metricsgrpc_sample_eventstream_proto_init
 		return
 	}
 	file_github_com_dogmatiq_protobuf_metricsgrpc_subject_proto_init()
+	file_github_com_dogmatiq_protobuf_metricsgrpc_tombstone_proto_init()
+	file_github_com_dogmatiq_protobuf_metricsgrpc_value_proto_init()
+	file_github_com_dogmatiq_protobuf_metricsgrpc_sample_eventstream_proto_msgTypes[0].OneofWrappers = []any{
+		(*eventStreamLength_Length)(nil),
+		(*eventStreamLength_Tombstone)(nil),
+	}
+	file_github_com_dogmatiq_protobuf_metricsgrpc_sample_eventstream_proto_msgTypes[1].OneofWrappers = []any{
+		(*aggregateInstanceEventStreamBindings_Instances)(nil),
+		(*aggregateInstanceEventStreamBindings_Tombstone)(nil),
+	}
+	file_github_com_dogmatiq_protobuf_metricsgrpc_sample_eventstream_proto_msgTypes[2].OneofWrappers = []any{
+		(*handlerEventStreamLag_Lag)(nil),
+		(*handlerEventStreamLag_Tombstone)(nil),
+	}
 	file_github_com_dogmatiq_protobuf_metricsgrpc_sample_eventstream_proto_msgTypes[3].OneofWrappers = []any{
 		(*handlerEventStreamStaleness_CreatedAt)(nil),
 		(*handlerEventStreamStaleness_CaughtUp)(nil),
+		(*handlerEventStreamStaleness_Tombstone)(nil),
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{

@@ -12,7 +12,73 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file github.com/dogmatiq/protobuf/metricsgrpc/subject.proto.
  */
 export const file_github_com_dogmatiq_protobuf_metricsgrpc_subject: GenFile = /*@__PURE__*/
-  fileDesc("CjZnaXRodWIuY29tL2RvZ21hdGlxL3Byb3RvYnVmL21ldHJpY3NncnBjL3N1YmplY3QucHJvdG8SFmRvZ21hLm1ldHJpY3MudjFhbHBoYTEiOQoMUXVldWVTdWJqZWN0EikKCHF1ZXVlX2lkGAEgASgLMhcuZG9nbWEucHJvdG9idWYudjEuVVVJRCI+Cg5IYW5kbGVyU3ViamVjdBIsCgtoYW5kbGVyX2tleRgBIAEoCzIXLmRvZ21hLnByb3RvYnVmLnYxLlVVSUQiRgoSRXZlbnRTdHJlYW1TdWJqZWN0EjAKD2V2ZW50X3N0cmVhbV9pZBgBIAEoCzIXLmRvZ21hLnByb3RvYnVmLnYxLlVVSUQiewoZSGFuZGxlckV2ZW50U3RyZWFtU3ViamVjdBIsCgtoYW5kbGVyX2tleRgBIAEoCzIXLmRvZ21hLnByb3RvYnVmLnYxLlVVSUQSMAoPZXZlbnRfc3RyZWFtX2lkGAIgASgLMhcuZG9nbWEucHJvdG9idWYudjEuVVVJRCJuChNIYW5kbGVyUXVldWVTdWJqZWN0EiwKC2hhbmRsZXJfa2V5GAEgASgLMhcuZG9nbWEucHJvdG9idWYudjEuVVVJRBIpCghxdWV1ZV9pZBgCIAEoCzIXLmRvZ21hLnByb3RvYnVmLnYxLlVVSUQiewoZSGFuZGxlck1lc3NhZ2VUeXBlU3ViamVjdBIsCgtoYW5kbGVyX2tleRgBIAEoCzIXLmRvZ21hLnByb3RvYnVmLnYxLlVVSUQSMAoPbWVzc2FnZV90eXBlX2lkGAIgASgLMhcuZG9nbWEucHJvdG9idWYudjEuVVVJRCJ2ChdRdWV1ZU1lc3NhZ2VUeXBlU3ViamVjdBIpCghxdWV1ZV9pZBgBIAEoCzIXLmRvZ21hLnByb3RvYnVmLnYxLlVVSUQSMAoPbWVzc2FnZV90eXBlX2lkGAIgASgLMhcuZG9nbWEucHJvdG9idWYudjEuVVVJREIqWihnaXRodWIuY29tL2RvZ21hdGlxL3Byb3RvYnVmL21ldHJpY3NncnBjYghlZGl0aW9uc3DpBw", [file_github_com_dogmatiq_protobuf_uuidpb_uuid]);
+  fileDesc("CjZnaXRodWIuY29tL2RvZ21hdGlxL3Byb3RvYnVmL21ldHJpY3NncnBjL3N1YmplY3QucHJvdG8SFmRvZ21hLm1ldHJpY3MudjFhbHBoYTEiggQKB1N1YmplY3QSQgoMZXZlbnRfc3RyZWFtGAEgASgLMiouZG9nbWEubWV0cmljcy52MWFscGhhMS5FdmVudFN0cmVhbVN1YmplY3RIABI5CgdoYW5kbGVyGAIgASgLMiYuZG9nbWEubWV0cmljcy52MWFscGhhMS5IYW5kbGVyU3ViamVjdEgAElEKFGhhbmRsZXJfZXZlbnRfc3RyZWFtGAMgASgLMjEuZG9nbWEubWV0cmljcy52MWFscGhhMS5IYW5kbGVyRXZlbnRTdHJlYW1TdWJqZWN0SAASUQoUaGFuZGxlcl9tZXNzYWdlX3R5cGUYBCABKAsyMS5kb2dtYS5tZXRyaWNzLnYxYWxwaGExLkhhbmRsZXJNZXNzYWdlVHlwZVN1YmplY3RIABJECg1oYW5kbGVyX3F1ZXVlGAUgASgLMisuZG9nbWEubWV0cmljcy52MWFscGhhMS5IYW5kbGVyUXVldWVTdWJqZWN0SAASNQoFcXVldWUYBiABKAsyJC5kb2dtYS5tZXRyaWNzLnYxYWxwaGExLlF1ZXVlU3ViamVjdEgAEk0KEnF1ZXVlX21lc3NhZ2VfdHlwZRgHIAEoCzIvLmRvZ21hLm1ldHJpY3MudjFhbHBoYTEuUXVldWVNZXNzYWdlVHlwZVN1YmplY3RIAEIGCgRraW5kIjkKDFF1ZXVlU3ViamVjdBIpCghxdWV1ZV9pZBgBIAEoCzIXLmRvZ21hLnByb3RvYnVmLnYxLlVVSUQiPgoOSGFuZGxlclN1YmplY3QSLAoLaGFuZGxlcl9rZXkYASABKAsyFy5kb2dtYS5wcm90b2J1Zi52MS5VVUlEIkYKEkV2ZW50U3RyZWFtU3ViamVjdBIwCg9ldmVudF9zdHJlYW1faWQYASABKAsyFy5kb2dtYS5wcm90b2J1Zi52MS5VVUlEInsKGUhhbmRsZXJFdmVudFN0cmVhbVN1YmplY3QSLAoLaGFuZGxlcl9rZXkYASABKAsyFy5kb2dtYS5wcm90b2J1Zi52MS5VVUlEEjAKD2V2ZW50X3N0cmVhbV9pZBgCIAEoCzIXLmRvZ21hLnByb3RvYnVmLnYxLlVVSUQibgoTSGFuZGxlclF1ZXVlU3ViamVjdBIsCgtoYW5kbGVyX2tleRgBIAEoCzIXLmRvZ21hLnByb3RvYnVmLnYxLlVVSUQSKQoIcXVldWVfaWQYAiABKAsyFy5kb2dtYS5wcm90b2J1Zi52MS5VVUlEInsKGUhhbmRsZXJNZXNzYWdlVHlwZVN1YmplY3QSLAoLaGFuZGxlcl9rZXkYASABKAsyFy5kb2dtYS5wcm90b2J1Zi52MS5VVUlEEjAKD21lc3NhZ2VfdHlwZV9pZBgCIAEoCzIXLmRvZ21hLnByb3RvYnVmLnYxLlVVSUQidgoXUXVldWVNZXNzYWdlVHlwZVN1YmplY3QSKQoIcXVldWVfaWQYASABKAsyFy5kb2dtYS5wcm90b2J1Zi52MS5VVUlEEjAKD21lc3NhZ2VfdHlwZV9pZBgCIAEoCzIXLmRvZ21hLnByb3RvYnVmLnYxLlVVSURCKlooZ2l0aHViLmNvbS9kb2dtYXRpcS9wcm90b2J1Zi9tZXRyaWNzZ3JwY2IIZWRpdGlvbnNw6Qc", [file_github_com_dogmatiq_protobuf_uuidpb_uuid]);
+
+/**
+ * Subject is what a metric describes, such as one queue or one handler.
+ *
+ * It holds any one of the subject messages. Each metric's message has a subject
+ * field of one of those types.
+ *
+ * @generated from message dogma.metrics.v1alpha1.Subject
+ */
+export type Subject = Message<"dogma.metrics.v1alpha1.Subject"> & {
+  /**
+   * Kind is one of the subject messages.
+   *
+   * @generated from oneof dogma.metrics.v1alpha1.Subject.kind
+   */
+  kind: {
+    /**
+     * @generated from field: dogma.metrics.v1alpha1.EventStreamSubject event_stream = 1;
+     */
+    value: EventStreamSubject;
+    case: "eventStream";
+  } | {
+    /**
+     * @generated from field: dogma.metrics.v1alpha1.HandlerSubject handler = 2;
+     */
+    value: HandlerSubject;
+    case: "handler";
+  } | {
+    /**
+     * @generated from field: dogma.metrics.v1alpha1.HandlerEventStreamSubject handler_event_stream = 3;
+     */
+    value: HandlerEventStreamSubject;
+    case: "handlerEventStream";
+  } | {
+    /**
+     * @generated from field: dogma.metrics.v1alpha1.HandlerMessageTypeSubject handler_message_type = 4;
+     */
+    value: HandlerMessageTypeSubject;
+    case: "handlerMessageType";
+  } | {
+    /**
+     * @generated from field: dogma.metrics.v1alpha1.HandlerQueueSubject handler_queue = 5;
+     */
+    value: HandlerQueueSubject;
+    case: "handlerQueue";
+  } | {
+    /**
+     * @generated from field: dogma.metrics.v1alpha1.QueueSubject queue = 6;
+     */
+    value: QueueSubject;
+    case: "queue";
+  } | {
+    /**
+     * @generated from field: dogma.metrics.v1alpha1.QueueMessageTypeSubject queue_message_type = 7;
+     */
+    value: QueueMessageTypeSubject;
+    case: "queueMessageType";
+  } | { case: undefined; value?: undefined };
+};
+
+/**
+ * Describes the message dogma.metrics.v1alpha1.Subject.
+ * Use `create(SubjectSchema)` to create a new message.
+ */
+export const SubjectSchema: GenMessage<Subject> = /*@__PURE__*/
+  messageDesc(file_github_com_dogmatiq_protobuf_metricsgrpc_subject, 0);
 
 /**
  * QueueSubject identifies one queue as the subject of a metric.
@@ -33,7 +99,7 @@ export type QueueSubject = Message<"dogma.metrics.v1alpha1.QueueSubject"> & {
  * Use `create(QueueSubjectSchema)` to create a new message.
  */
 export const QueueSubjectSchema: GenMessage<QueueSubject> = /*@__PURE__*/
-  messageDesc(file_github_com_dogmatiq_protobuf_metricsgrpc_subject, 0);
+  messageDesc(file_github_com_dogmatiq_protobuf_metricsgrpc_subject, 1);
 
 /**
  * HandlerSubject identifies one handler as the subject of a metric.
@@ -55,7 +121,7 @@ export type HandlerSubject = Message<"dogma.metrics.v1alpha1.HandlerSubject"> & 
  * Use `create(HandlerSubjectSchema)` to create a new message.
  */
 export const HandlerSubjectSchema: GenMessage<HandlerSubject> = /*@__PURE__*/
-  messageDesc(file_github_com_dogmatiq_protobuf_metricsgrpc_subject, 1);
+  messageDesc(file_github_com_dogmatiq_protobuf_metricsgrpc_subject, 2);
 
 /**
  * EventStreamSubject identifies one event stream as the subject of a metric.
@@ -76,7 +142,7 @@ export type EventStreamSubject = Message<"dogma.metrics.v1alpha1.EventStreamSubj
  * Use `create(EventStreamSubjectSchema)` to create a new message.
  */
 export const EventStreamSubjectSchema: GenMessage<EventStreamSubject> = /*@__PURE__*/
-  messageDesc(file_github_com_dogmatiq_protobuf_metricsgrpc_subject, 2);
+  messageDesc(file_github_com_dogmatiq_protobuf_metricsgrpc_subject, 3);
 
 /**
  * HandlerEventStreamSubject identifies one handler and one event stream as the
@@ -106,7 +172,7 @@ export type HandlerEventStreamSubject = Message<"dogma.metrics.v1alpha1.HandlerE
  * Use `create(HandlerEventStreamSubjectSchema)` to create a new message.
  */
 export const HandlerEventStreamSubjectSchema: GenMessage<HandlerEventStreamSubject> = /*@__PURE__*/
-  messageDesc(file_github_com_dogmatiq_protobuf_metricsgrpc_subject, 3);
+  messageDesc(file_github_com_dogmatiq_protobuf_metricsgrpc_subject, 4);
 
 /**
  * HandlerQueueSubject identifies one handler and one queue as the subject of a
@@ -137,7 +203,7 @@ export type HandlerQueueSubject = Message<"dogma.metrics.v1alpha1.HandlerQueueSu
  * Use `create(HandlerQueueSubjectSchema)` to create a new message.
  */
 export const HandlerQueueSubjectSchema: GenMessage<HandlerQueueSubject> = /*@__PURE__*/
-  messageDesc(file_github_com_dogmatiq_protobuf_metricsgrpc_subject, 4);
+  messageDesc(file_github_com_dogmatiq_protobuf_metricsgrpc_subject, 5);
 
 /**
  * HandlerMessageTypeSubject identifies one handler and one message type as the
@@ -168,7 +234,7 @@ export type HandlerMessageTypeSubject = Message<"dogma.metrics.v1alpha1.HandlerM
  * Use `create(HandlerMessageTypeSubjectSchema)` to create a new message.
  */
 export const HandlerMessageTypeSubjectSchema: GenMessage<HandlerMessageTypeSubject> = /*@__PURE__*/
-  messageDesc(file_github_com_dogmatiq_protobuf_metricsgrpc_subject, 5);
+  messageDesc(file_github_com_dogmatiq_protobuf_metricsgrpc_subject, 6);
 
 /**
  * QueueMessageTypeSubject identifies one queue and one message type as the
@@ -199,5 +265,5 @@ export type QueueMessageTypeSubject = Message<"dogma.metrics.v1alpha1.QueueMessa
  * Use `create(QueueMessageTypeSubjectSchema)` to create a new message.
  */
 export const QueueMessageTypeSubjectSchema: GenMessage<QueueMessageTypeSubject> = /*@__PURE__*/
-  messageDesc(file_github_com_dogmatiq_protobuf_metricsgrpc_subject, 6);
+  messageDesc(file_github_com_dogmatiq_protobuf_metricsgrpc_subject, 7);
 

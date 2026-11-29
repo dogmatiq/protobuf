@@ -8,13 +8,17 @@ import type { Empty, Timestamp } from "@bufbuild/protobuf/wkt";
 import { file_google_protobuf_empty, file_google_protobuf_timestamp } from "@bufbuild/protobuf/wkt";
 import type { EventStreamSubject, HandlerEventStreamSubject } from "./subject_pb.js";
 import { file_github_com_dogmatiq_protobuf_metricsgrpc_subject } from "./subject_pb.js";
+import type { Tombstone } from "./tombstone_pb.js";
+import { file_github_com_dogmatiq_protobuf_metricsgrpc_tombstone } from "./tombstone_pb.js";
+import type { CurrentCount, Gauge, Watermark } from "./value_pb.js";
+import { file_github_com_dogmatiq_protobuf_metricsgrpc_value } from "./value_pb.js";
 import type { Message } from "@bufbuild/protobuf";
 
 /**
  * Describes the file github.com/dogmatiq/protobuf/metricsgrpc/sample_eventstream.proto.
  */
 export const file_github_com_dogmatiq_protobuf_metricsgrpc_sample_eventstream: GenFile = /*@__PURE__*/
-  fileDesc("CkFnaXRodWIuY29tL2RvZ21hdGlxL3Byb3RvYnVmL21ldHJpY3NncnBjL3NhbXBsZV9ldmVudHN0cmVhbS5wcm90bxIWZG9nbWEubWV0cmljcy52MWFscGhhMSJqChFFdmVudFN0cmVhbUxlbmd0aBI7CgdzdWJqZWN0GAEgASgLMiouZG9nbWEubWV0cmljcy52MWFscGhhMS5FdmVudFN0cmVhbVN1YmplY3QSGAoJd2F0ZXJtYXJrGAIgASgEQgWqAQIIASKIAQokQWdncmVnYXRlSW5zdGFuY2VFdmVudFN0cmVhbUJpbmRpbmdzEkIKB3N1YmplY3QYASABKAsyMS5kb2dtYS5tZXRyaWNzLnYxYWxwaGExLkhhbmRsZXJFdmVudFN0cmVhbVN1YmplY3QSHAoNY3VycmVudF9jb3VudBgCIAEoBEIFqgECCAEicQoVSGFuZGxlckV2ZW50U3RyZWFtTGFnEkIKB3N1YmplY3QYASABKAsyMS5kb2dtYS5tZXRyaWNzLnYxYWxwaGExLkhhbmRsZXJFdmVudFN0cmVhbVN1YmplY3QSFAoFZ2F1Z2UYAiABKARCBaoBAggBIskBChtIYW5kbGVyRXZlbnRTdHJlYW1TdGFsZW5lc3MSQgoHc3ViamVjdBgBIAEoCzIxLmRvZ21hLm1ldHJpY3MudjFhbHBoYTEuSGFuZGxlckV2ZW50U3RyZWFtU3ViamVjdBIwCgpjcmVhdGVkX2F0GAIgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcEgAEisKCWNhdWdodF91cBgDIAEoCzIWLmdvb2dsZS5wcm90b2J1Zi5FbXB0eUgAQgcKBXZhbHVlQipaKGdpdGh1Yi5jb20vZG9nbWF0aXEvcHJvdG9idWYvbWV0cmljc2dycGNiCGVkaXRpb25zcOkH", [file_google_protobuf_empty, file_google_protobuf_timestamp, file_github_com_dogmatiq_protobuf_metricsgrpc_subject]);
+  fileDesc("CkFnaXRodWIuY29tL2RvZ21hdGlxL3Byb3RvYnVmL21ldHJpY3NncnBjL3NhbXBsZV9ldmVudHN0cmVhbS5wcm90bxIWZG9nbWEubWV0cmljcy52MWFscGhhMSLGAQoRRXZlbnRTdHJlYW1MZW5ndGgSOwoHc3ViamVjdBgBIAEoCzIqLmRvZ21hLm1ldHJpY3MudjFhbHBoYTEuRXZlbnRTdHJlYW1TdWJqZWN0EjMKBmxlbmd0aBgCIAEoCzIhLmRvZ21hLm1ldHJpY3MudjFhbHBoYTEuV2F0ZXJtYXJrSAASNgoJdG9tYnN0b25lGAMgASgLMiEuZG9nbWEubWV0cmljcy52MWFscGhhMS5Ub21ic3RvbmVIAEIHCgVzdGF0ZSLmAQokQWdncmVnYXRlSW5zdGFuY2VFdmVudFN0cmVhbUJpbmRpbmdzEkIKB3N1YmplY3QYASABKAsyMS5kb2dtYS5tZXRyaWNzLnYxYWxwaGExLkhhbmRsZXJFdmVudFN0cmVhbVN1YmplY3QSOQoJaW5zdGFuY2VzGAIgASgLMiQuZG9nbWEubWV0cmljcy52MWFscGhhMS5DdXJyZW50Q291bnRIABI2Cgl0b21ic3RvbmUYAyABKAsyIS5kb2dtYS5tZXRyaWNzLnYxYWxwaGExLlRvbWJzdG9uZUgAQgcKBXN0YXRlIsoBChVIYW5kbGVyRXZlbnRTdHJlYW1MYWcSQgoHc3ViamVjdBgBIAEoCzIxLmRvZ21hLm1ldHJpY3MudjFhbHBoYTEuSGFuZGxlckV2ZW50U3RyZWFtU3ViamVjdBIsCgNsYWcYAiABKAsyHS5kb2dtYS5tZXRyaWNzLnYxYWxwaGExLkdhdWdlSAASNgoJdG9tYnN0b25lGAMgASgLMiEuZG9nbWEubWV0cmljcy52MWFscGhhMS5Ub21ic3RvbmVIAEIHCgVzdGF0ZSKBAgobSGFuZGxlckV2ZW50U3RyZWFtU3RhbGVuZXNzEkIKB3N1YmplY3QYASABKAsyMS5kb2dtYS5tZXRyaWNzLnYxYWxwaGExLkhhbmRsZXJFdmVudFN0cmVhbVN1YmplY3QSMAoKY3JlYXRlZF9hdBgCIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXBIABIrCgljYXVnaHRfdXAYAyABKAsyFi5nb29nbGUucHJvdG9idWYuRW1wdHlIABI2Cgl0b21ic3RvbmUYBCABKAsyIS5kb2dtYS5tZXRyaWNzLnYxYWxwaGExLlRvbWJzdG9uZUgAQgcKBXN0YXRlQipaKGdpdGh1Yi5jb20vZG9nbWF0aXEvcHJvdG9idWYvbWV0cmljc2dycGNiCGVkaXRpb25zcOkH", [file_google_protobuf_empty, file_google_protobuf_timestamp, file_github_com_dogmatiq_protobuf_metricsgrpc_subject, file_github_com_dogmatiq_protobuf_metricsgrpc_tombstone, file_github_com_dogmatiq_protobuf_metricsgrpc_value]);
 
 /**
  * EventStreamLength is the number of events on one event stream, which is an
@@ -32,19 +36,29 @@ export type EventStreamLength = Message<"dogma.metrics.v1alpha1.EventStreamLengt
   subject?: EventStreamSubject | undefined;
 
   /**
-   * Watermark is the number of events on the stream, which is also the offset
-   * at which the next event will be appended. It never decreases, so a client
-   * that has seen a value knows that the stream has at least that many events.
-   * It is absent when the engine has stopped reporting this metric for the
-   * subject.
+   * State is either the metric's value or a tombstone.
    *
-   * While ownership of the stream moves from one node to another, both may
-   * report it. Both counts are positions on the same stream, so the value for
-   * the whole cluster is the greatest value that any node reports.
-   *
-   * @generated from field: uint64 watermark = 2 [features.field_presence = EXPLICIT];
+   * @generated from oneof dogma.metrics.v1alpha1.EventStreamLength.state
    */
-  watermark: bigint;
+  state: {
+    /**
+     * Length is the number of events on the stream, which is also the offset at
+     * which the next event will be appended.
+     *
+     * @generated from field: dogma.metrics.v1alpha1.Watermark length = 2;
+     */
+    value: Watermark;
+    case: "length";
+  } | {
+    /**
+     * Tombstone is set when the engine has stopped reporting this metric for
+     * the subject.
+     *
+     * @generated from field: dogma.metrics.v1alpha1.Tombstone tombstone = 3;
+     */
+    value: Tombstone;
+    case: "tombstone";
+  } | { case: undefined; value?: undefined };
 };
 
 /**
@@ -73,12 +87,28 @@ export type AggregateInstanceEventStreamBindings = Message<"dogma.metrics.v1alph
   subject?: HandlerEventStreamSubject | undefined;
 
   /**
-   * CurrentCount is the number of instances bound to the event stream. It is
-   * absent when the engine has stopped reporting this metric for the subject.
+   * State is either the metric's value or a tombstone.
    *
-   * @generated from field: uint64 current_count = 2 [features.field_presence = EXPLICIT];
+   * @generated from oneof dogma.metrics.v1alpha1.AggregateInstanceEventStreamBindings.state
    */
-  currentCount: bigint;
+  state: {
+    /**
+     * Instances is the number of instances bound to the event stream.
+     *
+     * @generated from field: dogma.metrics.v1alpha1.CurrentCount instances = 2;
+     */
+    value: CurrentCount;
+    case: "instances";
+  } | {
+    /**
+     * Tombstone is set when the engine has stopped reporting this metric for
+     * the subject.
+     *
+     * @generated from field: dogma.metrics.v1alpha1.Tombstone tombstone = 3;
+     */
+    value: Tombstone;
+    case: "tombstone";
+  } | { case: undefined; value?: undefined };
 };
 
 /**
@@ -112,17 +142,30 @@ export type HandlerEventStreamLag = Message<"dogma.metrics.v1alpha1.HandlerEvent
   subject?: HandlerEventStreamSubject | undefined;
 
   /**
-   * Gauge is the number of events after the offset that the handler has
-   * reached. It is zero when the handler has handled or skipped every event
-   * that the engine knows is on the stream. It is absent when the engine has
-   * stopped reporting this metric for the subject.
+   * State is either the metric's value or a tombstone.
    *
-   * Several nodes can report the lag of one handler on one stream, so adding
-   * their values counts the same events more than once.
-   *
-   * @generated from field: uint64 gauge = 2 [features.field_presence = EXPLICIT];
+   * @generated from oneof dogma.metrics.v1alpha1.HandlerEventStreamLag.state
    */
-  gauge: bigint;
+  state: {
+    /**
+     * Lag is the number of events after the offset that the handler has
+     * reached. It is zero when the handler has handled or skipped every event
+     * that the engine knows is on the stream.
+     *
+     * @generated from field: dogma.metrics.v1alpha1.Gauge lag = 2;
+     */
+    value: Gauge;
+    case: "lag";
+  } | {
+    /**
+     * Tombstone is set when the engine has stopped reporting this metric for
+     * the subject.
+     *
+     * @generated from field: dogma.metrics.v1alpha1.Tombstone tombstone = 3;
+     */
+    value: Tombstone;
+    case: "tombstone";
+  } | { case: undefined; value?: undefined };
 };
 
 /**
@@ -147,7 +190,7 @@ export const HandlerEventStreamLagSchema: GenMessage<HandlerEventStreamLag> = /*
  *
  * The stream may be one of another engine's event streams, and the engine may
  * not have received the event yet. An engine that does not know the creation
- * time sends a tombstone.
+ * time sends a tombstone state.
  *
  * @generated from message dogma.metrics.v1alpha1.HandlerEventStreamStaleness
  */
@@ -160,13 +203,12 @@ export type HandlerEventStreamStaleness = Message<"dogma.metrics.v1alpha1.Handle
   subject?: HandlerEventStreamSubject | undefined;
 
   /**
-   * Value has one case for a handler that is behind, and one for a handler that
-   * has caught up. Neither case is set when the engine has stopped reporting
-   * this metric for the subject.
+   * State is created_at while the handler is behind, caught_up when it has
+   * caught up, or a tombstone.
    *
-   * @generated from oneof dogma.metrics.v1alpha1.HandlerEventStreamStaleness.value
+   * @generated from oneof dogma.metrics.v1alpha1.HandlerEventStreamStaleness.state
    */
-  value: {
+  state: {
     /**
      * CreatedAt is the creation time of the oldest event on the stream that the
      * handler has neither handled nor skipped, as the created_at of the event's
@@ -185,6 +227,15 @@ export type HandlerEventStreamStaleness = Message<"dogma.metrics.v1alpha1.Handle
      */
     value: Empty;
     case: "caughtUp";
+  } | {
+    /**
+     * Tombstone is set when the engine has stopped reporting this metric for
+     * the subject.
+     *
+     * @generated from field: dogma.metrics.v1alpha1.Tombstone tombstone = 4;
+     */
+    value: Tombstone;
+    case: "tombstone";
   } | { case: undefined; value?: undefined };
 };
 

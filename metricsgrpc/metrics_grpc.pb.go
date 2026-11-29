@@ -62,19 +62,12 @@ type MetricsAPIClient interface {
 	// the node owns, so a current count is only the node's own share. A
 	// cumulative count is the number of occurrences on this node, so it keeps
 	// growing when ownership of the work moves to another node. When the work
-	// moves to another node, the node sends a tombstone for each current count of
-	// that work.
+	// moves to another node, the node sends a tombstone state for each current
+	// count of that work.
 	//
-	// A client can add up the cumulative_count and current_count fields of one
-	// subject from every node of the cluster to estimate the value for the whole
-	// cluster. A node that sent a tombstone for a current count contributes zero
-	// to the sum. The sum is an estimate because each node measures at a
-	// different time.
-	//
-	// The other fields, such as watermark and gauge, describe one quantity that
-	// several nodes can report, so adding them up can count it more than once.
-	// The doc of each such field gives the rule for combining the values, if
-	// there is one.
+	// Each type of value, such as CurrentCount, describes how a client can
+	// combine the values that several nodes report. A combined value is an
+	// estimate because each node measures at a different time.
 	//
 	// If the engine can't measure a metric that the call reports, it fails the
 	// call with the UNAVAILABLE status code.
@@ -177,19 +170,12 @@ type MetricsAPIServer interface {
 	// the node owns, so a current count is only the node's own share. A
 	// cumulative count is the number of occurrences on this node, so it keeps
 	// growing when ownership of the work moves to another node. When the work
-	// moves to another node, the node sends a tombstone for each current count of
-	// that work.
+	// moves to another node, the node sends a tombstone state for each current
+	// count of that work.
 	//
-	// A client can add up the cumulative_count and current_count fields of one
-	// subject from every node of the cluster to estimate the value for the whole
-	// cluster. A node that sent a tombstone for a current count contributes zero
-	// to the sum. The sum is an estimate because each node measures at a
-	// different time.
-	//
-	// The other fields, such as watermark and gauge, describe one quantity that
-	// several nodes can report, so adding them up can count it more than once.
-	// The doc of each such field gives the rule for combining the values, if
-	// there is one.
+	// Each type of value, such as CurrentCount, describes how a client can
+	// combine the values that several nodes report. A combined value is an
+	// estimate because each node measures at a different time.
 	//
 	// If the engine can't measure a metric that the call reports, it fails the
 	// call with the UNAVAILABLE status code.

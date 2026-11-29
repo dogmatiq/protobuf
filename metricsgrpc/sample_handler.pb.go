@@ -25,13 +25,11 @@ const (
 //
 // See the MetricsAPI documentation for a description of the delivery states.
 type HandlerCommandsReady struct {
-	state                   protoimpl.MessageState     `protogen:"opaque.v1"`
-	xxx_hidden_Subject      *HandlerMessageTypeSubject `protobuf:"bytes,1,opt,name=subject"`
-	xxx_hidden_CurrentCount uint64                     `protobuf:"varint,2,opt,name=current_count,json=currentCount"`
-	XXX_raceDetectHookData  protoimpl.RaceDetectHookData
-	XXX_presence            [1]uint32
-	unknownFields           protoimpl.UnknownFields
-	sizeCache               protoimpl.SizeCache
+	state              protoimpl.MessageState       `protogen:"opaque.v1"`
+	xxx_hidden_Subject *HandlerMessageTypeSubject   `protobuf:"bytes,1,opt,name=subject"`
+	xxx_hidden_State   isHandlerCommandsReady_State `protobuf_oneof:"state"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
 }
 
 func (x *HandlerCommandsReady) Reset() {
@@ -66,20 +64,42 @@ func (x *HandlerCommandsReady) GetSubject() *HandlerMessageTypeSubject {
 	return nil
 }
 
-func (x *HandlerCommandsReady) GetCurrentCount() uint64 {
+func (x *HandlerCommandsReady) GetCommands() *CurrentCount {
 	if x != nil {
-		return x.xxx_hidden_CurrentCount
+		if x, ok := x.xxx_hidden_State.(*handlerCommandsReady_Commands); ok {
+			return x.Commands
+		}
 	}
-	return 0
+	return nil
+}
+
+func (x *HandlerCommandsReady) GetTombstone() *Tombstone {
+	if x != nil {
+		if x, ok := x.xxx_hidden_State.(*handlerCommandsReady_Tombstone); ok {
+			return x.Tombstone
+		}
+	}
+	return nil
 }
 
 func (x *HandlerCommandsReady) SetSubject(v *HandlerMessageTypeSubject) {
 	x.xxx_hidden_Subject = v
 }
 
-func (x *HandlerCommandsReady) SetCurrentCount(v uint64) {
-	x.xxx_hidden_CurrentCount = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 2)
+func (x *HandlerCommandsReady) SetCommands(v *CurrentCount) {
+	if v == nil {
+		x.xxx_hidden_State = nil
+		return
+	}
+	x.xxx_hidden_State = &handlerCommandsReady_Commands{v}
+}
+
+func (x *HandlerCommandsReady) SetTombstone(v *Tombstone) {
+	if v == nil {
+		x.xxx_hidden_State = nil
+		return
+	}
+	x.xxx_hidden_State = &handlerCommandsReady_Tombstone{v}
 }
 
 func (x *HandlerCommandsReady) HasSubject() bool {
@@ -89,20 +109,65 @@ func (x *HandlerCommandsReady) HasSubject() bool {
 	return x.xxx_hidden_Subject != nil
 }
 
-func (x *HandlerCommandsReady) HasCurrentCount() bool {
+func (x *HandlerCommandsReady) HasState() bool {
 	if x == nil {
 		return false
 	}
-	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+	return x.xxx_hidden_State != nil
+}
+
+func (x *HandlerCommandsReady) HasCommands() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_State.(*handlerCommandsReady_Commands)
+	return ok
+}
+
+func (x *HandlerCommandsReady) HasTombstone() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_State.(*handlerCommandsReady_Tombstone)
+	return ok
 }
 
 func (x *HandlerCommandsReady) ClearSubject() {
 	x.xxx_hidden_Subject = nil
 }
 
-func (x *HandlerCommandsReady) ClearCurrentCount() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
-	x.xxx_hidden_CurrentCount = 0
+func (x *HandlerCommandsReady) ClearState() {
+	x.xxx_hidden_State = nil
+}
+
+func (x *HandlerCommandsReady) ClearCommands() {
+	if _, ok := x.xxx_hidden_State.(*handlerCommandsReady_Commands); ok {
+		x.xxx_hidden_State = nil
+	}
+}
+
+func (x *HandlerCommandsReady) ClearTombstone() {
+	if _, ok := x.xxx_hidden_State.(*handlerCommandsReady_Tombstone); ok {
+		x.xxx_hidden_State = nil
+	}
+}
+
+const HandlerCommandsReady_State_not_set_case case_HandlerCommandsReady_State = 0
+const HandlerCommandsReady_Commands_case case_HandlerCommandsReady_State = 2
+const HandlerCommandsReady_Tombstone_case case_HandlerCommandsReady_State = 3
+
+func (x *HandlerCommandsReady) WhichState() case_HandlerCommandsReady_State {
+	if x == nil {
+		return HandlerCommandsReady_State_not_set_case
+	}
+	switch x.xxx_hidden_State.(type) {
+	case *handlerCommandsReady_Commands:
+		return HandlerCommandsReady_Commands_case
+	case *handlerCommandsReady_Tombstone:
+		return HandlerCommandsReady_Tombstone_case
+	default:
+		return HandlerCommandsReady_State_not_set_case
+	}
 }
 
 type HandlerCommandsReady_builder struct {
@@ -110,10 +175,16 @@ type HandlerCommandsReady_builder struct {
 
 	// Subject identifies the handler and the type of command that is counted.
 	Subject *HandlerMessageTypeSubject
-	// CurrentCount is the number of commands that are waiting to be delivered,
-	// and that have not had a failed delivery attempt. It is absent when the
-	// engine has stopped reporting this metric for the subject.
-	CurrentCount *uint64
+	// State is either the metric's value or a tombstone.
+
+	// Fields of oneof xxx_hidden_State:
+	// Commands is the number of commands that are waiting to be delivered, and
+	// that have not had a failed delivery attempt.
+	Commands *CurrentCount
+	// Tombstone is set when the engine has stopped reporting this metric for
+	// the subject.
+	Tombstone *Tombstone
+	// -- end of xxx_hidden_State
 }
 
 func (b0 HandlerCommandsReady_builder) Build() *HandlerCommandsReady {
@@ -121,25 +192,55 @@ func (b0 HandlerCommandsReady_builder) Build() *HandlerCommandsReady {
 	b, x := &b0, m0
 	_, _ = b, x
 	x.xxx_hidden_Subject = b.Subject
-	if b.CurrentCount != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 2)
-		x.xxx_hidden_CurrentCount = *b.CurrentCount
+	if b.Commands != nil {
+		x.xxx_hidden_State = &handlerCommandsReady_Commands{b.Commands}
+	}
+	if b.Tombstone != nil {
+		x.xxx_hidden_State = &handlerCommandsReady_Tombstone{b.Tombstone}
 	}
 	return m0
 }
+
+type case_HandlerCommandsReady_State protoreflect.FieldNumber
+
+func (x case_HandlerCommandsReady_State) String() string {
+	md := file_github_com_dogmatiq_protobuf_metricsgrpc_sample_handler_proto_msgTypes[0].Descriptor()
+	if x == 0 {
+		return "not set"
+	}
+	return protoimpl.X.MessageFieldStringOf(md, protoreflect.FieldNumber(x))
+}
+
+type isHandlerCommandsReady_State interface {
+	isHandlerCommandsReady_State()
+}
+
+type handlerCommandsReady_Commands struct {
+	// Commands is the number of commands that are waiting to be delivered, and
+	// that have not had a failed delivery attempt.
+	Commands *CurrentCount `protobuf:"bytes,2,opt,name=commands,oneof"`
+}
+
+type handlerCommandsReady_Tombstone struct {
+	// Tombstone is set when the engine has stopped reporting this metric for
+	// the subject.
+	Tombstone *Tombstone `protobuf:"bytes,3,opt,name=tombstone,oneof"`
+}
+
+func (*handlerCommandsReady_Commands) isHandlerCommandsReady_State() {}
+
+func (*handlerCommandsReady_Tombstone) isHandlerCommandsReady_State() {}
 
 // HandlerCommandsFailing is the number of commands of a specific type that are
 // in the "failing" delivery state.
 //
 // See the MetricsAPI documentation for a description of the delivery states.
 type HandlerCommandsFailing struct {
-	state                   protoimpl.MessageState     `protogen:"opaque.v1"`
-	xxx_hidden_Subject      *HandlerMessageTypeSubject `protobuf:"bytes,1,opt,name=subject"`
-	xxx_hidden_CurrentCount uint64                     `protobuf:"varint,2,opt,name=current_count,json=currentCount"`
-	XXX_raceDetectHookData  protoimpl.RaceDetectHookData
-	XXX_presence            [1]uint32
-	unknownFields           protoimpl.UnknownFields
-	sizeCache               protoimpl.SizeCache
+	state              protoimpl.MessageState         `protogen:"opaque.v1"`
+	xxx_hidden_Subject *HandlerMessageTypeSubject     `protobuf:"bytes,1,opt,name=subject"`
+	xxx_hidden_State   isHandlerCommandsFailing_State `protobuf_oneof:"state"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
 }
 
 func (x *HandlerCommandsFailing) Reset() {
@@ -174,20 +275,42 @@ func (x *HandlerCommandsFailing) GetSubject() *HandlerMessageTypeSubject {
 	return nil
 }
 
-func (x *HandlerCommandsFailing) GetCurrentCount() uint64 {
+func (x *HandlerCommandsFailing) GetCommands() *CurrentCount {
 	if x != nil {
-		return x.xxx_hidden_CurrentCount
+		if x, ok := x.xxx_hidden_State.(*handlerCommandsFailing_Commands); ok {
+			return x.Commands
+		}
 	}
-	return 0
+	return nil
+}
+
+func (x *HandlerCommandsFailing) GetTombstone() *Tombstone {
+	if x != nil {
+		if x, ok := x.xxx_hidden_State.(*handlerCommandsFailing_Tombstone); ok {
+			return x.Tombstone
+		}
+	}
+	return nil
 }
 
 func (x *HandlerCommandsFailing) SetSubject(v *HandlerMessageTypeSubject) {
 	x.xxx_hidden_Subject = v
 }
 
-func (x *HandlerCommandsFailing) SetCurrentCount(v uint64) {
-	x.xxx_hidden_CurrentCount = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 2)
+func (x *HandlerCommandsFailing) SetCommands(v *CurrentCount) {
+	if v == nil {
+		x.xxx_hidden_State = nil
+		return
+	}
+	x.xxx_hidden_State = &handlerCommandsFailing_Commands{v}
+}
+
+func (x *HandlerCommandsFailing) SetTombstone(v *Tombstone) {
+	if v == nil {
+		x.xxx_hidden_State = nil
+		return
+	}
+	x.xxx_hidden_State = &handlerCommandsFailing_Tombstone{v}
 }
 
 func (x *HandlerCommandsFailing) HasSubject() bool {
@@ -197,20 +320,65 @@ func (x *HandlerCommandsFailing) HasSubject() bool {
 	return x.xxx_hidden_Subject != nil
 }
 
-func (x *HandlerCommandsFailing) HasCurrentCount() bool {
+func (x *HandlerCommandsFailing) HasState() bool {
 	if x == nil {
 		return false
 	}
-	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+	return x.xxx_hidden_State != nil
+}
+
+func (x *HandlerCommandsFailing) HasCommands() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_State.(*handlerCommandsFailing_Commands)
+	return ok
+}
+
+func (x *HandlerCommandsFailing) HasTombstone() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_State.(*handlerCommandsFailing_Tombstone)
+	return ok
 }
 
 func (x *HandlerCommandsFailing) ClearSubject() {
 	x.xxx_hidden_Subject = nil
 }
 
-func (x *HandlerCommandsFailing) ClearCurrentCount() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
-	x.xxx_hidden_CurrentCount = 0
+func (x *HandlerCommandsFailing) ClearState() {
+	x.xxx_hidden_State = nil
+}
+
+func (x *HandlerCommandsFailing) ClearCommands() {
+	if _, ok := x.xxx_hidden_State.(*handlerCommandsFailing_Commands); ok {
+		x.xxx_hidden_State = nil
+	}
+}
+
+func (x *HandlerCommandsFailing) ClearTombstone() {
+	if _, ok := x.xxx_hidden_State.(*handlerCommandsFailing_Tombstone); ok {
+		x.xxx_hidden_State = nil
+	}
+}
+
+const HandlerCommandsFailing_State_not_set_case case_HandlerCommandsFailing_State = 0
+const HandlerCommandsFailing_Commands_case case_HandlerCommandsFailing_State = 2
+const HandlerCommandsFailing_Tombstone_case case_HandlerCommandsFailing_State = 3
+
+func (x *HandlerCommandsFailing) WhichState() case_HandlerCommandsFailing_State {
+	if x == nil {
+		return HandlerCommandsFailing_State_not_set_case
+	}
+	switch x.xxx_hidden_State.(type) {
+	case *handlerCommandsFailing_Commands:
+		return HandlerCommandsFailing_Commands_case
+	case *handlerCommandsFailing_Tombstone:
+		return HandlerCommandsFailing_Tombstone_case
+	default:
+		return HandlerCommandsFailing_State_not_set_case
+	}
 }
 
 type HandlerCommandsFailing_builder struct {
@@ -218,10 +386,16 @@ type HandlerCommandsFailing_builder struct {
 
 	// Subject identifies the handler and the type of command that is counted.
 	Subject *HandlerMessageTypeSubject
-	// CurrentCount is the number of commands that are waiting to be delivered,
-	// and that have had at least one failed delivery attempt. It is absent when
-	// the engine has stopped reporting this metric for the subject.
-	CurrentCount *uint64
+	// State is either the metric's value or a tombstone.
+
+	// Fields of oneof xxx_hidden_State:
+	// Commands is the number of commands that are waiting to be delivered, and
+	// that have had at least one failed delivery attempt.
+	Commands *CurrentCount
+	// Tombstone is set when the engine has stopped reporting this metric for
+	// the subject.
+	Tombstone *Tombstone
+	// -- end of xxx_hidden_State
 }
 
 func (b0 HandlerCommandsFailing_builder) Build() *HandlerCommandsFailing {
@@ -229,23 +403,53 @@ func (b0 HandlerCommandsFailing_builder) Build() *HandlerCommandsFailing {
 	b, x := &b0, m0
 	_, _ = b, x
 	x.xxx_hidden_Subject = b.Subject
-	if b.CurrentCount != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 2)
-		x.xxx_hidden_CurrentCount = *b.CurrentCount
+	if b.Commands != nil {
+		x.xxx_hidden_State = &handlerCommandsFailing_Commands{b.Commands}
+	}
+	if b.Tombstone != nil {
+		x.xxx_hidden_State = &handlerCommandsFailing_Tombstone{b.Tombstone}
 	}
 	return m0
 }
 
+type case_HandlerCommandsFailing_State protoreflect.FieldNumber
+
+func (x case_HandlerCommandsFailing_State) String() string {
+	md := file_github_com_dogmatiq_protobuf_metricsgrpc_sample_handler_proto_msgTypes[1].Descriptor()
+	if x == 0 {
+		return "not set"
+	}
+	return protoimpl.X.MessageFieldStringOf(md, protoreflect.FieldNumber(x))
+}
+
+type isHandlerCommandsFailing_State interface {
+	isHandlerCommandsFailing_State()
+}
+
+type handlerCommandsFailing_Commands struct {
+	// Commands is the number of commands that are waiting to be delivered, and
+	// that have had at least one failed delivery attempt.
+	Commands *CurrentCount `protobuf:"bytes,2,opt,name=commands,oneof"`
+}
+
+type handlerCommandsFailing_Tombstone struct {
+	// Tombstone is set when the engine has stopped reporting this metric for
+	// the subject.
+	Tombstone *Tombstone `protobuf:"bytes,3,opt,name=tombstone,oneof"`
+}
+
+func (*handlerCommandsFailing_Commands) isHandlerCommandsFailing_State() {}
+
+func (*handlerCommandsFailing_Tombstone) isHandlerCommandsFailing_State() {}
+
 // HandlerCommandsHandled is the cumulative count of the commands of a specific
 // type that have been handled successfully.
 type HandlerCommandsHandled struct {
-	state                      protoimpl.MessageState     `protogen:"opaque.v1"`
-	xxx_hidden_Subject         *HandlerMessageTypeSubject `protobuf:"bytes,1,opt,name=subject"`
-	xxx_hidden_CumulativeCount uint64                     `protobuf:"varint,2,opt,name=cumulative_count,json=cumulativeCount"`
-	XXX_raceDetectHookData     protoimpl.RaceDetectHookData
-	XXX_presence               [1]uint32
-	unknownFields              protoimpl.UnknownFields
-	sizeCache                  protoimpl.SizeCache
+	state              protoimpl.MessageState         `protogen:"opaque.v1"`
+	xxx_hidden_Subject *HandlerMessageTypeSubject     `protobuf:"bytes,1,opt,name=subject"`
+	xxx_hidden_State   isHandlerCommandsHandled_State `protobuf_oneof:"state"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
 }
 
 func (x *HandlerCommandsHandled) Reset() {
@@ -280,20 +484,42 @@ func (x *HandlerCommandsHandled) GetSubject() *HandlerMessageTypeSubject {
 	return nil
 }
 
-func (x *HandlerCommandsHandled) GetCumulativeCount() uint64 {
+func (x *HandlerCommandsHandled) GetCommands() *CumulativeCount {
 	if x != nil {
-		return x.xxx_hidden_CumulativeCount
+		if x, ok := x.xxx_hidden_State.(*handlerCommandsHandled_Commands); ok {
+			return x.Commands
+		}
 	}
-	return 0
+	return nil
+}
+
+func (x *HandlerCommandsHandled) GetTombstone() *Tombstone {
+	if x != nil {
+		if x, ok := x.xxx_hidden_State.(*handlerCommandsHandled_Tombstone); ok {
+			return x.Tombstone
+		}
+	}
+	return nil
 }
 
 func (x *HandlerCommandsHandled) SetSubject(v *HandlerMessageTypeSubject) {
 	x.xxx_hidden_Subject = v
 }
 
-func (x *HandlerCommandsHandled) SetCumulativeCount(v uint64) {
-	x.xxx_hidden_CumulativeCount = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 2)
+func (x *HandlerCommandsHandled) SetCommands(v *CumulativeCount) {
+	if v == nil {
+		x.xxx_hidden_State = nil
+		return
+	}
+	x.xxx_hidden_State = &handlerCommandsHandled_Commands{v}
+}
+
+func (x *HandlerCommandsHandled) SetTombstone(v *Tombstone) {
+	if v == nil {
+		x.xxx_hidden_State = nil
+		return
+	}
+	x.xxx_hidden_State = &handlerCommandsHandled_Tombstone{v}
 }
 
 func (x *HandlerCommandsHandled) HasSubject() bool {
@@ -303,20 +529,65 @@ func (x *HandlerCommandsHandled) HasSubject() bool {
 	return x.xxx_hidden_Subject != nil
 }
 
-func (x *HandlerCommandsHandled) HasCumulativeCount() bool {
+func (x *HandlerCommandsHandled) HasState() bool {
 	if x == nil {
 		return false
 	}
-	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+	return x.xxx_hidden_State != nil
+}
+
+func (x *HandlerCommandsHandled) HasCommands() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_State.(*handlerCommandsHandled_Commands)
+	return ok
+}
+
+func (x *HandlerCommandsHandled) HasTombstone() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_State.(*handlerCommandsHandled_Tombstone)
+	return ok
 }
 
 func (x *HandlerCommandsHandled) ClearSubject() {
 	x.xxx_hidden_Subject = nil
 }
 
-func (x *HandlerCommandsHandled) ClearCumulativeCount() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
-	x.xxx_hidden_CumulativeCount = 0
+func (x *HandlerCommandsHandled) ClearState() {
+	x.xxx_hidden_State = nil
+}
+
+func (x *HandlerCommandsHandled) ClearCommands() {
+	if _, ok := x.xxx_hidden_State.(*handlerCommandsHandled_Commands); ok {
+		x.xxx_hidden_State = nil
+	}
+}
+
+func (x *HandlerCommandsHandled) ClearTombstone() {
+	if _, ok := x.xxx_hidden_State.(*handlerCommandsHandled_Tombstone); ok {
+		x.xxx_hidden_State = nil
+	}
+}
+
+const HandlerCommandsHandled_State_not_set_case case_HandlerCommandsHandled_State = 0
+const HandlerCommandsHandled_Commands_case case_HandlerCommandsHandled_State = 2
+const HandlerCommandsHandled_Tombstone_case case_HandlerCommandsHandled_State = 3
+
+func (x *HandlerCommandsHandled) WhichState() case_HandlerCommandsHandled_State {
+	if x == nil {
+		return HandlerCommandsHandled_State_not_set_case
+	}
+	switch x.xxx_hidden_State.(type) {
+	case *handlerCommandsHandled_Commands:
+		return HandlerCommandsHandled_Commands_case
+	case *handlerCommandsHandled_Tombstone:
+		return HandlerCommandsHandled_Tombstone_case
+	default:
+		return HandlerCommandsHandled_State_not_set_case
+	}
 }
 
 type HandlerCommandsHandled_builder struct {
@@ -324,10 +595,15 @@ type HandlerCommandsHandled_builder struct {
 
 	// Subject identifies the handler and the type of command that is counted.
 	Subject *HandlerMessageTypeSubject
-	// CumulativeCount is the number of commands that have been handled
-	// successfully. It is absent when the engine has stopped reporting this
-	// metric for the subject.
-	CumulativeCount *uint64
+	// State is either the metric's value or a tombstone.
+
+	// Fields of oneof xxx_hidden_State:
+	// Commands is the number of commands that have been handled successfully.
+	Commands *CumulativeCount
+	// Tombstone is set when the engine has stopped reporting this metric for
+	// the subject.
+	Tombstone *Tombstone
+	// -- end of xxx_hidden_State
 }
 
 func (b0 HandlerCommandsHandled_builder) Build() *HandlerCommandsHandled {
@@ -335,12 +611,43 @@ func (b0 HandlerCommandsHandled_builder) Build() *HandlerCommandsHandled {
 	b, x := &b0, m0
 	_, _ = b, x
 	x.xxx_hidden_Subject = b.Subject
-	if b.CumulativeCount != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 2)
-		x.xxx_hidden_CumulativeCount = *b.CumulativeCount
+	if b.Commands != nil {
+		x.xxx_hidden_State = &handlerCommandsHandled_Commands{b.Commands}
+	}
+	if b.Tombstone != nil {
+		x.xxx_hidden_State = &handlerCommandsHandled_Tombstone{b.Tombstone}
 	}
 	return m0
 }
+
+type case_HandlerCommandsHandled_State protoreflect.FieldNumber
+
+func (x case_HandlerCommandsHandled_State) String() string {
+	md := file_github_com_dogmatiq_protobuf_metricsgrpc_sample_handler_proto_msgTypes[2].Descriptor()
+	if x == 0 {
+		return "not set"
+	}
+	return protoimpl.X.MessageFieldStringOf(md, protoreflect.FieldNumber(x))
+}
+
+type isHandlerCommandsHandled_State interface {
+	isHandlerCommandsHandled_State()
+}
+
+type handlerCommandsHandled_Commands struct {
+	// Commands is the number of commands that have been handled successfully.
+	Commands *CumulativeCount `protobuf:"bytes,2,opt,name=commands,oneof"`
+}
+
+type handlerCommandsHandled_Tombstone struct {
+	// Tombstone is set when the engine has stopped reporting this metric for
+	// the subject.
+	Tombstone *Tombstone `protobuf:"bytes,3,opt,name=tombstone,oneof"`
+}
+
+func (*handlerCommandsHandled_Commands) isHandlerCommandsHandled_State() {}
+
+func (*handlerCommandsHandled_Tombstone) isHandlerCommandsHandled_State() {}
 
 // HandlerDeadlinesScheduled is the number of deadlines of a specific type that
 // are in the "scheduled" delivery state. Each handler has its own count, even
@@ -348,13 +655,11 @@ func (b0 HandlerCommandsHandled_builder) Build() *HandlerCommandsHandled {
 //
 // See the MetricsAPI documentation for a description of the delivery states.
 type HandlerDeadlinesScheduled struct {
-	state                   protoimpl.MessageState     `protogen:"opaque.v1"`
-	xxx_hidden_Subject      *HandlerMessageTypeSubject `protobuf:"bytes,1,opt,name=subject"`
-	xxx_hidden_CurrentCount uint64                     `protobuf:"varint,2,opt,name=current_count,json=currentCount"`
-	XXX_raceDetectHookData  protoimpl.RaceDetectHookData
-	XXX_presence            [1]uint32
-	unknownFields           protoimpl.UnknownFields
-	sizeCache               protoimpl.SizeCache
+	state              protoimpl.MessageState            `protogen:"opaque.v1"`
+	xxx_hidden_Subject *HandlerMessageTypeSubject        `protobuf:"bytes,1,opt,name=subject"`
+	xxx_hidden_State   isHandlerDeadlinesScheduled_State `protobuf_oneof:"state"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
 }
 
 func (x *HandlerDeadlinesScheduled) Reset() {
@@ -389,20 +694,42 @@ func (x *HandlerDeadlinesScheduled) GetSubject() *HandlerMessageTypeSubject {
 	return nil
 }
 
-func (x *HandlerDeadlinesScheduled) GetCurrentCount() uint64 {
+func (x *HandlerDeadlinesScheduled) GetDeadlines() *CurrentCount {
 	if x != nil {
-		return x.xxx_hidden_CurrentCount
+		if x, ok := x.xxx_hidden_State.(*handlerDeadlinesScheduled_Deadlines); ok {
+			return x.Deadlines
+		}
 	}
-	return 0
+	return nil
+}
+
+func (x *HandlerDeadlinesScheduled) GetTombstone() *Tombstone {
+	if x != nil {
+		if x, ok := x.xxx_hidden_State.(*handlerDeadlinesScheduled_Tombstone); ok {
+			return x.Tombstone
+		}
+	}
+	return nil
 }
 
 func (x *HandlerDeadlinesScheduled) SetSubject(v *HandlerMessageTypeSubject) {
 	x.xxx_hidden_Subject = v
 }
 
-func (x *HandlerDeadlinesScheduled) SetCurrentCount(v uint64) {
-	x.xxx_hidden_CurrentCount = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 2)
+func (x *HandlerDeadlinesScheduled) SetDeadlines(v *CurrentCount) {
+	if v == nil {
+		x.xxx_hidden_State = nil
+		return
+	}
+	x.xxx_hidden_State = &handlerDeadlinesScheduled_Deadlines{v}
+}
+
+func (x *HandlerDeadlinesScheduled) SetTombstone(v *Tombstone) {
+	if v == nil {
+		x.xxx_hidden_State = nil
+		return
+	}
+	x.xxx_hidden_State = &handlerDeadlinesScheduled_Tombstone{v}
 }
 
 func (x *HandlerDeadlinesScheduled) HasSubject() bool {
@@ -412,20 +739,65 @@ func (x *HandlerDeadlinesScheduled) HasSubject() bool {
 	return x.xxx_hidden_Subject != nil
 }
 
-func (x *HandlerDeadlinesScheduled) HasCurrentCount() bool {
+func (x *HandlerDeadlinesScheduled) HasState() bool {
 	if x == nil {
 		return false
 	}
-	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+	return x.xxx_hidden_State != nil
+}
+
+func (x *HandlerDeadlinesScheduled) HasDeadlines() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_State.(*handlerDeadlinesScheduled_Deadlines)
+	return ok
+}
+
+func (x *HandlerDeadlinesScheduled) HasTombstone() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_State.(*handlerDeadlinesScheduled_Tombstone)
+	return ok
 }
 
 func (x *HandlerDeadlinesScheduled) ClearSubject() {
 	x.xxx_hidden_Subject = nil
 }
 
-func (x *HandlerDeadlinesScheduled) ClearCurrentCount() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
-	x.xxx_hidden_CurrentCount = 0
+func (x *HandlerDeadlinesScheduled) ClearState() {
+	x.xxx_hidden_State = nil
+}
+
+func (x *HandlerDeadlinesScheduled) ClearDeadlines() {
+	if _, ok := x.xxx_hidden_State.(*handlerDeadlinesScheduled_Deadlines); ok {
+		x.xxx_hidden_State = nil
+	}
+}
+
+func (x *HandlerDeadlinesScheduled) ClearTombstone() {
+	if _, ok := x.xxx_hidden_State.(*handlerDeadlinesScheduled_Tombstone); ok {
+		x.xxx_hidden_State = nil
+	}
+}
+
+const HandlerDeadlinesScheduled_State_not_set_case case_HandlerDeadlinesScheduled_State = 0
+const HandlerDeadlinesScheduled_Deadlines_case case_HandlerDeadlinesScheduled_State = 2
+const HandlerDeadlinesScheduled_Tombstone_case case_HandlerDeadlinesScheduled_State = 3
+
+func (x *HandlerDeadlinesScheduled) WhichState() case_HandlerDeadlinesScheduled_State {
+	if x == nil {
+		return HandlerDeadlinesScheduled_State_not_set_case
+	}
+	switch x.xxx_hidden_State.(type) {
+	case *handlerDeadlinesScheduled_Deadlines:
+		return HandlerDeadlinesScheduled_Deadlines_case
+	case *handlerDeadlinesScheduled_Tombstone:
+		return HandlerDeadlinesScheduled_Tombstone_case
+	default:
+		return HandlerDeadlinesScheduled_State_not_set_case
+	}
 }
 
 type HandlerDeadlinesScheduled_builder struct {
@@ -433,10 +805,16 @@ type HandlerDeadlinesScheduled_builder struct {
 
 	// Subject identifies the handler and the type of deadline that is counted.
 	Subject *HandlerMessageTypeSubject
-	// CurrentCount is the number of the handler's deadlines that are waiting for
-	// their scheduled time. It is absent when the engine has stopped reporting
-	// this metric for the subject.
-	CurrentCount *uint64
+	// State is either the metric's value or a tombstone.
+
+	// Fields of oneof xxx_hidden_State:
+	// Deadlines is the number of the handler's deadlines that are waiting for
+	// their scheduled time.
+	Deadlines *CurrentCount
+	// Tombstone is set when the engine has stopped reporting this metric for
+	// the subject.
+	Tombstone *Tombstone
+	// -- end of xxx_hidden_State
 }
 
 func (b0 HandlerDeadlinesScheduled_builder) Build() *HandlerDeadlinesScheduled {
@@ -444,12 +822,44 @@ func (b0 HandlerDeadlinesScheduled_builder) Build() *HandlerDeadlinesScheduled {
 	b, x := &b0, m0
 	_, _ = b, x
 	x.xxx_hidden_Subject = b.Subject
-	if b.CurrentCount != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 2)
-		x.xxx_hidden_CurrentCount = *b.CurrentCount
+	if b.Deadlines != nil {
+		x.xxx_hidden_State = &handlerDeadlinesScheduled_Deadlines{b.Deadlines}
+	}
+	if b.Tombstone != nil {
+		x.xxx_hidden_State = &handlerDeadlinesScheduled_Tombstone{b.Tombstone}
 	}
 	return m0
 }
+
+type case_HandlerDeadlinesScheduled_State protoreflect.FieldNumber
+
+func (x case_HandlerDeadlinesScheduled_State) String() string {
+	md := file_github_com_dogmatiq_protobuf_metricsgrpc_sample_handler_proto_msgTypes[3].Descriptor()
+	if x == 0 {
+		return "not set"
+	}
+	return protoimpl.X.MessageFieldStringOf(md, protoreflect.FieldNumber(x))
+}
+
+type isHandlerDeadlinesScheduled_State interface {
+	isHandlerDeadlinesScheduled_State()
+}
+
+type handlerDeadlinesScheduled_Deadlines struct {
+	// Deadlines is the number of the handler's deadlines that are waiting for
+	// their scheduled time.
+	Deadlines *CurrentCount `protobuf:"bytes,2,opt,name=deadlines,oneof"`
+}
+
+type handlerDeadlinesScheduled_Tombstone struct {
+	// Tombstone is set when the engine has stopped reporting this metric for
+	// the subject.
+	Tombstone *Tombstone `protobuf:"bytes,3,opt,name=tombstone,oneof"`
+}
+
+func (*handlerDeadlinesScheduled_Deadlines) isHandlerDeadlinesScheduled_State() {}
+
+func (*handlerDeadlinesScheduled_Tombstone) isHandlerDeadlinesScheduled_State() {}
 
 // HandlerDeadlinesReady is the number of deadlines of a specific type that are
 // in the "ready" delivery state. Each handler has its own count, even when
@@ -457,13 +867,11 @@ func (b0 HandlerDeadlinesScheduled_builder) Build() *HandlerDeadlinesScheduled {
 //
 // See the MetricsAPI documentation for a description of the delivery states.
 type HandlerDeadlinesReady struct {
-	state                   protoimpl.MessageState     `protogen:"opaque.v1"`
-	xxx_hidden_Subject      *HandlerMessageTypeSubject `protobuf:"bytes,1,opt,name=subject"`
-	xxx_hidden_CurrentCount uint64                     `protobuf:"varint,2,opt,name=current_count,json=currentCount"`
-	XXX_raceDetectHookData  protoimpl.RaceDetectHookData
-	XXX_presence            [1]uint32
-	unknownFields           protoimpl.UnknownFields
-	sizeCache               protoimpl.SizeCache
+	state              protoimpl.MessageState        `protogen:"opaque.v1"`
+	xxx_hidden_Subject *HandlerMessageTypeSubject    `protobuf:"bytes,1,opt,name=subject"`
+	xxx_hidden_State   isHandlerDeadlinesReady_State `protobuf_oneof:"state"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
 }
 
 func (x *HandlerDeadlinesReady) Reset() {
@@ -498,20 +906,42 @@ func (x *HandlerDeadlinesReady) GetSubject() *HandlerMessageTypeSubject {
 	return nil
 }
 
-func (x *HandlerDeadlinesReady) GetCurrentCount() uint64 {
+func (x *HandlerDeadlinesReady) GetDeadlines() *CurrentCount {
 	if x != nil {
-		return x.xxx_hidden_CurrentCount
+		if x, ok := x.xxx_hidden_State.(*handlerDeadlinesReady_Deadlines); ok {
+			return x.Deadlines
+		}
 	}
-	return 0
+	return nil
+}
+
+func (x *HandlerDeadlinesReady) GetTombstone() *Tombstone {
+	if x != nil {
+		if x, ok := x.xxx_hidden_State.(*handlerDeadlinesReady_Tombstone); ok {
+			return x.Tombstone
+		}
+	}
+	return nil
 }
 
 func (x *HandlerDeadlinesReady) SetSubject(v *HandlerMessageTypeSubject) {
 	x.xxx_hidden_Subject = v
 }
 
-func (x *HandlerDeadlinesReady) SetCurrentCount(v uint64) {
-	x.xxx_hidden_CurrentCount = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 2)
+func (x *HandlerDeadlinesReady) SetDeadlines(v *CurrentCount) {
+	if v == nil {
+		x.xxx_hidden_State = nil
+		return
+	}
+	x.xxx_hidden_State = &handlerDeadlinesReady_Deadlines{v}
+}
+
+func (x *HandlerDeadlinesReady) SetTombstone(v *Tombstone) {
+	if v == nil {
+		x.xxx_hidden_State = nil
+		return
+	}
+	x.xxx_hidden_State = &handlerDeadlinesReady_Tombstone{v}
 }
 
 func (x *HandlerDeadlinesReady) HasSubject() bool {
@@ -521,20 +951,65 @@ func (x *HandlerDeadlinesReady) HasSubject() bool {
 	return x.xxx_hidden_Subject != nil
 }
 
-func (x *HandlerDeadlinesReady) HasCurrentCount() bool {
+func (x *HandlerDeadlinesReady) HasState() bool {
 	if x == nil {
 		return false
 	}
-	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+	return x.xxx_hidden_State != nil
+}
+
+func (x *HandlerDeadlinesReady) HasDeadlines() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_State.(*handlerDeadlinesReady_Deadlines)
+	return ok
+}
+
+func (x *HandlerDeadlinesReady) HasTombstone() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_State.(*handlerDeadlinesReady_Tombstone)
+	return ok
 }
 
 func (x *HandlerDeadlinesReady) ClearSubject() {
 	x.xxx_hidden_Subject = nil
 }
 
-func (x *HandlerDeadlinesReady) ClearCurrentCount() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
-	x.xxx_hidden_CurrentCount = 0
+func (x *HandlerDeadlinesReady) ClearState() {
+	x.xxx_hidden_State = nil
+}
+
+func (x *HandlerDeadlinesReady) ClearDeadlines() {
+	if _, ok := x.xxx_hidden_State.(*handlerDeadlinesReady_Deadlines); ok {
+		x.xxx_hidden_State = nil
+	}
+}
+
+func (x *HandlerDeadlinesReady) ClearTombstone() {
+	if _, ok := x.xxx_hidden_State.(*handlerDeadlinesReady_Tombstone); ok {
+		x.xxx_hidden_State = nil
+	}
+}
+
+const HandlerDeadlinesReady_State_not_set_case case_HandlerDeadlinesReady_State = 0
+const HandlerDeadlinesReady_Deadlines_case case_HandlerDeadlinesReady_State = 2
+const HandlerDeadlinesReady_Tombstone_case case_HandlerDeadlinesReady_State = 3
+
+func (x *HandlerDeadlinesReady) WhichState() case_HandlerDeadlinesReady_State {
+	if x == nil {
+		return HandlerDeadlinesReady_State_not_set_case
+	}
+	switch x.xxx_hidden_State.(type) {
+	case *handlerDeadlinesReady_Deadlines:
+		return HandlerDeadlinesReady_Deadlines_case
+	case *handlerDeadlinesReady_Tombstone:
+		return HandlerDeadlinesReady_Tombstone_case
+	default:
+		return HandlerDeadlinesReady_State_not_set_case
+	}
 }
 
 type HandlerDeadlinesReady_builder struct {
@@ -542,10 +1017,16 @@ type HandlerDeadlinesReady_builder struct {
 
 	// Subject identifies the handler and the type of deadline that is counted.
 	Subject *HandlerMessageTypeSubject
-	// CurrentCount is the number of the handler's deadlines whose scheduled time
-	// has been reached, and that have not had a failed delivery attempt. It is
-	// absent when the engine has stopped reporting this metric for the subject.
-	CurrentCount *uint64
+	// State is either the metric's value or a tombstone.
+
+	// Fields of oneof xxx_hidden_State:
+	// Deadlines is the number of the handler's deadlines whose scheduled time
+	// has been reached, and that have not had a failed delivery attempt.
+	Deadlines *CurrentCount
+	// Tombstone is set when the engine has stopped reporting this metric for
+	// the subject.
+	Tombstone *Tombstone
+	// -- end of xxx_hidden_State
 }
 
 func (b0 HandlerDeadlinesReady_builder) Build() *HandlerDeadlinesReady {
@@ -553,12 +1034,44 @@ func (b0 HandlerDeadlinesReady_builder) Build() *HandlerDeadlinesReady {
 	b, x := &b0, m0
 	_, _ = b, x
 	x.xxx_hidden_Subject = b.Subject
-	if b.CurrentCount != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 2)
-		x.xxx_hidden_CurrentCount = *b.CurrentCount
+	if b.Deadlines != nil {
+		x.xxx_hidden_State = &handlerDeadlinesReady_Deadlines{b.Deadlines}
+	}
+	if b.Tombstone != nil {
+		x.xxx_hidden_State = &handlerDeadlinesReady_Tombstone{b.Tombstone}
 	}
 	return m0
 }
+
+type case_HandlerDeadlinesReady_State protoreflect.FieldNumber
+
+func (x case_HandlerDeadlinesReady_State) String() string {
+	md := file_github_com_dogmatiq_protobuf_metricsgrpc_sample_handler_proto_msgTypes[4].Descriptor()
+	if x == 0 {
+		return "not set"
+	}
+	return protoimpl.X.MessageFieldStringOf(md, protoreflect.FieldNumber(x))
+}
+
+type isHandlerDeadlinesReady_State interface {
+	isHandlerDeadlinesReady_State()
+}
+
+type handlerDeadlinesReady_Deadlines struct {
+	// Deadlines is the number of the handler's deadlines whose scheduled time
+	// has been reached, and that have not had a failed delivery attempt.
+	Deadlines *CurrentCount `protobuf:"bytes,2,opt,name=deadlines,oneof"`
+}
+
+type handlerDeadlinesReady_Tombstone struct {
+	// Tombstone is set when the engine has stopped reporting this metric for
+	// the subject.
+	Tombstone *Tombstone `protobuf:"bytes,3,opt,name=tombstone,oneof"`
+}
+
+func (*handlerDeadlinesReady_Deadlines) isHandlerDeadlinesReady_State() {}
+
+func (*handlerDeadlinesReady_Tombstone) isHandlerDeadlinesReady_State() {}
 
 // HandlerDeadlinesFailing is the number of deadlines of a specific type that
 // are in the "failing" delivery state. Each handler has its own count, even
@@ -566,13 +1079,11 @@ func (b0 HandlerDeadlinesReady_builder) Build() *HandlerDeadlinesReady {
 //
 // See the MetricsAPI documentation for a description of the delivery states.
 type HandlerDeadlinesFailing struct {
-	state                   protoimpl.MessageState     `protogen:"opaque.v1"`
-	xxx_hidden_Subject      *HandlerMessageTypeSubject `protobuf:"bytes,1,opt,name=subject"`
-	xxx_hidden_CurrentCount uint64                     `protobuf:"varint,2,opt,name=current_count,json=currentCount"`
-	XXX_raceDetectHookData  protoimpl.RaceDetectHookData
-	XXX_presence            [1]uint32
-	unknownFields           protoimpl.UnknownFields
-	sizeCache               protoimpl.SizeCache
+	state              protoimpl.MessageState          `protogen:"opaque.v1"`
+	xxx_hidden_Subject *HandlerMessageTypeSubject      `protobuf:"bytes,1,opt,name=subject"`
+	xxx_hidden_State   isHandlerDeadlinesFailing_State `protobuf_oneof:"state"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
 }
 
 func (x *HandlerDeadlinesFailing) Reset() {
@@ -607,20 +1118,42 @@ func (x *HandlerDeadlinesFailing) GetSubject() *HandlerMessageTypeSubject {
 	return nil
 }
 
-func (x *HandlerDeadlinesFailing) GetCurrentCount() uint64 {
+func (x *HandlerDeadlinesFailing) GetDeadlines() *CurrentCount {
 	if x != nil {
-		return x.xxx_hidden_CurrentCount
+		if x, ok := x.xxx_hidden_State.(*handlerDeadlinesFailing_Deadlines); ok {
+			return x.Deadlines
+		}
 	}
-	return 0
+	return nil
+}
+
+func (x *HandlerDeadlinesFailing) GetTombstone() *Tombstone {
+	if x != nil {
+		if x, ok := x.xxx_hidden_State.(*handlerDeadlinesFailing_Tombstone); ok {
+			return x.Tombstone
+		}
+	}
+	return nil
 }
 
 func (x *HandlerDeadlinesFailing) SetSubject(v *HandlerMessageTypeSubject) {
 	x.xxx_hidden_Subject = v
 }
 
-func (x *HandlerDeadlinesFailing) SetCurrentCount(v uint64) {
-	x.xxx_hidden_CurrentCount = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 2)
+func (x *HandlerDeadlinesFailing) SetDeadlines(v *CurrentCount) {
+	if v == nil {
+		x.xxx_hidden_State = nil
+		return
+	}
+	x.xxx_hidden_State = &handlerDeadlinesFailing_Deadlines{v}
+}
+
+func (x *HandlerDeadlinesFailing) SetTombstone(v *Tombstone) {
+	if v == nil {
+		x.xxx_hidden_State = nil
+		return
+	}
+	x.xxx_hidden_State = &handlerDeadlinesFailing_Tombstone{v}
 }
 
 func (x *HandlerDeadlinesFailing) HasSubject() bool {
@@ -630,20 +1163,65 @@ func (x *HandlerDeadlinesFailing) HasSubject() bool {
 	return x.xxx_hidden_Subject != nil
 }
 
-func (x *HandlerDeadlinesFailing) HasCurrentCount() bool {
+func (x *HandlerDeadlinesFailing) HasState() bool {
 	if x == nil {
 		return false
 	}
-	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+	return x.xxx_hidden_State != nil
+}
+
+func (x *HandlerDeadlinesFailing) HasDeadlines() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_State.(*handlerDeadlinesFailing_Deadlines)
+	return ok
+}
+
+func (x *HandlerDeadlinesFailing) HasTombstone() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_State.(*handlerDeadlinesFailing_Tombstone)
+	return ok
 }
 
 func (x *HandlerDeadlinesFailing) ClearSubject() {
 	x.xxx_hidden_Subject = nil
 }
 
-func (x *HandlerDeadlinesFailing) ClearCurrentCount() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
-	x.xxx_hidden_CurrentCount = 0
+func (x *HandlerDeadlinesFailing) ClearState() {
+	x.xxx_hidden_State = nil
+}
+
+func (x *HandlerDeadlinesFailing) ClearDeadlines() {
+	if _, ok := x.xxx_hidden_State.(*handlerDeadlinesFailing_Deadlines); ok {
+		x.xxx_hidden_State = nil
+	}
+}
+
+func (x *HandlerDeadlinesFailing) ClearTombstone() {
+	if _, ok := x.xxx_hidden_State.(*handlerDeadlinesFailing_Tombstone); ok {
+		x.xxx_hidden_State = nil
+	}
+}
+
+const HandlerDeadlinesFailing_State_not_set_case case_HandlerDeadlinesFailing_State = 0
+const HandlerDeadlinesFailing_Deadlines_case case_HandlerDeadlinesFailing_State = 2
+const HandlerDeadlinesFailing_Tombstone_case case_HandlerDeadlinesFailing_State = 3
+
+func (x *HandlerDeadlinesFailing) WhichState() case_HandlerDeadlinesFailing_State {
+	if x == nil {
+		return HandlerDeadlinesFailing_State_not_set_case
+	}
+	switch x.xxx_hidden_State.(type) {
+	case *handlerDeadlinesFailing_Deadlines:
+		return HandlerDeadlinesFailing_Deadlines_case
+	case *handlerDeadlinesFailing_Tombstone:
+		return HandlerDeadlinesFailing_Tombstone_case
+	default:
+		return HandlerDeadlinesFailing_State_not_set_case
+	}
 }
 
 type HandlerDeadlinesFailing_builder struct {
@@ -651,10 +1229,16 @@ type HandlerDeadlinesFailing_builder struct {
 
 	// Subject identifies the handler and the type of deadline that is counted.
 	Subject *HandlerMessageTypeSubject
-	// CurrentCount is the number of the handler's deadlines that are waiting to
-	// be delivered, and that have had at least one failed delivery attempt. It is
-	// absent when the engine has stopped reporting this metric for the subject.
-	CurrentCount *uint64
+	// State is either the metric's value or a tombstone.
+
+	// Fields of oneof xxx_hidden_State:
+	// Deadlines is the number of the handler's deadlines that are waiting to be
+	// delivered, and that have had at least one failed delivery attempt.
+	Deadlines *CurrentCount
+	// Tombstone is set when the engine has stopped reporting this metric for
+	// the subject.
+	Tombstone *Tombstone
+	// -- end of xxx_hidden_State
 }
 
 func (b0 HandlerDeadlinesFailing_builder) Build() *HandlerDeadlinesFailing {
@@ -662,24 +1246,54 @@ func (b0 HandlerDeadlinesFailing_builder) Build() *HandlerDeadlinesFailing {
 	b, x := &b0, m0
 	_, _ = b, x
 	x.xxx_hidden_Subject = b.Subject
-	if b.CurrentCount != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 2)
-		x.xxx_hidden_CurrentCount = *b.CurrentCount
+	if b.Deadlines != nil {
+		x.xxx_hidden_State = &handlerDeadlinesFailing_Deadlines{b.Deadlines}
+	}
+	if b.Tombstone != nil {
+		x.xxx_hidden_State = &handlerDeadlinesFailing_Tombstone{b.Tombstone}
 	}
 	return m0
 }
+
+type case_HandlerDeadlinesFailing_State protoreflect.FieldNumber
+
+func (x case_HandlerDeadlinesFailing_State) String() string {
+	md := file_github_com_dogmatiq_protobuf_metricsgrpc_sample_handler_proto_msgTypes[5].Descriptor()
+	if x == 0 {
+		return "not set"
+	}
+	return protoimpl.X.MessageFieldStringOf(md, protoreflect.FieldNumber(x))
+}
+
+type isHandlerDeadlinesFailing_State interface {
+	isHandlerDeadlinesFailing_State()
+}
+
+type handlerDeadlinesFailing_Deadlines struct {
+	// Deadlines is the number of the handler's deadlines that are waiting to be
+	// delivered, and that have had at least one failed delivery attempt.
+	Deadlines *CurrentCount `protobuf:"bytes,2,opt,name=deadlines,oneof"`
+}
+
+type handlerDeadlinesFailing_Tombstone struct {
+	// Tombstone is set when the engine has stopped reporting this metric for
+	// the subject.
+	Tombstone *Tombstone `protobuf:"bytes,3,opt,name=tombstone,oneof"`
+}
+
+func (*handlerDeadlinesFailing_Deadlines) isHandlerDeadlinesFailing_State() {}
+
+func (*handlerDeadlinesFailing_Tombstone) isHandlerDeadlinesFailing_State() {}
 
 // HandlerDeadlinesHandled is the cumulative count of the deadlines of a
 // specific type that have been handled successfully. Each handler has its own
 // count, even when several handlers have a route for the same deadline type.
 type HandlerDeadlinesHandled struct {
-	state                      protoimpl.MessageState     `protogen:"opaque.v1"`
-	xxx_hidden_Subject         *HandlerMessageTypeSubject `protobuf:"bytes,1,opt,name=subject"`
-	xxx_hidden_CumulativeCount uint64                     `protobuf:"varint,2,opt,name=cumulative_count,json=cumulativeCount"`
-	XXX_raceDetectHookData     protoimpl.RaceDetectHookData
-	XXX_presence               [1]uint32
-	unknownFields              protoimpl.UnknownFields
-	sizeCache                  protoimpl.SizeCache
+	state              protoimpl.MessageState          `protogen:"opaque.v1"`
+	xxx_hidden_Subject *HandlerMessageTypeSubject      `protobuf:"bytes,1,opt,name=subject"`
+	xxx_hidden_State   isHandlerDeadlinesHandled_State `protobuf_oneof:"state"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
 }
 
 func (x *HandlerDeadlinesHandled) Reset() {
@@ -714,20 +1328,42 @@ func (x *HandlerDeadlinesHandled) GetSubject() *HandlerMessageTypeSubject {
 	return nil
 }
 
-func (x *HandlerDeadlinesHandled) GetCumulativeCount() uint64 {
+func (x *HandlerDeadlinesHandled) GetDeadlines() *CumulativeCount {
 	if x != nil {
-		return x.xxx_hidden_CumulativeCount
+		if x, ok := x.xxx_hidden_State.(*handlerDeadlinesHandled_Deadlines); ok {
+			return x.Deadlines
+		}
 	}
-	return 0
+	return nil
+}
+
+func (x *HandlerDeadlinesHandled) GetTombstone() *Tombstone {
+	if x != nil {
+		if x, ok := x.xxx_hidden_State.(*handlerDeadlinesHandled_Tombstone); ok {
+			return x.Tombstone
+		}
+	}
+	return nil
 }
 
 func (x *HandlerDeadlinesHandled) SetSubject(v *HandlerMessageTypeSubject) {
 	x.xxx_hidden_Subject = v
 }
 
-func (x *HandlerDeadlinesHandled) SetCumulativeCount(v uint64) {
-	x.xxx_hidden_CumulativeCount = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 2)
+func (x *HandlerDeadlinesHandled) SetDeadlines(v *CumulativeCount) {
+	if v == nil {
+		x.xxx_hidden_State = nil
+		return
+	}
+	x.xxx_hidden_State = &handlerDeadlinesHandled_Deadlines{v}
+}
+
+func (x *HandlerDeadlinesHandled) SetTombstone(v *Tombstone) {
+	if v == nil {
+		x.xxx_hidden_State = nil
+		return
+	}
+	x.xxx_hidden_State = &handlerDeadlinesHandled_Tombstone{v}
 }
 
 func (x *HandlerDeadlinesHandled) HasSubject() bool {
@@ -737,20 +1373,65 @@ func (x *HandlerDeadlinesHandled) HasSubject() bool {
 	return x.xxx_hidden_Subject != nil
 }
 
-func (x *HandlerDeadlinesHandled) HasCumulativeCount() bool {
+func (x *HandlerDeadlinesHandled) HasState() bool {
 	if x == nil {
 		return false
 	}
-	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+	return x.xxx_hidden_State != nil
+}
+
+func (x *HandlerDeadlinesHandled) HasDeadlines() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_State.(*handlerDeadlinesHandled_Deadlines)
+	return ok
+}
+
+func (x *HandlerDeadlinesHandled) HasTombstone() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_State.(*handlerDeadlinesHandled_Tombstone)
+	return ok
 }
 
 func (x *HandlerDeadlinesHandled) ClearSubject() {
 	x.xxx_hidden_Subject = nil
 }
 
-func (x *HandlerDeadlinesHandled) ClearCumulativeCount() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
-	x.xxx_hidden_CumulativeCount = 0
+func (x *HandlerDeadlinesHandled) ClearState() {
+	x.xxx_hidden_State = nil
+}
+
+func (x *HandlerDeadlinesHandled) ClearDeadlines() {
+	if _, ok := x.xxx_hidden_State.(*handlerDeadlinesHandled_Deadlines); ok {
+		x.xxx_hidden_State = nil
+	}
+}
+
+func (x *HandlerDeadlinesHandled) ClearTombstone() {
+	if _, ok := x.xxx_hidden_State.(*handlerDeadlinesHandled_Tombstone); ok {
+		x.xxx_hidden_State = nil
+	}
+}
+
+const HandlerDeadlinesHandled_State_not_set_case case_HandlerDeadlinesHandled_State = 0
+const HandlerDeadlinesHandled_Deadlines_case case_HandlerDeadlinesHandled_State = 2
+const HandlerDeadlinesHandled_Tombstone_case case_HandlerDeadlinesHandled_State = 3
+
+func (x *HandlerDeadlinesHandled) WhichState() case_HandlerDeadlinesHandled_State {
+	if x == nil {
+		return HandlerDeadlinesHandled_State_not_set_case
+	}
+	switch x.xxx_hidden_State.(type) {
+	case *handlerDeadlinesHandled_Deadlines:
+		return HandlerDeadlinesHandled_Deadlines_case
+	case *handlerDeadlinesHandled_Tombstone:
+		return HandlerDeadlinesHandled_Tombstone_case
+	default:
+		return HandlerDeadlinesHandled_State_not_set_case
+	}
 }
 
 type HandlerDeadlinesHandled_builder struct {
@@ -758,10 +1439,16 @@ type HandlerDeadlinesHandled_builder struct {
 
 	// Subject identifies the handler and the type of deadline that is counted.
 	Subject *HandlerMessageTypeSubject
-	// CumulativeCount is the number of deadlines that the handler has handled
-	// successfully. It is absent when the engine has stopped reporting this
-	// metric for the subject.
-	CumulativeCount *uint64
+	// State is either the metric's value or a tombstone.
+
+	// Fields of oneof xxx_hidden_State:
+	// Deadlines is the number of deadlines that the handler has handled
+	// successfully.
+	Deadlines *CumulativeCount
+	// Tombstone is set when the engine has stopped reporting this metric for
+	// the subject.
+	Tombstone *Tombstone
+	// -- end of xxx_hidden_State
 }
 
 func (b0 HandlerDeadlinesHandled_builder) Build() *HandlerDeadlinesHandled {
@@ -769,12 +1456,44 @@ func (b0 HandlerDeadlinesHandled_builder) Build() *HandlerDeadlinesHandled {
 	b, x := &b0, m0
 	_, _ = b, x
 	x.xxx_hidden_Subject = b.Subject
-	if b.CumulativeCount != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 2)
-		x.xxx_hidden_CumulativeCount = *b.CumulativeCount
+	if b.Deadlines != nil {
+		x.xxx_hidden_State = &handlerDeadlinesHandled_Deadlines{b.Deadlines}
+	}
+	if b.Tombstone != nil {
+		x.xxx_hidden_State = &handlerDeadlinesHandled_Tombstone{b.Tombstone}
 	}
 	return m0
 }
+
+type case_HandlerDeadlinesHandled_State protoreflect.FieldNumber
+
+func (x case_HandlerDeadlinesHandled_State) String() string {
+	md := file_github_com_dogmatiq_protobuf_metricsgrpc_sample_handler_proto_msgTypes[6].Descriptor()
+	if x == 0 {
+		return "not set"
+	}
+	return protoimpl.X.MessageFieldStringOf(md, protoreflect.FieldNumber(x))
+}
+
+type isHandlerDeadlinesHandled_State interface {
+	isHandlerDeadlinesHandled_State()
+}
+
+type handlerDeadlinesHandled_Deadlines struct {
+	// Deadlines is the number of deadlines that the handler has handled
+	// successfully.
+	Deadlines *CumulativeCount `protobuf:"bytes,2,opt,name=deadlines,oneof"`
+}
+
+type handlerDeadlinesHandled_Tombstone struct {
+	// Tombstone is set when the engine has stopped reporting this metric for
+	// the subject.
+	Tombstone *Tombstone `protobuf:"bytes,3,opt,name=tombstone,oneof"`
+}
+
+func (*handlerDeadlinesHandled_Deadlines) isHandlerDeadlinesHandled_State() {}
+
+func (*handlerDeadlinesHandled_Tombstone) isHandlerDeadlinesHandled_State() {}
 
 // HandlerDeadlinesCanceled is the cumulative count of the deadlines of a
 // specific type that were canceled. Each handler has its own count, even when
@@ -783,13 +1502,11 @@ func (b0 HandlerDeadlinesHandled_builder) Build() *HandlerDeadlinesHandled {
 // A deadline is canceled when the engine removes it before it is handled, such
 // as when the process instance that scheduled it ends.
 type HandlerDeadlinesCanceled struct {
-	state                      protoimpl.MessageState     `protogen:"opaque.v1"`
-	xxx_hidden_Subject         *HandlerMessageTypeSubject `protobuf:"bytes,1,opt,name=subject"`
-	xxx_hidden_CumulativeCount uint64                     `protobuf:"varint,2,opt,name=cumulative_count,json=cumulativeCount"`
-	XXX_raceDetectHookData     protoimpl.RaceDetectHookData
-	XXX_presence               [1]uint32
-	unknownFields              protoimpl.UnknownFields
-	sizeCache                  protoimpl.SizeCache
+	state              protoimpl.MessageState           `protogen:"opaque.v1"`
+	xxx_hidden_Subject *HandlerMessageTypeSubject       `protobuf:"bytes,1,opt,name=subject"`
+	xxx_hidden_State   isHandlerDeadlinesCanceled_State `protobuf_oneof:"state"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
 }
 
 func (x *HandlerDeadlinesCanceled) Reset() {
@@ -824,20 +1541,42 @@ func (x *HandlerDeadlinesCanceled) GetSubject() *HandlerMessageTypeSubject {
 	return nil
 }
 
-func (x *HandlerDeadlinesCanceled) GetCumulativeCount() uint64 {
+func (x *HandlerDeadlinesCanceled) GetDeadlines() *CumulativeCount {
 	if x != nil {
-		return x.xxx_hidden_CumulativeCount
+		if x, ok := x.xxx_hidden_State.(*handlerDeadlinesCanceled_Deadlines); ok {
+			return x.Deadlines
+		}
 	}
-	return 0
+	return nil
+}
+
+func (x *HandlerDeadlinesCanceled) GetTombstone() *Tombstone {
+	if x != nil {
+		if x, ok := x.xxx_hidden_State.(*handlerDeadlinesCanceled_Tombstone); ok {
+			return x.Tombstone
+		}
+	}
+	return nil
 }
 
 func (x *HandlerDeadlinesCanceled) SetSubject(v *HandlerMessageTypeSubject) {
 	x.xxx_hidden_Subject = v
 }
 
-func (x *HandlerDeadlinesCanceled) SetCumulativeCount(v uint64) {
-	x.xxx_hidden_CumulativeCount = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 2)
+func (x *HandlerDeadlinesCanceled) SetDeadlines(v *CumulativeCount) {
+	if v == nil {
+		x.xxx_hidden_State = nil
+		return
+	}
+	x.xxx_hidden_State = &handlerDeadlinesCanceled_Deadlines{v}
+}
+
+func (x *HandlerDeadlinesCanceled) SetTombstone(v *Tombstone) {
+	if v == nil {
+		x.xxx_hidden_State = nil
+		return
+	}
+	x.xxx_hidden_State = &handlerDeadlinesCanceled_Tombstone{v}
 }
 
 func (x *HandlerDeadlinesCanceled) HasSubject() bool {
@@ -847,20 +1586,65 @@ func (x *HandlerDeadlinesCanceled) HasSubject() bool {
 	return x.xxx_hidden_Subject != nil
 }
 
-func (x *HandlerDeadlinesCanceled) HasCumulativeCount() bool {
+func (x *HandlerDeadlinesCanceled) HasState() bool {
 	if x == nil {
 		return false
 	}
-	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+	return x.xxx_hidden_State != nil
+}
+
+func (x *HandlerDeadlinesCanceled) HasDeadlines() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_State.(*handlerDeadlinesCanceled_Deadlines)
+	return ok
+}
+
+func (x *HandlerDeadlinesCanceled) HasTombstone() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_State.(*handlerDeadlinesCanceled_Tombstone)
+	return ok
 }
 
 func (x *HandlerDeadlinesCanceled) ClearSubject() {
 	x.xxx_hidden_Subject = nil
 }
 
-func (x *HandlerDeadlinesCanceled) ClearCumulativeCount() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
-	x.xxx_hidden_CumulativeCount = 0
+func (x *HandlerDeadlinesCanceled) ClearState() {
+	x.xxx_hidden_State = nil
+}
+
+func (x *HandlerDeadlinesCanceled) ClearDeadlines() {
+	if _, ok := x.xxx_hidden_State.(*handlerDeadlinesCanceled_Deadlines); ok {
+		x.xxx_hidden_State = nil
+	}
+}
+
+func (x *HandlerDeadlinesCanceled) ClearTombstone() {
+	if _, ok := x.xxx_hidden_State.(*handlerDeadlinesCanceled_Tombstone); ok {
+		x.xxx_hidden_State = nil
+	}
+}
+
+const HandlerDeadlinesCanceled_State_not_set_case case_HandlerDeadlinesCanceled_State = 0
+const HandlerDeadlinesCanceled_Deadlines_case case_HandlerDeadlinesCanceled_State = 2
+const HandlerDeadlinesCanceled_Tombstone_case case_HandlerDeadlinesCanceled_State = 3
+
+func (x *HandlerDeadlinesCanceled) WhichState() case_HandlerDeadlinesCanceled_State {
+	if x == nil {
+		return HandlerDeadlinesCanceled_State_not_set_case
+	}
+	switch x.xxx_hidden_State.(type) {
+	case *handlerDeadlinesCanceled_Deadlines:
+		return HandlerDeadlinesCanceled_Deadlines_case
+	case *handlerDeadlinesCanceled_Tombstone:
+		return HandlerDeadlinesCanceled_Tombstone_case
+	default:
+		return HandlerDeadlinesCanceled_State_not_set_case
+	}
 }
 
 type HandlerDeadlinesCanceled_builder struct {
@@ -868,10 +1652,15 @@ type HandlerDeadlinesCanceled_builder struct {
 
 	// Subject identifies the handler and the type of deadline that is counted.
 	Subject *HandlerMessageTypeSubject
-	// CumulativeCount is the number of the handler's deadlines that were
-	// canceled. It is absent when the engine has stopped reporting this metric
-	// for the subject.
-	CumulativeCount *uint64
+	// State is either the metric's value or a tombstone.
+
+	// Fields of oneof xxx_hidden_State:
+	// Deadlines is the number of the handler's deadlines that were canceled.
+	Deadlines *CumulativeCount
+	// Tombstone is set when the engine has stopped reporting this metric for
+	// the subject.
+	Tombstone *Tombstone
+	// -- end of xxx_hidden_State
 }
 
 func (b0 HandlerDeadlinesCanceled_builder) Build() *HandlerDeadlinesCanceled {
@@ -879,23 +1668,52 @@ func (b0 HandlerDeadlinesCanceled_builder) Build() *HandlerDeadlinesCanceled {
 	b, x := &b0, m0
 	_, _ = b, x
 	x.xxx_hidden_Subject = b.Subject
-	if b.CumulativeCount != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 2)
-		x.xxx_hidden_CumulativeCount = *b.CumulativeCount
+	if b.Deadlines != nil {
+		x.xxx_hidden_State = &handlerDeadlinesCanceled_Deadlines{b.Deadlines}
+	}
+	if b.Tombstone != nil {
+		x.xxx_hidden_State = &handlerDeadlinesCanceled_Tombstone{b.Tombstone}
 	}
 	return m0
 }
 
+type case_HandlerDeadlinesCanceled_State protoreflect.FieldNumber
+
+func (x case_HandlerDeadlinesCanceled_State) String() string {
+	md := file_github_com_dogmatiq_protobuf_metricsgrpc_sample_handler_proto_msgTypes[7].Descriptor()
+	if x == 0 {
+		return "not set"
+	}
+	return protoimpl.X.MessageFieldStringOf(md, protoreflect.FieldNumber(x))
+}
+
+type isHandlerDeadlinesCanceled_State interface {
+	isHandlerDeadlinesCanceled_State()
+}
+
+type handlerDeadlinesCanceled_Deadlines struct {
+	// Deadlines is the number of the handler's deadlines that were canceled.
+	Deadlines *CumulativeCount `protobuf:"bytes,2,opt,name=deadlines,oneof"`
+}
+
+type handlerDeadlinesCanceled_Tombstone struct {
+	// Tombstone is set when the engine has stopped reporting this metric for
+	// the subject.
+	Tombstone *Tombstone `protobuf:"bytes,3,opt,name=tombstone,oneof"`
+}
+
+func (*handlerDeadlinesCanceled_Deadlines) isHandlerDeadlinesCanceled_State() {}
+
+func (*handlerDeadlinesCanceled_Tombstone) isHandlerDeadlinesCanceled_State() {}
+
 // HandlerEventsRecorded is the cumulative count of the events of a specific
 // type that have been recorded.
 type HandlerEventsRecorded struct {
-	state                      protoimpl.MessageState     `protogen:"opaque.v1"`
-	xxx_hidden_Subject         *HandlerMessageTypeSubject `protobuf:"bytes,1,opt,name=subject"`
-	xxx_hidden_CumulativeCount uint64                     `protobuf:"varint,2,opt,name=cumulative_count,json=cumulativeCount"`
-	XXX_raceDetectHookData     protoimpl.RaceDetectHookData
-	XXX_presence               [1]uint32
-	unknownFields              protoimpl.UnknownFields
-	sizeCache                  protoimpl.SizeCache
+	state              protoimpl.MessageState        `protogen:"opaque.v1"`
+	xxx_hidden_Subject *HandlerMessageTypeSubject    `protobuf:"bytes,1,opt,name=subject"`
+	xxx_hidden_State   isHandlerEventsRecorded_State `protobuf_oneof:"state"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
 }
 
 func (x *HandlerEventsRecorded) Reset() {
@@ -930,20 +1748,42 @@ func (x *HandlerEventsRecorded) GetSubject() *HandlerMessageTypeSubject {
 	return nil
 }
 
-func (x *HandlerEventsRecorded) GetCumulativeCount() uint64 {
+func (x *HandlerEventsRecorded) GetEvents() *CumulativeCount {
 	if x != nil {
-		return x.xxx_hidden_CumulativeCount
+		if x, ok := x.xxx_hidden_State.(*handlerEventsRecorded_Events); ok {
+			return x.Events
+		}
 	}
-	return 0
+	return nil
+}
+
+func (x *HandlerEventsRecorded) GetTombstone() *Tombstone {
+	if x != nil {
+		if x, ok := x.xxx_hidden_State.(*handlerEventsRecorded_Tombstone); ok {
+			return x.Tombstone
+		}
+	}
+	return nil
 }
 
 func (x *HandlerEventsRecorded) SetSubject(v *HandlerMessageTypeSubject) {
 	x.xxx_hidden_Subject = v
 }
 
-func (x *HandlerEventsRecorded) SetCumulativeCount(v uint64) {
-	x.xxx_hidden_CumulativeCount = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 2)
+func (x *HandlerEventsRecorded) SetEvents(v *CumulativeCount) {
+	if v == nil {
+		x.xxx_hidden_State = nil
+		return
+	}
+	x.xxx_hidden_State = &handlerEventsRecorded_Events{v}
+}
+
+func (x *HandlerEventsRecorded) SetTombstone(v *Tombstone) {
+	if v == nil {
+		x.xxx_hidden_State = nil
+		return
+	}
+	x.xxx_hidden_State = &handlerEventsRecorded_Tombstone{v}
 }
 
 func (x *HandlerEventsRecorded) HasSubject() bool {
@@ -953,20 +1793,65 @@ func (x *HandlerEventsRecorded) HasSubject() bool {
 	return x.xxx_hidden_Subject != nil
 }
 
-func (x *HandlerEventsRecorded) HasCumulativeCount() bool {
+func (x *HandlerEventsRecorded) HasState() bool {
 	if x == nil {
 		return false
 	}
-	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+	return x.xxx_hidden_State != nil
+}
+
+func (x *HandlerEventsRecorded) HasEvents() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_State.(*handlerEventsRecorded_Events)
+	return ok
+}
+
+func (x *HandlerEventsRecorded) HasTombstone() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_State.(*handlerEventsRecorded_Tombstone)
+	return ok
 }
 
 func (x *HandlerEventsRecorded) ClearSubject() {
 	x.xxx_hidden_Subject = nil
 }
 
-func (x *HandlerEventsRecorded) ClearCumulativeCount() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
-	x.xxx_hidden_CumulativeCount = 0
+func (x *HandlerEventsRecorded) ClearState() {
+	x.xxx_hidden_State = nil
+}
+
+func (x *HandlerEventsRecorded) ClearEvents() {
+	if _, ok := x.xxx_hidden_State.(*handlerEventsRecorded_Events); ok {
+		x.xxx_hidden_State = nil
+	}
+}
+
+func (x *HandlerEventsRecorded) ClearTombstone() {
+	if _, ok := x.xxx_hidden_State.(*handlerEventsRecorded_Tombstone); ok {
+		x.xxx_hidden_State = nil
+	}
+}
+
+const HandlerEventsRecorded_State_not_set_case case_HandlerEventsRecorded_State = 0
+const HandlerEventsRecorded_Events_case case_HandlerEventsRecorded_State = 2
+const HandlerEventsRecorded_Tombstone_case case_HandlerEventsRecorded_State = 3
+
+func (x *HandlerEventsRecorded) WhichState() case_HandlerEventsRecorded_State {
+	if x == nil {
+		return HandlerEventsRecorded_State_not_set_case
+	}
+	switch x.xxx_hidden_State.(type) {
+	case *handlerEventsRecorded_Events:
+		return HandlerEventsRecorded_Events_case
+	case *handlerEventsRecorded_Tombstone:
+		return HandlerEventsRecorded_Tombstone_case
+	default:
+		return HandlerEventsRecorded_State_not_set_case
+	}
 }
 
 type HandlerEventsRecorded_builder struct {
@@ -974,9 +1859,15 @@ type HandlerEventsRecorded_builder struct {
 
 	// Subject identifies the handler and the type of event that is counted.
 	Subject *HandlerMessageTypeSubject
-	// CumulativeCount is the number of events that have been recorded. It is
-	// absent when the engine has stopped reporting this metric for the subject.
-	CumulativeCount *uint64
+	// State is either the metric's value or a tombstone.
+
+	// Fields of oneof xxx_hidden_State:
+	// Events is the number of events that have been recorded.
+	Events *CumulativeCount
+	// Tombstone is set when the engine has stopped reporting this metric for
+	// the subject.
+	Tombstone *Tombstone
+	// -- end of xxx_hidden_State
 }
 
 func (b0 HandlerEventsRecorded_builder) Build() *HandlerEventsRecorded {
@@ -984,24 +1875,53 @@ func (b0 HandlerEventsRecorded_builder) Build() *HandlerEventsRecorded {
 	b, x := &b0, m0
 	_, _ = b, x
 	x.xxx_hidden_Subject = b.Subject
-	if b.CumulativeCount != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 2)
-		x.xxx_hidden_CumulativeCount = *b.CumulativeCount
+	if b.Events != nil {
+		x.xxx_hidden_State = &handlerEventsRecorded_Events{b.Events}
+	}
+	if b.Tombstone != nil {
+		x.xxx_hidden_State = &handlerEventsRecorded_Tombstone{b.Tombstone}
 	}
 	return m0
 }
+
+type case_HandlerEventsRecorded_State protoreflect.FieldNumber
+
+func (x case_HandlerEventsRecorded_State) String() string {
+	md := file_github_com_dogmatiq_protobuf_metricsgrpc_sample_handler_proto_msgTypes[8].Descriptor()
+	if x == 0 {
+		return "not set"
+	}
+	return protoimpl.X.MessageFieldStringOf(md, protoreflect.FieldNumber(x))
+}
+
+type isHandlerEventsRecorded_State interface {
+	isHandlerEventsRecorded_State()
+}
+
+type handlerEventsRecorded_Events struct {
+	// Events is the number of events that have been recorded.
+	Events *CumulativeCount `protobuf:"bytes,2,opt,name=events,oneof"`
+}
+
+type handlerEventsRecorded_Tombstone struct {
+	// Tombstone is set when the engine has stopped reporting this metric for
+	// the subject.
+	Tombstone *Tombstone `protobuf:"bytes,3,opt,name=tombstone,oneof"`
+}
+
+func (*handlerEventsRecorded_Events) isHandlerEventsRecorded_State() {}
+
+func (*handlerEventsRecorded_Tombstone) isHandlerEventsRecorded_State() {}
 
 // HandlerEventsHandled is the cumulative count of the events of a specific type
 // that have been handled. Each handler has its own count, even when several
 // handlers have a route to receive the same event type.
 type HandlerEventsHandled struct {
-	state                      protoimpl.MessageState     `protogen:"opaque.v1"`
-	xxx_hidden_Subject         *HandlerMessageTypeSubject `protobuf:"bytes,1,opt,name=subject"`
-	xxx_hidden_CumulativeCount uint64                     `protobuf:"varint,2,opt,name=cumulative_count,json=cumulativeCount"`
-	XXX_raceDetectHookData     protoimpl.RaceDetectHookData
-	XXX_presence               [1]uint32
-	unknownFields              protoimpl.UnknownFields
-	sizeCache                  protoimpl.SizeCache
+	state              protoimpl.MessageState       `protogen:"opaque.v1"`
+	xxx_hidden_Subject *HandlerMessageTypeSubject   `protobuf:"bytes,1,opt,name=subject"`
+	xxx_hidden_State   isHandlerEventsHandled_State `protobuf_oneof:"state"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
 }
 
 func (x *HandlerEventsHandled) Reset() {
@@ -1036,20 +1956,42 @@ func (x *HandlerEventsHandled) GetSubject() *HandlerMessageTypeSubject {
 	return nil
 }
 
-func (x *HandlerEventsHandled) GetCumulativeCount() uint64 {
+func (x *HandlerEventsHandled) GetEvents() *CumulativeCount {
 	if x != nil {
-		return x.xxx_hidden_CumulativeCount
+		if x, ok := x.xxx_hidden_State.(*handlerEventsHandled_Events); ok {
+			return x.Events
+		}
 	}
-	return 0
+	return nil
+}
+
+func (x *HandlerEventsHandled) GetTombstone() *Tombstone {
+	if x != nil {
+		if x, ok := x.xxx_hidden_State.(*handlerEventsHandled_Tombstone); ok {
+			return x.Tombstone
+		}
+	}
+	return nil
 }
 
 func (x *HandlerEventsHandled) SetSubject(v *HandlerMessageTypeSubject) {
 	x.xxx_hidden_Subject = v
 }
 
-func (x *HandlerEventsHandled) SetCumulativeCount(v uint64) {
-	x.xxx_hidden_CumulativeCount = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 2)
+func (x *HandlerEventsHandled) SetEvents(v *CumulativeCount) {
+	if v == nil {
+		x.xxx_hidden_State = nil
+		return
+	}
+	x.xxx_hidden_State = &handlerEventsHandled_Events{v}
+}
+
+func (x *HandlerEventsHandled) SetTombstone(v *Tombstone) {
+	if v == nil {
+		x.xxx_hidden_State = nil
+		return
+	}
+	x.xxx_hidden_State = &handlerEventsHandled_Tombstone{v}
 }
 
 func (x *HandlerEventsHandled) HasSubject() bool {
@@ -1059,20 +2001,65 @@ func (x *HandlerEventsHandled) HasSubject() bool {
 	return x.xxx_hidden_Subject != nil
 }
 
-func (x *HandlerEventsHandled) HasCumulativeCount() bool {
+func (x *HandlerEventsHandled) HasState() bool {
 	if x == nil {
 		return false
 	}
-	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+	return x.xxx_hidden_State != nil
+}
+
+func (x *HandlerEventsHandled) HasEvents() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_State.(*handlerEventsHandled_Events)
+	return ok
+}
+
+func (x *HandlerEventsHandled) HasTombstone() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_State.(*handlerEventsHandled_Tombstone)
+	return ok
 }
 
 func (x *HandlerEventsHandled) ClearSubject() {
 	x.xxx_hidden_Subject = nil
 }
 
-func (x *HandlerEventsHandled) ClearCumulativeCount() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
-	x.xxx_hidden_CumulativeCount = 0
+func (x *HandlerEventsHandled) ClearState() {
+	x.xxx_hidden_State = nil
+}
+
+func (x *HandlerEventsHandled) ClearEvents() {
+	if _, ok := x.xxx_hidden_State.(*handlerEventsHandled_Events); ok {
+		x.xxx_hidden_State = nil
+	}
+}
+
+func (x *HandlerEventsHandled) ClearTombstone() {
+	if _, ok := x.xxx_hidden_State.(*handlerEventsHandled_Tombstone); ok {
+		x.xxx_hidden_State = nil
+	}
+}
+
+const HandlerEventsHandled_State_not_set_case case_HandlerEventsHandled_State = 0
+const HandlerEventsHandled_Events_case case_HandlerEventsHandled_State = 2
+const HandlerEventsHandled_Tombstone_case case_HandlerEventsHandled_State = 3
+
+func (x *HandlerEventsHandled) WhichState() case_HandlerEventsHandled_State {
+	if x == nil {
+		return HandlerEventsHandled_State_not_set_case
+	}
+	switch x.xxx_hidden_State.(type) {
+	case *handlerEventsHandled_Events:
+		return HandlerEventsHandled_Events_case
+	case *handlerEventsHandled_Tombstone:
+		return HandlerEventsHandled_Tombstone_case
+	default:
+		return HandlerEventsHandled_State_not_set_case
+	}
 }
 
 type HandlerEventsHandled_builder struct {
@@ -1080,9 +2067,15 @@ type HandlerEventsHandled_builder struct {
 
 	// Subject identifies the handler and the type of event that is counted.
 	Subject *HandlerMessageTypeSubject
-	// CumulativeCount is the number of events that the handler has handled. It is
-	// absent when the engine has stopped reporting this metric for the subject.
-	CumulativeCount *uint64
+	// State is either the metric's value or a tombstone.
+
+	// Fields of oneof xxx_hidden_State:
+	// Events is the number of events that the handler has handled.
+	Events *CumulativeCount
+	// Tombstone is set when the engine has stopped reporting this metric for
+	// the subject.
+	Tombstone *Tombstone
+	// -- end of xxx_hidden_State
 }
 
 func (b0 HandlerEventsHandled_builder) Build() *HandlerEventsHandled {
@@ -1090,12 +2083,43 @@ func (b0 HandlerEventsHandled_builder) Build() *HandlerEventsHandled {
 	b, x := &b0, m0
 	_, _ = b, x
 	x.xxx_hidden_Subject = b.Subject
-	if b.CumulativeCount != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 2)
-		x.xxx_hidden_CumulativeCount = *b.CumulativeCount
+	if b.Events != nil {
+		x.xxx_hidden_State = &handlerEventsHandled_Events{b.Events}
+	}
+	if b.Tombstone != nil {
+		x.xxx_hidden_State = &handlerEventsHandled_Tombstone{b.Tombstone}
 	}
 	return m0
 }
+
+type case_HandlerEventsHandled_State protoreflect.FieldNumber
+
+func (x case_HandlerEventsHandled_State) String() string {
+	md := file_github_com_dogmatiq_protobuf_metricsgrpc_sample_handler_proto_msgTypes[9].Descriptor()
+	if x == 0 {
+		return "not set"
+	}
+	return protoimpl.X.MessageFieldStringOf(md, protoreflect.FieldNumber(x))
+}
+
+type isHandlerEventsHandled_State interface {
+	isHandlerEventsHandled_State()
+}
+
+type handlerEventsHandled_Events struct {
+	// Events is the number of events that the handler has handled.
+	Events *CumulativeCount `protobuf:"bytes,2,opt,name=events,oneof"`
+}
+
+type handlerEventsHandled_Tombstone struct {
+	// Tombstone is set when the engine has stopped reporting this metric for
+	// the subject.
+	Tombstone *Tombstone `protobuf:"bytes,3,opt,name=tombstone,oneof"`
+}
+
+func (*handlerEventsHandled_Events) isHandlerEventsHandled_State() {}
+
+func (*handlerEventsHandled_Tombstone) isHandlerEventsHandled_State() {}
 
 // HandlerEventsFailing is the number of events of a specific type whose
 // delivery is failing. Each handler has its own count, even when several
@@ -1104,13 +2128,11 @@ func (b0 HandlerEventsHandled_builder) Build() *HandlerEventsHandled {
 // An event is failing if the handler has not handled it yet and it has had at
 // least one failed delivery attempt.
 type HandlerEventsFailing struct {
-	state                   protoimpl.MessageState     `protogen:"opaque.v1"`
-	xxx_hidden_Subject      *HandlerMessageTypeSubject `protobuf:"bytes,1,opt,name=subject"`
-	xxx_hidden_CurrentCount uint64                     `protobuf:"varint,2,opt,name=current_count,json=currentCount"`
-	XXX_raceDetectHookData  protoimpl.RaceDetectHookData
-	XXX_presence            [1]uint32
-	unknownFields           protoimpl.UnknownFields
-	sizeCache               protoimpl.SizeCache
+	state              protoimpl.MessageState       `protogen:"opaque.v1"`
+	xxx_hidden_Subject *HandlerMessageTypeSubject   `protobuf:"bytes,1,opt,name=subject"`
+	xxx_hidden_State   isHandlerEventsFailing_State `protobuf_oneof:"state"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
 }
 
 func (x *HandlerEventsFailing) Reset() {
@@ -1145,20 +2167,42 @@ func (x *HandlerEventsFailing) GetSubject() *HandlerMessageTypeSubject {
 	return nil
 }
 
-func (x *HandlerEventsFailing) GetCurrentCount() uint64 {
+func (x *HandlerEventsFailing) GetEvents() *CurrentCount {
 	if x != nil {
-		return x.xxx_hidden_CurrentCount
+		if x, ok := x.xxx_hidden_State.(*handlerEventsFailing_Events); ok {
+			return x.Events
+		}
 	}
-	return 0
+	return nil
+}
+
+func (x *HandlerEventsFailing) GetTombstone() *Tombstone {
+	if x != nil {
+		if x, ok := x.xxx_hidden_State.(*handlerEventsFailing_Tombstone); ok {
+			return x.Tombstone
+		}
+	}
+	return nil
 }
 
 func (x *HandlerEventsFailing) SetSubject(v *HandlerMessageTypeSubject) {
 	x.xxx_hidden_Subject = v
 }
 
-func (x *HandlerEventsFailing) SetCurrentCount(v uint64) {
-	x.xxx_hidden_CurrentCount = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 2)
+func (x *HandlerEventsFailing) SetEvents(v *CurrentCount) {
+	if v == nil {
+		x.xxx_hidden_State = nil
+		return
+	}
+	x.xxx_hidden_State = &handlerEventsFailing_Events{v}
+}
+
+func (x *HandlerEventsFailing) SetTombstone(v *Tombstone) {
+	if v == nil {
+		x.xxx_hidden_State = nil
+		return
+	}
+	x.xxx_hidden_State = &handlerEventsFailing_Tombstone{v}
 }
 
 func (x *HandlerEventsFailing) HasSubject() bool {
@@ -1168,20 +2212,65 @@ func (x *HandlerEventsFailing) HasSubject() bool {
 	return x.xxx_hidden_Subject != nil
 }
 
-func (x *HandlerEventsFailing) HasCurrentCount() bool {
+func (x *HandlerEventsFailing) HasState() bool {
 	if x == nil {
 		return false
 	}
-	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+	return x.xxx_hidden_State != nil
+}
+
+func (x *HandlerEventsFailing) HasEvents() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_State.(*handlerEventsFailing_Events)
+	return ok
+}
+
+func (x *HandlerEventsFailing) HasTombstone() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_State.(*handlerEventsFailing_Tombstone)
+	return ok
 }
 
 func (x *HandlerEventsFailing) ClearSubject() {
 	x.xxx_hidden_Subject = nil
 }
 
-func (x *HandlerEventsFailing) ClearCurrentCount() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
-	x.xxx_hidden_CurrentCount = 0
+func (x *HandlerEventsFailing) ClearState() {
+	x.xxx_hidden_State = nil
+}
+
+func (x *HandlerEventsFailing) ClearEvents() {
+	if _, ok := x.xxx_hidden_State.(*handlerEventsFailing_Events); ok {
+		x.xxx_hidden_State = nil
+	}
+}
+
+func (x *HandlerEventsFailing) ClearTombstone() {
+	if _, ok := x.xxx_hidden_State.(*handlerEventsFailing_Tombstone); ok {
+		x.xxx_hidden_State = nil
+	}
+}
+
+const HandlerEventsFailing_State_not_set_case case_HandlerEventsFailing_State = 0
+const HandlerEventsFailing_Events_case case_HandlerEventsFailing_State = 2
+const HandlerEventsFailing_Tombstone_case case_HandlerEventsFailing_State = 3
+
+func (x *HandlerEventsFailing) WhichState() case_HandlerEventsFailing_State {
+	if x == nil {
+		return HandlerEventsFailing_State_not_set_case
+	}
+	switch x.xxx_hidden_State.(type) {
+	case *handlerEventsFailing_Events:
+		return HandlerEventsFailing_Events_case
+	case *handlerEventsFailing_Tombstone:
+		return HandlerEventsFailing_Tombstone_case
+	default:
+		return HandlerEventsFailing_State_not_set_case
+	}
 }
 
 type HandlerEventsFailing_builder struct {
@@ -1189,10 +2278,16 @@ type HandlerEventsFailing_builder struct {
 
 	// Subject identifies the handler and the type of event that is counted.
 	Subject *HandlerMessageTypeSubject
-	// CurrentCount is the number of events that the handler has not handled yet,
-	// and that have had at least one failed delivery attempt. It is absent when
-	// the engine has stopped reporting this metric for the subject.
-	CurrentCount *uint64
+	// State is either the metric's value or a tombstone.
+
+	// Fields of oneof xxx_hidden_State:
+	// Events is the number of events that the handler has not handled yet, and
+	// that have had at least one failed delivery attempt.
+	Events *CurrentCount
+	// Tombstone is set when the engine has stopped reporting this metric for
+	// the subject.
+	Tombstone *Tombstone
+	// -- end of xxx_hidden_State
 }
 
 func (b0 HandlerEventsFailing_builder) Build() *HandlerEventsFailing {
@@ -1200,23 +2295,53 @@ func (b0 HandlerEventsFailing_builder) Build() *HandlerEventsFailing {
 	b, x := &b0, m0
 	_, _ = b, x
 	x.xxx_hidden_Subject = b.Subject
-	if b.CurrentCount != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 2)
-		x.xxx_hidden_CurrentCount = *b.CurrentCount
+	if b.Events != nil {
+		x.xxx_hidden_State = &handlerEventsFailing_Events{b.Events}
+	}
+	if b.Tombstone != nil {
+		x.xxx_hidden_State = &handlerEventsFailing_Tombstone{b.Tombstone}
 	}
 	return m0
 }
 
+type case_HandlerEventsFailing_State protoreflect.FieldNumber
+
+func (x case_HandlerEventsFailing_State) String() string {
+	md := file_github_com_dogmatiq_protobuf_metricsgrpc_sample_handler_proto_msgTypes[10].Descriptor()
+	if x == 0 {
+		return "not set"
+	}
+	return protoimpl.X.MessageFieldStringOf(md, protoreflect.FieldNumber(x))
+}
+
+type isHandlerEventsFailing_State interface {
+	isHandlerEventsFailing_State()
+}
+
+type handlerEventsFailing_Events struct {
+	// Events is the number of events that the handler has not handled yet, and
+	// that have had at least one failed delivery attempt.
+	Events *CurrentCount `protobuf:"bytes,2,opt,name=events,oneof"`
+}
+
+type handlerEventsFailing_Tombstone struct {
+	// Tombstone is set when the engine has stopped reporting this metric for
+	// the subject.
+	Tombstone *Tombstone `protobuf:"bytes,3,opt,name=tombstone,oneof"`
+}
+
+func (*handlerEventsFailing_Events) isHandlerEventsFailing_State() {}
+
+func (*handlerEventsFailing_Tombstone) isHandlerEventsFailing_State() {}
+
 // ProcessInstancesEnded is the cumulative count of the instances of one process
 // handler that have ended.
 type ProcessInstancesEnded struct {
-	state                      protoimpl.MessageState `protogen:"opaque.v1"`
-	xxx_hidden_Subject         *HandlerSubject        `protobuf:"bytes,1,opt,name=subject"`
-	xxx_hidden_CumulativeCount uint64                 `protobuf:"varint,2,opt,name=cumulative_count,json=cumulativeCount"`
-	XXX_raceDetectHookData     protoimpl.RaceDetectHookData
-	XXX_presence               [1]uint32
-	unknownFields              protoimpl.UnknownFields
-	sizeCache                  protoimpl.SizeCache
+	state              protoimpl.MessageState        `protogen:"opaque.v1"`
+	xxx_hidden_Subject *HandlerSubject               `protobuf:"bytes,1,opt,name=subject"`
+	xxx_hidden_State   isProcessInstancesEnded_State `protobuf_oneof:"state"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
 }
 
 func (x *ProcessInstancesEnded) Reset() {
@@ -1251,20 +2376,42 @@ func (x *ProcessInstancesEnded) GetSubject() *HandlerSubject {
 	return nil
 }
 
-func (x *ProcessInstancesEnded) GetCumulativeCount() uint64 {
+func (x *ProcessInstancesEnded) GetInstances() *CumulativeCount {
 	if x != nil {
-		return x.xxx_hidden_CumulativeCount
+		if x, ok := x.xxx_hidden_State.(*processInstancesEnded_Instances); ok {
+			return x.Instances
+		}
 	}
-	return 0
+	return nil
+}
+
+func (x *ProcessInstancesEnded) GetTombstone() *Tombstone {
+	if x != nil {
+		if x, ok := x.xxx_hidden_State.(*processInstancesEnded_Tombstone); ok {
+			return x.Tombstone
+		}
+	}
+	return nil
 }
 
 func (x *ProcessInstancesEnded) SetSubject(v *HandlerSubject) {
 	x.xxx_hidden_Subject = v
 }
 
-func (x *ProcessInstancesEnded) SetCumulativeCount(v uint64) {
-	x.xxx_hidden_CumulativeCount = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 2)
+func (x *ProcessInstancesEnded) SetInstances(v *CumulativeCount) {
+	if v == nil {
+		x.xxx_hidden_State = nil
+		return
+	}
+	x.xxx_hidden_State = &processInstancesEnded_Instances{v}
+}
+
+func (x *ProcessInstancesEnded) SetTombstone(v *Tombstone) {
+	if v == nil {
+		x.xxx_hidden_State = nil
+		return
+	}
+	x.xxx_hidden_State = &processInstancesEnded_Tombstone{v}
 }
 
 func (x *ProcessInstancesEnded) HasSubject() bool {
@@ -1274,20 +2421,65 @@ func (x *ProcessInstancesEnded) HasSubject() bool {
 	return x.xxx_hidden_Subject != nil
 }
 
-func (x *ProcessInstancesEnded) HasCumulativeCount() bool {
+func (x *ProcessInstancesEnded) HasState() bool {
 	if x == nil {
 		return false
 	}
-	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+	return x.xxx_hidden_State != nil
+}
+
+func (x *ProcessInstancesEnded) HasInstances() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_State.(*processInstancesEnded_Instances)
+	return ok
+}
+
+func (x *ProcessInstancesEnded) HasTombstone() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_State.(*processInstancesEnded_Tombstone)
+	return ok
 }
 
 func (x *ProcessInstancesEnded) ClearSubject() {
 	x.xxx_hidden_Subject = nil
 }
 
-func (x *ProcessInstancesEnded) ClearCumulativeCount() {
-	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
-	x.xxx_hidden_CumulativeCount = 0
+func (x *ProcessInstancesEnded) ClearState() {
+	x.xxx_hidden_State = nil
+}
+
+func (x *ProcessInstancesEnded) ClearInstances() {
+	if _, ok := x.xxx_hidden_State.(*processInstancesEnded_Instances); ok {
+		x.xxx_hidden_State = nil
+	}
+}
+
+func (x *ProcessInstancesEnded) ClearTombstone() {
+	if _, ok := x.xxx_hidden_State.(*processInstancesEnded_Tombstone); ok {
+		x.xxx_hidden_State = nil
+	}
+}
+
+const ProcessInstancesEnded_State_not_set_case case_ProcessInstancesEnded_State = 0
+const ProcessInstancesEnded_Instances_case case_ProcessInstancesEnded_State = 2
+const ProcessInstancesEnded_Tombstone_case case_ProcessInstancesEnded_State = 3
+
+func (x *ProcessInstancesEnded) WhichState() case_ProcessInstancesEnded_State {
+	if x == nil {
+		return ProcessInstancesEnded_State_not_set_case
+	}
+	switch x.xxx_hidden_State.(type) {
+	case *processInstancesEnded_Instances:
+		return ProcessInstancesEnded_Instances_case
+	case *processInstancesEnded_Tombstone:
+		return ProcessInstancesEnded_Tombstone_case
+	default:
+		return ProcessInstancesEnded_State_not_set_case
+	}
 }
 
 type ProcessInstancesEnded_builder struct {
@@ -1295,9 +2487,15 @@ type ProcessInstancesEnded_builder struct {
 
 	// Subject identifies the handler.
 	Subject *HandlerSubject
-	// CumulativeCount is the number of instances that have ended. It is absent
-	// when the engine has stopped reporting this metric for the subject.
-	CumulativeCount *uint64
+	// State is either the metric's value or a tombstone.
+
+	// Fields of oneof xxx_hidden_State:
+	// Instances is the number of instances that have ended.
+	Instances *CumulativeCount
+	// Tombstone is set when the engine has stopped reporting this metric for
+	// the subject.
+	Tombstone *Tombstone
+	// -- end of xxx_hidden_State
 }
 
 func (b0 ProcessInstancesEnded_builder) Build() *ProcessInstancesEnded {
@@ -1305,54 +2503,109 @@ func (b0 ProcessInstancesEnded_builder) Build() *ProcessInstancesEnded {
 	b, x := &b0, m0
 	_, _ = b, x
 	x.xxx_hidden_Subject = b.Subject
-	if b.CumulativeCount != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 2)
-		x.xxx_hidden_CumulativeCount = *b.CumulativeCount
+	if b.Instances != nil {
+		x.xxx_hidden_State = &processInstancesEnded_Instances{b.Instances}
+	}
+	if b.Tombstone != nil {
+		x.xxx_hidden_State = &processInstancesEnded_Tombstone{b.Tombstone}
 	}
 	return m0
 }
+
+type case_ProcessInstancesEnded_State protoreflect.FieldNumber
+
+func (x case_ProcessInstancesEnded_State) String() string {
+	md := file_github_com_dogmatiq_protobuf_metricsgrpc_sample_handler_proto_msgTypes[11].Descriptor()
+	if x == 0 {
+		return "not set"
+	}
+	return protoimpl.X.MessageFieldStringOf(md, protoreflect.FieldNumber(x))
+}
+
+type isProcessInstancesEnded_State interface {
+	isProcessInstancesEnded_State()
+}
+
+type processInstancesEnded_Instances struct {
+	// Instances is the number of instances that have ended.
+	Instances *CumulativeCount `protobuf:"bytes,2,opt,name=instances,oneof"`
+}
+
+type processInstancesEnded_Tombstone struct {
+	// Tombstone is set when the engine has stopped reporting this metric for
+	// the subject.
+	Tombstone *Tombstone `protobuf:"bytes,3,opt,name=tombstone,oneof"`
+}
+
+func (*processInstancesEnded_Instances) isProcessInstancesEnded_State() {}
+
+func (*processInstancesEnded_Tombstone) isProcessInstancesEnded_State() {}
 
 var File_github_com_dogmatiq_protobuf_metricsgrpc_sample_handler_proto protoreflect.FileDescriptor
 
 const file_github_com_dogmatiq_protobuf_metricsgrpc_sample_handler_proto_rawDesc = "" +
 	"\n" +
-	"=github.com/dogmatiq/protobuf/metricsgrpc/sample_handler.proto\x12\x16dogma.metrics.v1alpha1\x1a6github.com/dogmatiq/protobuf/metricsgrpc/subject.proto\"\x8f\x01\n" +
+	"=github.com/dogmatiq/protobuf/metricsgrpc/sample_handler.proto\x12\x16dogma.metrics.v1alpha1\x1a6github.com/dogmatiq/protobuf/metricsgrpc/subject.proto\x1a8github.com/dogmatiq/protobuf/metricsgrpc/tombstone.proto\x1a4github.com/dogmatiq/protobuf/metricsgrpc/value.proto\"\xf3\x01\n" +
 	"\x14HandlerCommandsReady\x12K\n" +
-	"\asubject\x18\x01 \x01(\v21.dogma.metrics.v1alpha1.HandlerMessageTypeSubjectR\asubject\x12*\n" +
-	"\rcurrent_count\x18\x02 \x01(\x04B\x05\xaa\x01\x02\b\x01R\fcurrentCount\"\x91\x01\n" +
+	"\asubject\x18\x01 \x01(\v21.dogma.metrics.v1alpha1.HandlerMessageTypeSubjectR\asubject\x12B\n" +
+	"\bcommands\x18\x02 \x01(\v2$.dogma.metrics.v1alpha1.CurrentCountH\x00R\bcommands\x12A\n" +
+	"\ttombstone\x18\x03 \x01(\v2!.dogma.metrics.v1alpha1.TombstoneH\x00R\ttombstoneB\a\n" +
+	"\x05state\"\xf5\x01\n" +
 	"\x16HandlerCommandsFailing\x12K\n" +
-	"\asubject\x18\x01 \x01(\v21.dogma.metrics.v1alpha1.HandlerMessageTypeSubjectR\asubject\x12*\n" +
-	"\rcurrent_count\x18\x02 \x01(\x04B\x05\xaa\x01\x02\b\x01R\fcurrentCount\"\x97\x01\n" +
+	"\asubject\x18\x01 \x01(\v21.dogma.metrics.v1alpha1.HandlerMessageTypeSubjectR\asubject\x12B\n" +
+	"\bcommands\x18\x02 \x01(\v2$.dogma.metrics.v1alpha1.CurrentCountH\x00R\bcommands\x12A\n" +
+	"\ttombstone\x18\x03 \x01(\v2!.dogma.metrics.v1alpha1.TombstoneH\x00R\ttombstoneB\a\n" +
+	"\x05state\"\xf8\x01\n" +
 	"\x16HandlerCommandsHandled\x12K\n" +
-	"\asubject\x18\x01 \x01(\v21.dogma.metrics.v1alpha1.HandlerMessageTypeSubjectR\asubject\x120\n" +
-	"\x10cumulative_count\x18\x02 \x01(\x04B\x05\xaa\x01\x02\b\x01R\x0fcumulativeCount\"\x94\x01\n" +
+	"\asubject\x18\x01 \x01(\v21.dogma.metrics.v1alpha1.HandlerMessageTypeSubjectR\asubject\x12E\n" +
+	"\bcommands\x18\x02 \x01(\v2'.dogma.metrics.v1alpha1.CumulativeCountH\x00R\bcommands\x12A\n" +
+	"\ttombstone\x18\x03 \x01(\v2!.dogma.metrics.v1alpha1.TombstoneH\x00R\ttombstoneB\a\n" +
+	"\x05state\"\xfa\x01\n" +
 	"\x19HandlerDeadlinesScheduled\x12K\n" +
-	"\asubject\x18\x01 \x01(\v21.dogma.metrics.v1alpha1.HandlerMessageTypeSubjectR\asubject\x12*\n" +
-	"\rcurrent_count\x18\x02 \x01(\x04B\x05\xaa\x01\x02\b\x01R\fcurrentCount\"\x90\x01\n" +
+	"\asubject\x18\x01 \x01(\v21.dogma.metrics.v1alpha1.HandlerMessageTypeSubjectR\asubject\x12D\n" +
+	"\tdeadlines\x18\x02 \x01(\v2$.dogma.metrics.v1alpha1.CurrentCountH\x00R\tdeadlines\x12A\n" +
+	"\ttombstone\x18\x03 \x01(\v2!.dogma.metrics.v1alpha1.TombstoneH\x00R\ttombstoneB\a\n" +
+	"\x05state\"\xf6\x01\n" +
 	"\x15HandlerDeadlinesReady\x12K\n" +
-	"\asubject\x18\x01 \x01(\v21.dogma.metrics.v1alpha1.HandlerMessageTypeSubjectR\asubject\x12*\n" +
-	"\rcurrent_count\x18\x02 \x01(\x04B\x05\xaa\x01\x02\b\x01R\fcurrentCount\"\x92\x01\n" +
+	"\asubject\x18\x01 \x01(\v21.dogma.metrics.v1alpha1.HandlerMessageTypeSubjectR\asubject\x12D\n" +
+	"\tdeadlines\x18\x02 \x01(\v2$.dogma.metrics.v1alpha1.CurrentCountH\x00R\tdeadlines\x12A\n" +
+	"\ttombstone\x18\x03 \x01(\v2!.dogma.metrics.v1alpha1.TombstoneH\x00R\ttombstoneB\a\n" +
+	"\x05state\"\xf8\x01\n" +
 	"\x17HandlerDeadlinesFailing\x12K\n" +
-	"\asubject\x18\x01 \x01(\v21.dogma.metrics.v1alpha1.HandlerMessageTypeSubjectR\asubject\x12*\n" +
-	"\rcurrent_count\x18\x02 \x01(\x04B\x05\xaa\x01\x02\b\x01R\fcurrentCount\"\x98\x01\n" +
+	"\asubject\x18\x01 \x01(\v21.dogma.metrics.v1alpha1.HandlerMessageTypeSubjectR\asubject\x12D\n" +
+	"\tdeadlines\x18\x02 \x01(\v2$.dogma.metrics.v1alpha1.CurrentCountH\x00R\tdeadlines\x12A\n" +
+	"\ttombstone\x18\x03 \x01(\v2!.dogma.metrics.v1alpha1.TombstoneH\x00R\ttombstoneB\a\n" +
+	"\x05state\"\xfb\x01\n" +
 	"\x17HandlerDeadlinesHandled\x12K\n" +
-	"\asubject\x18\x01 \x01(\v21.dogma.metrics.v1alpha1.HandlerMessageTypeSubjectR\asubject\x120\n" +
-	"\x10cumulative_count\x18\x02 \x01(\x04B\x05\xaa\x01\x02\b\x01R\x0fcumulativeCount\"\x99\x01\n" +
+	"\asubject\x18\x01 \x01(\v21.dogma.metrics.v1alpha1.HandlerMessageTypeSubjectR\asubject\x12G\n" +
+	"\tdeadlines\x18\x02 \x01(\v2'.dogma.metrics.v1alpha1.CumulativeCountH\x00R\tdeadlines\x12A\n" +
+	"\ttombstone\x18\x03 \x01(\v2!.dogma.metrics.v1alpha1.TombstoneH\x00R\ttombstoneB\a\n" +
+	"\x05state\"\xfc\x01\n" +
 	"\x18HandlerDeadlinesCanceled\x12K\n" +
-	"\asubject\x18\x01 \x01(\v21.dogma.metrics.v1alpha1.HandlerMessageTypeSubjectR\asubject\x120\n" +
-	"\x10cumulative_count\x18\x02 \x01(\x04B\x05\xaa\x01\x02\b\x01R\x0fcumulativeCount\"\x96\x01\n" +
+	"\asubject\x18\x01 \x01(\v21.dogma.metrics.v1alpha1.HandlerMessageTypeSubjectR\asubject\x12G\n" +
+	"\tdeadlines\x18\x02 \x01(\v2'.dogma.metrics.v1alpha1.CumulativeCountH\x00R\tdeadlines\x12A\n" +
+	"\ttombstone\x18\x03 \x01(\v2!.dogma.metrics.v1alpha1.TombstoneH\x00R\ttombstoneB\a\n" +
+	"\x05state\"\xf3\x01\n" +
 	"\x15HandlerEventsRecorded\x12K\n" +
-	"\asubject\x18\x01 \x01(\v21.dogma.metrics.v1alpha1.HandlerMessageTypeSubjectR\asubject\x120\n" +
-	"\x10cumulative_count\x18\x02 \x01(\x04B\x05\xaa\x01\x02\b\x01R\x0fcumulativeCount\"\x95\x01\n" +
+	"\asubject\x18\x01 \x01(\v21.dogma.metrics.v1alpha1.HandlerMessageTypeSubjectR\asubject\x12A\n" +
+	"\x06events\x18\x02 \x01(\v2'.dogma.metrics.v1alpha1.CumulativeCountH\x00R\x06events\x12A\n" +
+	"\ttombstone\x18\x03 \x01(\v2!.dogma.metrics.v1alpha1.TombstoneH\x00R\ttombstoneB\a\n" +
+	"\x05state\"\xf2\x01\n" +
 	"\x14HandlerEventsHandled\x12K\n" +
-	"\asubject\x18\x01 \x01(\v21.dogma.metrics.v1alpha1.HandlerMessageTypeSubjectR\asubject\x120\n" +
-	"\x10cumulative_count\x18\x02 \x01(\x04B\x05\xaa\x01\x02\b\x01R\x0fcumulativeCount\"\x8f\x01\n" +
+	"\asubject\x18\x01 \x01(\v21.dogma.metrics.v1alpha1.HandlerMessageTypeSubjectR\asubject\x12A\n" +
+	"\x06events\x18\x02 \x01(\v2'.dogma.metrics.v1alpha1.CumulativeCountH\x00R\x06events\x12A\n" +
+	"\ttombstone\x18\x03 \x01(\v2!.dogma.metrics.v1alpha1.TombstoneH\x00R\ttombstoneB\a\n" +
+	"\x05state\"\xef\x01\n" +
 	"\x14HandlerEventsFailing\x12K\n" +
-	"\asubject\x18\x01 \x01(\v21.dogma.metrics.v1alpha1.HandlerMessageTypeSubjectR\asubject\x12*\n" +
-	"\rcurrent_count\x18\x02 \x01(\x04B\x05\xaa\x01\x02\b\x01R\fcurrentCount\"\x8b\x01\n" +
+	"\asubject\x18\x01 \x01(\v21.dogma.metrics.v1alpha1.HandlerMessageTypeSubjectR\asubject\x12>\n" +
+	"\x06events\x18\x02 \x01(\v2$.dogma.metrics.v1alpha1.CurrentCountH\x00R\x06events\x12A\n" +
+	"\ttombstone\x18\x03 \x01(\v2!.dogma.metrics.v1alpha1.TombstoneH\x00R\ttombstoneB\a\n" +
+	"\x05state\"\xee\x01\n" +
 	"\x15ProcessInstancesEnded\x12@\n" +
-	"\asubject\x18\x01 \x01(\v2&.dogma.metrics.v1alpha1.HandlerSubjectR\asubject\x120\n" +
-	"\x10cumulative_count\x18\x02 \x01(\x04B\x05\xaa\x01\x02\b\x01R\x0fcumulativeCountB*Z(github.com/dogmatiq/protobuf/metricsgrpcb\beditionsp\xe9\a"
+	"\asubject\x18\x01 \x01(\v2&.dogma.metrics.v1alpha1.HandlerSubjectR\asubject\x12G\n" +
+	"\tinstances\x18\x02 \x01(\v2'.dogma.metrics.v1alpha1.CumulativeCountH\x00R\tinstances\x12A\n" +
+	"\ttombstone\x18\x03 \x01(\v2!.dogma.metrics.v1alpha1.TombstoneH\x00R\ttombstoneB\a\n" +
+	"\x05stateB*Z(github.com/dogmatiq/protobuf/metricsgrpcb\beditionsp\xe9\a"
 
 var file_github_com_dogmatiq_protobuf_metricsgrpc_sample_handler_proto_msgTypes = make([]protoimpl.MessageInfo, 12)
 var file_github_com_dogmatiq_protobuf_metricsgrpc_sample_handler_proto_goTypes = []any{
@@ -1369,26 +2622,53 @@ var file_github_com_dogmatiq_protobuf_metricsgrpc_sample_handler_proto_goTypes =
 	(*HandlerEventsFailing)(nil),      // 10: dogma.metrics.v1alpha1.HandlerEventsFailing
 	(*ProcessInstancesEnded)(nil),     // 11: dogma.metrics.v1alpha1.ProcessInstancesEnded
 	(*HandlerMessageTypeSubject)(nil), // 12: dogma.metrics.v1alpha1.HandlerMessageTypeSubject
-	(*HandlerSubject)(nil),            // 13: dogma.metrics.v1alpha1.HandlerSubject
+	(*CurrentCount)(nil),              // 13: dogma.metrics.v1alpha1.CurrentCount
+	(*Tombstone)(nil),                 // 14: dogma.metrics.v1alpha1.Tombstone
+	(*CumulativeCount)(nil),           // 15: dogma.metrics.v1alpha1.CumulativeCount
+	(*HandlerSubject)(nil),            // 16: dogma.metrics.v1alpha1.HandlerSubject
 }
 var file_github_com_dogmatiq_protobuf_metricsgrpc_sample_handler_proto_depIdxs = []int32{
 	12, // 0: dogma.metrics.v1alpha1.HandlerCommandsReady.subject:type_name -> dogma.metrics.v1alpha1.HandlerMessageTypeSubject
-	12, // 1: dogma.metrics.v1alpha1.HandlerCommandsFailing.subject:type_name -> dogma.metrics.v1alpha1.HandlerMessageTypeSubject
-	12, // 2: dogma.metrics.v1alpha1.HandlerCommandsHandled.subject:type_name -> dogma.metrics.v1alpha1.HandlerMessageTypeSubject
-	12, // 3: dogma.metrics.v1alpha1.HandlerDeadlinesScheduled.subject:type_name -> dogma.metrics.v1alpha1.HandlerMessageTypeSubject
-	12, // 4: dogma.metrics.v1alpha1.HandlerDeadlinesReady.subject:type_name -> dogma.metrics.v1alpha1.HandlerMessageTypeSubject
-	12, // 5: dogma.metrics.v1alpha1.HandlerDeadlinesFailing.subject:type_name -> dogma.metrics.v1alpha1.HandlerMessageTypeSubject
-	12, // 6: dogma.metrics.v1alpha1.HandlerDeadlinesHandled.subject:type_name -> dogma.metrics.v1alpha1.HandlerMessageTypeSubject
-	12, // 7: dogma.metrics.v1alpha1.HandlerDeadlinesCanceled.subject:type_name -> dogma.metrics.v1alpha1.HandlerMessageTypeSubject
-	12, // 8: dogma.metrics.v1alpha1.HandlerEventsRecorded.subject:type_name -> dogma.metrics.v1alpha1.HandlerMessageTypeSubject
-	12, // 9: dogma.metrics.v1alpha1.HandlerEventsHandled.subject:type_name -> dogma.metrics.v1alpha1.HandlerMessageTypeSubject
-	12, // 10: dogma.metrics.v1alpha1.HandlerEventsFailing.subject:type_name -> dogma.metrics.v1alpha1.HandlerMessageTypeSubject
-	13, // 11: dogma.metrics.v1alpha1.ProcessInstancesEnded.subject:type_name -> dogma.metrics.v1alpha1.HandlerSubject
-	12, // [12:12] is the sub-list for method output_type
-	12, // [12:12] is the sub-list for method input_type
-	12, // [12:12] is the sub-list for extension type_name
-	12, // [12:12] is the sub-list for extension extendee
-	0,  // [0:12] is the sub-list for field type_name
+	13, // 1: dogma.metrics.v1alpha1.HandlerCommandsReady.commands:type_name -> dogma.metrics.v1alpha1.CurrentCount
+	14, // 2: dogma.metrics.v1alpha1.HandlerCommandsReady.tombstone:type_name -> dogma.metrics.v1alpha1.Tombstone
+	12, // 3: dogma.metrics.v1alpha1.HandlerCommandsFailing.subject:type_name -> dogma.metrics.v1alpha1.HandlerMessageTypeSubject
+	13, // 4: dogma.metrics.v1alpha1.HandlerCommandsFailing.commands:type_name -> dogma.metrics.v1alpha1.CurrentCount
+	14, // 5: dogma.metrics.v1alpha1.HandlerCommandsFailing.tombstone:type_name -> dogma.metrics.v1alpha1.Tombstone
+	12, // 6: dogma.metrics.v1alpha1.HandlerCommandsHandled.subject:type_name -> dogma.metrics.v1alpha1.HandlerMessageTypeSubject
+	15, // 7: dogma.metrics.v1alpha1.HandlerCommandsHandled.commands:type_name -> dogma.metrics.v1alpha1.CumulativeCount
+	14, // 8: dogma.metrics.v1alpha1.HandlerCommandsHandled.tombstone:type_name -> dogma.metrics.v1alpha1.Tombstone
+	12, // 9: dogma.metrics.v1alpha1.HandlerDeadlinesScheduled.subject:type_name -> dogma.metrics.v1alpha1.HandlerMessageTypeSubject
+	13, // 10: dogma.metrics.v1alpha1.HandlerDeadlinesScheduled.deadlines:type_name -> dogma.metrics.v1alpha1.CurrentCount
+	14, // 11: dogma.metrics.v1alpha1.HandlerDeadlinesScheduled.tombstone:type_name -> dogma.metrics.v1alpha1.Tombstone
+	12, // 12: dogma.metrics.v1alpha1.HandlerDeadlinesReady.subject:type_name -> dogma.metrics.v1alpha1.HandlerMessageTypeSubject
+	13, // 13: dogma.metrics.v1alpha1.HandlerDeadlinesReady.deadlines:type_name -> dogma.metrics.v1alpha1.CurrentCount
+	14, // 14: dogma.metrics.v1alpha1.HandlerDeadlinesReady.tombstone:type_name -> dogma.metrics.v1alpha1.Tombstone
+	12, // 15: dogma.metrics.v1alpha1.HandlerDeadlinesFailing.subject:type_name -> dogma.metrics.v1alpha1.HandlerMessageTypeSubject
+	13, // 16: dogma.metrics.v1alpha1.HandlerDeadlinesFailing.deadlines:type_name -> dogma.metrics.v1alpha1.CurrentCount
+	14, // 17: dogma.metrics.v1alpha1.HandlerDeadlinesFailing.tombstone:type_name -> dogma.metrics.v1alpha1.Tombstone
+	12, // 18: dogma.metrics.v1alpha1.HandlerDeadlinesHandled.subject:type_name -> dogma.metrics.v1alpha1.HandlerMessageTypeSubject
+	15, // 19: dogma.metrics.v1alpha1.HandlerDeadlinesHandled.deadlines:type_name -> dogma.metrics.v1alpha1.CumulativeCount
+	14, // 20: dogma.metrics.v1alpha1.HandlerDeadlinesHandled.tombstone:type_name -> dogma.metrics.v1alpha1.Tombstone
+	12, // 21: dogma.metrics.v1alpha1.HandlerDeadlinesCanceled.subject:type_name -> dogma.metrics.v1alpha1.HandlerMessageTypeSubject
+	15, // 22: dogma.metrics.v1alpha1.HandlerDeadlinesCanceled.deadlines:type_name -> dogma.metrics.v1alpha1.CumulativeCount
+	14, // 23: dogma.metrics.v1alpha1.HandlerDeadlinesCanceled.tombstone:type_name -> dogma.metrics.v1alpha1.Tombstone
+	12, // 24: dogma.metrics.v1alpha1.HandlerEventsRecorded.subject:type_name -> dogma.metrics.v1alpha1.HandlerMessageTypeSubject
+	15, // 25: dogma.metrics.v1alpha1.HandlerEventsRecorded.events:type_name -> dogma.metrics.v1alpha1.CumulativeCount
+	14, // 26: dogma.metrics.v1alpha1.HandlerEventsRecorded.tombstone:type_name -> dogma.metrics.v1alpha1.Tombstone
+	12, // 27: dogma.metrics.v1alpha1.HandlerEventsHandled.subject:type_name -> dogma.metrics.v1alpha1.HandlerMessageTypeSubject
+	15, // 28: dogma.metrics.v1alpha1.HandlerEventsHandled.events:type_name -> dogma.metrics.v1alpha1.CumulativeCount
+	14, // 29: dogma.metrics.v1alpha1.HandlerEventsHandled.tombstone:type_name -> dogma.metrics.v1alpha1.Tombstone
+	12, // 30: dogma.metrics.v1alpha1.HandlerEventsFailing.subject:type_name -> dogma.metrics.v1alpha1.HandlerMessageTypeSubject
+	13, // 31: dogma.metrics.v1alpha1.HandlerEventsFailing.events:type_name -> dogma.metrics.v1alpha1.CurrentCount
+	14, // 32: dogma.metrics.v1alpha1.HandlerEventsFailing.tombstone:type_name -> dogma.metrics.v1alpha1.Tombstone
+	16, // 33: dogma.metrics.v1alpha1.ProcessInstancesEnded.subject:type_name -> dogma.metrics.v1alpha1.HandlerSubject
+	15, // 34: dogma.metrics.v1alpha1.ProcessInstancesEnded.instances:type_name -> dogma.metrics.v1alpha1.CumulativeCount
+	14, // 35: dogma.metrics.v1alpha1.ProcessInstancesEnded.tombstone:type_name -> dogma.metrics.v1alpha1.Tombstone
+	36, // [36:36] is the sub-list for method output_type
+	36, // [36:36] is the sub-list for method input_type
+	36, // [36:36] is the sub-list for extension type_name
+	36, // [36:36] is the sub-list for extension extendee
+	0,  // [0:36] is the sub-list for field type_name
 }
 
 func init() { file_github_com_dogmatiq_protobuf_metricsgrpc_sample_handler_proto_init() }
@@ -1397,6 +2677,56 @@ func file_github_com_dogmatiq_protobuf_metricsgrpc_sample_handler_proto_init() {
 		return
 	}
 	file_github_com_dogmatiq_protobuf_metricsgrpc_subject_proto_init()
+	file_github_com_dogmatiq_protobuf_metricsgrpc_tombstone_proto_init()
+	file_github_com_dogmatiq_protobuf_metricsgrpc_value_proto_init()
+	file_github_com_dogmatiq_protobuf_metricsgrpc_sample_handler_proto_msgTypes[0].OneofWrappers = []any{
+		(*handlerCommandsReady_Commands)(nil),
+		(*handlerCommandsReady_Tombstone)(nil),
+	}
+	file_github_com_dogmatiq_protobuf_metricsgrpc_sample_handler_proto_msgTypes[1].OneofWrappers = []any{
+		(*handlerCommandsFailing_Commands)(nil),
+		(*handlerCommandsFailing_Tombstone)(nil),
+	}
+	file_github_com_dogmatiq_protobuf_metricsgrpc_sample_handler_proto_msgTypes[2].OneofWrappers = []any{
+		(*handlerCommandsHandled_Commands)(nil),
+		(*handlerCommandsHandled_Tombstone)(nil),
+	}
+	file_github_com_dogmatiq_protobuf_metricsgrpc_sample_handler_proto_msgTypes[3].OneofWrappers = []any{
+		(*handlerDeadlinesScheduled_Deadlines)(nil),
+		(*handlerDeadlinesScheduled_Tombstone)(nil),
+	}
+	file_github_com_dogmatiq_protobuf_metricsgrpc_sample_handler_proto_msgTypes[4].OneofWrappers = []any{
+		(*handlerDeadlinesReady_Deadlines)(nil),
+		(*handlerDeadlinesReady_Tombstone)(nil),
+	}
+	file_github_com_dogmatiq_protobuf_metricsgrpc_sample_handler_proto_msgTypes[5].OneofWrappers = []any{
+		(*handlerDeadlinesFailing_Deadlines)(nil),
+		(*handlerDeadlinesFailing_Tombstone)(nil),
+	}
+	file_github_com_dogmatiq_protobuf_metricsgrpc_sample_handler_proto_msgTypes[6].OneofWrappers = []any{
+		(*handlerDeadlinesHandled_Deadlines)(nil),
+		(*handlerDeadlinesHandled_Tombstone)(nil),
+	}
+	file_github_com_dogmatiq_protobuf_metricsgrpc_sample_handler_proto_msgTypes[7].OneofWrappers = []any{
+		(*handlerDeadlinesCanceled_Deadlines)(nil),
+		(*handlerDeadlinesCanceled_Tombstone)(nil),
+	}
+	file_github_com_dogmatiq_protobuf_metricsgrpc_sample_handler_proto_msgTypes[8].OneofWrappers = []any{
+		(*handlerEventsRecorded_Events)(nil),
+		(*handlerEventsRecorded_Tombstone)(nil),
+	}
+	file_github_com_dogmatiq_protobuf_metricsgrpc_sample_handler_proto_msgTypes[9].OneofWrappers = []any{
+		(*handlerEventsHandled_Events)(nil),
+		(*handlerEventsHandled_Tombstone)(nil),
+	}
+	file_github_com_dogmatiq_protobuf_metricsgrpc_sample_handler_proto_msgTypes[10].OneofWrappers = []any{
+		(*handlerEventsFailing_Events)(nil),
+		(*handlerEventsFailing_Tombstone)(nil),
+	}
+	file_github_com_dogmatiq_protobuf_metricsgrpc_sample_handler_proto_msgTypes[11].OneofWrappers = []any{
+		(*processInstancesEnded_Instances)(nil),
+		(*processInstancesEnded_Tombstone)(nil),
+	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{

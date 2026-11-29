@@ -148,9 +148,12 @@ export const WatchMetricsResponse_PreambleSchema: GenMessage<WatchMetricsRespons
   messageDesc(file_github_com_dogmatiq_protobuf_metricsgrpc_metrics, 2, 0);
 
 /**
- * Sample holds the value of one metric for one subject. A Sample whose value
- * is absent is a tombstone, which means that the engine has stopped reporting
- * that metric for that subject.
+ * Sample holds the state of one metric for one subject. The state is either a
+ * value or a tombstone. The engine sends a tombstone state when it stops
+ * reporting that metric for that subject.
+ *
+ * A Sample whose metric lacks a subject or a state is invalid. The engine
+ * must not send one, and a client that receives one anyway must ignore it.
  *
  * A Sample replaces any earlier Sample of the same metric and subject on the
  * same response stream.
@@ -158,13 +161,7 @@ export const WatchMetricsResponse_PreambleSchema: GenMessage<WatchMetricsRespons
  * The engine chooses how often it measures each metric. It sends a new Sample
  * each time it measures a value that differs from the last one that it sent
  * on the stream for the same metric and subject, including when the new value
- * is zero. A subject whose count falls to zero gets a zero or a tombstone,
- * depending on whether the engine keeps measuring it.
- *
- * Some metrics report a cumulative count, such as the number of events that a
- * handler has recorded since the engine started counting. The doc of each
- * says so. Within one response stream, the engine lowers a cumulative count
- * only by starting again from zero.
+ * is zero.
  *
  * @generated from message dogma.metrics.v1alpha1.WatchMetricsResponse.Sample
  */
@@ -182,9 +179,8 @@ export type WatchMetricsResponse_Sample = Message<"dogma.metrics.v1alpha1.WatchM
    * An engine should give the same revision to every sample from one
    * measurement.
    *
-   * If this Sample is a tombstone, its revision is greater than that of the
-   * previous Sample of the same metric and subject on the same response
-   * stream, if there is one.
+   * Each Sample has a greater revision than the previous Sample of the same
+   * metric and subject on the same response stream.
    *
    * @generated from field: bytes revision = 1 [features.field_presence = IMPLICIT];
    */
@@ -192,7 +188,7 @@ export type WatchMetricsResponse_Sample = Message<"dogma.metrics.v1alpha1.WatchM
 
   /**
    * Metric identifies which metric the sample is for. Each case holds the
-   * message of one metric, which holds the sample's subject and its value.
+   * message of one metric, which holds the sample's subject and its state.
    * The engine always sets one case. A client that finds none of them set
    * ignores the Sample, because it is for a metric that the client does not
    * know.
@@ -405,19 +401,12 @@ export const MetricsAPI: GenService<{
    * the node owns, so a current count is only the node's own share. A
    * cumulative count is the number of occurrences on this node, so it keeps
    * growing when ownership of the work moves to another node. When the work
-   * moves to another node, the node sends a tombstone for each current count of
-   * that work.
+   * moves to another node, the node sends a tombstone state for each current
+   * count of that work.
    *
-   * A client can add up the cumulative_count and current_count fields of one
-   * subject from every node of the cluster to estimate the value for the whole
-   * cluster. A node that sent a tombstone for a current count contributes zero
-   * to the sum. The sum is an estimate because each node measures at a
-   * different time.
-   *
-   * The other fields, such as watermark and gauge, describe one quantity that
-   * several nodes can report, so adding them up can count it more than once.
-   * The doc of each such field gives the rule for combining the values, if
-   * there is one.
+   * Each type of value, such as CurrentCount, describes how a client can
+   * combine the values that several nodes report. A combined value is an
+   * estimate because each node measures at a different time.
    *
    * If the engine can't measure a metric that the call reports, it fails the
    * call with the UNAVAILABLE status code.
