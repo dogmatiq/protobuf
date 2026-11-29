@@ -11,6 +11,12 @@ The format is based on [Keep a Changelog], and this project adheres to
 [semantic versioning]: https://semver.org/spec/v2.0.0.html
 [bc]: https://github.com/dogmatiq/.github/blob/main/VERSIONING.md#changelogs
 
+## [Unreleased]
+
+### Changed
+
+- The `Metric` interface of `MetricsAPI` now embeds `proto.Message`.
+
 ## [0.15.0] - 2026-11-29
 
 ### Changed

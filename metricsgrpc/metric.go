@@ -1,7 +1,11 @@
 package metricsgrpc
 
+import "google.golang.org/protobuf/proto"
+
 // Metric is the message of one metric, which holds a subject and a state.
 type Metric interface {
+	proto.Message
+
 	// Subject returns a [Subject] that holds the metric's subject message, such
 	// as its [QueueSubject]. The result has the same type for every metric.
 	//
