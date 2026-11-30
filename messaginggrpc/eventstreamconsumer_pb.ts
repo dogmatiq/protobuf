@@ -20,7 +20,7 @@ export const file_github_com_dogmatiq_protobuf_messaginggrpc_eventstreamconsumer
 
 /**
  * ListEventStreamsRequest is the input to the
- * [EventStreamConsumerAPI.ListEventStreams] method.
+ * [EventStreamConsumerAPIClient.ListEventStreams] method.
  *
  * @generated from message dogma.messaging.v1.ListEventStreamsRequest
  */
@@ -36,7 +36,7 @@ export const ListEventStreamsRequestSchema: GenMessage<ListEventStreamsRequest> 
 
 /**
  * ListEventStreamsResponse is the output of the
- * [EventStreamConsumerAPI.ListEventStreams] method.
+ * [EventStreamConsumerAPIClient.ListEventStreams] method.
  *
  * @generated from message dogma.messaging.v1.ListEventStreamsResponse
  */
@@ -87,8 +87,8 @@ export const EventStreamSchema: GenMessage<EventStream> = /*@__PURE__*/
   messageDesc(file_github_com_dogmatiq_protobuf_messaginggrpc_eventstreamconsumer, 2);
 
 /**
- * WatchEventsRequest is the input to the [EventStreamConsumerAPI.WatchEvents]
- * method.
+ * WatchEventsRequest is the input to the
+ * [EventStreamConsumerAPIClient.WatchEvents] method.
  *
  * @generated from message dogma.messaging.v1.WatchEventsRequest
  */
@@ -109,8 +109,8 @@ export const WatchEventsRequestSchema: GenMessage<WatchEventsRequest> = /*@__PUR
   messageDesc(file_github_com_dogmatiq_protobuf_messaginggrpc_eventstreamconsumer, 3);
 
 /**
- * ReadEventsRequest is the input to the [EventStreamConsumerAPI.ReadEvents]
- * method.
+ * ReadEventsRequest is the input to the
+ * [EventStreamConsumerAPIClient.ReadEvents] method.
  *
  * @generated from message dogma.messaging.v1.ReadEventsRequest
  */
@@ -148,7 +148,7 @@ export const ReadEventsRequestSchema: GenMessage<ReadEventsRequest> = /*@__PURE_
 
 /**
  * ReadEventSegmentRequest is the input to the
- * [EventStreamConsumerAPI.ReadEventSegment] method.
+ * [EventStreamConsumerAPIClient.ReadEventSegment] method.
  *
  * @generated from message dogma.messaging.v1.ReadEventSegmentRequest
  */
@@ -195,9 +195,10 @@ export const ReadEventSegmentRequestSchema: GenMessage<ReadEventSegmentRequest> 
  * range [begin_offset, end_offset). It carries the events in that range that
  * match the requested message types.
  *
- * It is the (streaming) output of both [EventStreamConsumerAPI.WatchEvents]
- * and [EventStreamConsumerAPI.ReadEvents], and the output of
- * [EventStreamConsumerAPI.ReadEventSegment].
+ * It is the (streaming) output of both
+ * [EventStreamConsumerAPIClient.WatchEvents] and
+ * [EventStreamConsumerAPIClient.ReadEvents], and the output of
+ * [EventStreamConsumerAPIClient.ReadEventSegment].
  *
  * @generated from message dogma.messaging.v1.EventStreamSegment
  */

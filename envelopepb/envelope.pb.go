@@ -444,14 +444,14 @@ type Message_builder struct {
 	// TypeId is a unique identifier for the type of message, as per the Dogma
 	// message type registry.
 	//
-	// It determines how [Message.data] is decoded.
+	// It determines how the Data field is decoded.
 	TypeId *uuidpb.UUID
 	// Description is a human-readable description of the message.
 	Description string
 	// Data is the application-defined binary representation of the message.
 	//
 	// It is opaque to the engine. Its encoding is determined by the message
-	// type, as identified by [Message.type_id]; there is no separate media type
+	// type, as identified by the TypeId field; there is no separate media type
 	// or codec identifier.
 	//
 	// Applications that exchange messages between programs written in different
@@ -825,18 +825,19 @@ type Body_builder struct {
 	//
 	// It is the zero-value if the message is a command or event.
 	ScheduledFor *timestamppb.Timestamp
-	// Message is the encoded representation of the [dogma.Message].
+	// Message is the encoded representation of the
+	// [github.com/dogmatiq/dogma.Message].
 	Message *Message
 	// Extensions is a set of extension values associated with this message.
 	//
-	// Any values in [Header.Extensions] are overridden by values in this field
-	// of the same message type.
+	// Any values in the Extensions field of [Header] are overridden by values in
+	// this field of the same message type.
 	Extensions []*anypb.Any
 	// Baggage is a set of extension values associated with this message and/or
 	// its causal chain.
 	//
-	// Any values in [Header.Baggage] are overridden by values in this field
-	// of the same message type.
+	// Any values in the Baggage field of [Header] are overridden by values in
+	// this field of the same message type.
 	Baggage []*anypb.Any
 }
 

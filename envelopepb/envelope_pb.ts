@@ -134,7 +134,7 @@ export type Message = Message$1<"dogma.protobuf.v1.Message"> & {
    * TypeId is a unique identifier for the type of message, as per the Dogma
    * message type registry.
    *
-   * It determines how [Message.data] is decoded.
+   * It determines how the Data field is decoded.
    *
    * @generated from field: dogma.protobuf.v1.UUID type_id = 1;
    */
@@ -151,7 +151,7 @@ export type Message = Message$1<"dogma.protobuf.v1.Message"> & {
    * Data is the application-defined binary representation of the message.
    *
    * It is opaque to the engine. Its encoding is determined by the message
-   * type, as identified by [Message.type_id]; there is no separate media type
+   * type, as identified by the TypeId field; there is no separate media type
    * or codec identifier.
    *
    * Applications that exchange messages between programs written in different
@@ -278,7 +278,8 @@ export type Body = Message$1<"dogma.protobuf.v1.Body"> & {
   scheduledFor?: Timestamp | undefined;
 
   /**
-   * Message is the encoded representation of the [dogma.Message].
+   * Message is the encoded representation of the
+   * [github.com/dogmatiq/dogma.Message].
    *
    * @generated from field: dogma.protobuf.v1.Message message = 5;
    */
@@ -287,8 +288,8 @@ export type Body = Message$1<"dogma.protobuf.v1.Body"> & {
   /**
    * Extensions is a set of extension values associated with this message.
    *
-   * Any values in [Header.Extensions] are overridden by values in this field
-   * of the same message type.
+   * Any values in the Extensions field of [Header] are overridden by values in
+   * this field of the same message type.
    *
    * @generated from field: repeated google.protobuf.Any extensions = 6;
    */
@@ -298,8 +299,8 @@ export type Body = Message$1<"dogma.protobuf.v1.Body"> & {
    * Baggage is a set of extension values associated with this message and/or
    * its causal chain.
    *
-   * Any values in [Header.Baggage] are overridden by values in this field
-   * of the same message type.
+   * Any values in the Baggage field of [Header] are overridden by values in
+   * this field of the same message type.
    *
    * @generated from field: repeated google.protobuf.Any baggage = 7;
    */
