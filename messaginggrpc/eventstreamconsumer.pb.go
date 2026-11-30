@@ -23,7 +23,7 @@ const (
 )
 
 // ListEventStreamsRequest is the input to the
-// [EventStreamConsumerAPI.ListEventStreams] method.
+// [EventStreamConsumerAPIClient.ListEventStreams] method.
 type ListEventStreamsRequest struct {
 	state         protoimpl.MessageState `protogen:"opaque.v1"`
 	unknownFields protoimpl.UnknownFields
@@ -68,7 +68,7 @@ func (b0 ListEventStreamsRequest_builder) Build() *ListEventStreamsRequest {
 }
 
 // ListEventStreamsResponse is the output of the
-// [EventStreamConsumerAPI.ListEventStreams] method.
+// [EventStreamConsumerAPIClient.ListEventStreams] method.
 type ListEventStreamsResponse struct {
 	state                   protoimpl.MessageState `protogen:"opaque.v1"`
 	xxx_hidden_EventStreams *[]*EventStream        `protobuf:"bytes,1,rep,name=event_streams,json=eventStreams"`
@@ -216,8 +216,8 @@ func (b0 EventStream_builder) Build() *EventStream {
 	return m0
 }
 
-// WatchEventsRequest is the input to the [EventStreamConsumerAPI.WatchEvents]
-// method.
+// WatchEventsRequest is the input to the
+// [EventStreamConsumerAPIClient.WatchEvents] method.
 type WatchEventsRequest struct {
 	state             protoimpl.MessageState `protogen:"opaque.v1"`
 	xxx_hidden_Filter *MessageFilter         `protobuf:"bytes,1,opt,name=filter"`
@@ -287,8 +287,8 @@ func (b0 WatchEventsRequest_builder) Build() *WatchEventsRequest {
 	return m0
 }
 
-// ReadEventsRequest is the input to the [EventStreamConsumerAPI.ReadEvents]
-// method.
+// ReadEventsRequest is the input to the
+// [EventStreamConsumerAPIClient.ReadEvents] method.
 type ReadEventsRequest struct {
 	state                    protoimpl.MessageState `protogen:"opaque.v1"`
 	xxx_hidden_EventStreamId *uuidpb.UUID           `protobuf:"bytes,1,opt,name=event_stream_id,json=eventStreamId"`
@@ -402,7 +402,7 @@ func (b0 ReadEventsRequest_builder) Build() *ReadEventsRequest {
 }
 
 // ReadEventSegmentRequest is the input to the
-// [EventStreamConsumerAPI.ReadEventSegment] method.
+// [EventStreamConsumerAPIClient.ReadEventSegment] method.
 type ReadEventSegmentRequest struct {
 	state                    protoimpl.MessageState `protogen:"opaque.v1"`
 	xxx_hidden_EventStreamId *uuidpb.UUID           `protobuf:"bytes,1,opt,name=event_stream_id,json=eventStreamId"`
@@ -551,9 +551,10 @@ func (b0 ReadEventSegmentRequest_builder) Build() *ReadEventSegmentRequest {
 // range [begin_offset, end_offset). It carries the events in that range that
 // match the requested message types.
 //
-// It is the (streaming) output of both [EventStreamConsumerAPI.WatchEvents]
-// and [EventStreamConsumerAPI.ReadEvents], and the output of
-// [EventStreamConsumerAPI.ReadEventSegment].
+// It is the (streaming) output of both
+// [EventStreamConsumerAPIClient.WatchEvents] and
+// [EventStreamConsumerAPIClient.ReadEvents], and the output of
+// [EventStreamConsumerAPIClient.ReadEventSegment].
 type EventStreamSegment struct {
 	state                    protoimpl.MessageState       `protogen:"opaque.v1"`
 	xxx_hidden_EventStreamId *uuidpb.UUID                 `protobuf:"bytes,1,opt,name=event_stream_id,json=eventStreamId"`

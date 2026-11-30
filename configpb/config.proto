@@ -7,20 +7,22 @@ import "github.com/dogmatiq/protobuf/identitypb/identity.proto";
 import "github.com/dogmatiq/protobuf/uuidpb/uuid.proto";
 
 // MessageKind is an enumeration of the kinds of message, represented by the
-// [dogma.Command], [dogma.Event], and [dogma.Deadline] interfaces.
+// [github.com/dogmatiq/dogma.Command], [github.com/dogmatiq/dogma.Event], and
+// [github.com/dogmatiq/dogma.Deadline] interfaces.
 enum MessageKind {
   // MESSAGE_KIND_UNSPECIFIED is the zero-value. It is not a valid message kind.
   MESSAGE_KIND_UNSPECIFIED = 0;
 
   // MESSAGE_KIND_COMMAND is the kind of message that implements
-  // [dogma.Command].
+  // [github.com/dogmatiq/dogma.Command].
   MESSAGE_KIND_COMMAND = 1;
 
-  // MESSAGE_KIND_EVENT is the kind of message that implements [dogma.Event].
+  // MESSAGE_KIND_EVENT is the kind of message that implements
+  // [github.com/dogmatiq/dogma.Event].
   MESSAGE_KIND_EVENT = 2;
 
   // MESSAGE_KIND_DEADLINE is the kind of message that implements
-  // [dogma.Deadline].
+  // [github.com/dogmatiq/dogma.Deadline].
   MESSAGE_KIND_DEADLINE = 3;
 }
 
@@ -31,19 +33,19 @@ enum HandlerType {
   HANDLER_TYPE_UNSPECIFIED = 0;
 
   // HANDLER_TYPE_AGGREGATE is the type of handler that implements
-  // [dogma.AggregateMessageHandler].
+  // [github.com/dogmatiq/dogma.AggregateMessageHandler].
   HANDLER_TYPE_AGGREGATE = 1;
 
   // HANDLER_TYPE_PROCESS is the type of handler that implements
-  // [dogma.ProcessMessageHandler].
+  // [github.com/dogmatiq/dogma.ProcessMessageHandler].
   HANDLER_TYPE_PROCESS = 2;
 
   // HANDLER_TYPE_INTEGRATION is the type of handler that implements
-  // [dogma.IntegrationMessageHandler].
+  // [github.com/dogmatiq/dogma.IntegrationMessageHandler].
   HANDLER_TYPE_INTEGRATION = 3;
 
   // HANDLER_TYPE_PROJECTION is the type of handler that implements
-  // [dogma.ProjectionMessageHandler].
+  // [github.com/dogmatiq/dogma.ProjectionMessageHandler].
   HANDLER_TYPE_PROJECTION = 4;
 }
 

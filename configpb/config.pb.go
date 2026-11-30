@@ -23,19 +23,21 @@ const (
 )
 
 // MessageKind is an enumeration of the kinds of message, represented by the
-// [dogma.Command], [dogma.Event], and [dogma.Deadline] interfaces.
+// [github.com/dogmatiq/dogma.Command], [github.com/dogmatiq/dogma.Event], and
+// [github.com/dogmatiq/dogma.Deadline] interfaces.
 type MessageKind int32
 
 const (
 	// MESSAGE_KIND_UNSPECIFIED is the zero-value. It is not a valid message kind.
 	MessageKind_MESSAGE_KIND_UNSPECIFIED MessageKind = 0
 	// MESSAGE_KIND_COMMAND is the kind of message that implements
-	// [dogma.Command].
+	// [github.com/dogmatiq/dogma.Command].
 	MessageKind_MESSAGE_KIND_COMMAND MessageKind = 1
-	// MESSAGE_KIND_EVENT is the kind of message that implements [dogma.Event].
+	// MESSAGE_KIND_EVENT is the kind of message that implements
+	// [github.com/dogmatiq/dogma.Event].
 	MessageKind_MESSAGE_KIND_EVENT MessageKind = 2
 	// MESSAGE_KIND_DEADLINE is the kind of message that implements
-	// [dogma.Deadline].
+	// [github.com/dogmatiq/dogma.Deadline].
 	MessageKind_MESSAGE_KIND_DEADLINE MessageKind = 3
 )
 
@@ -85,16 +87,16 @@ const (
 	// HANDLER_TYPE_UNSPECIFIED is the zero-value. It is not a valid handler type.
 	HandlerType_HANDLER_TYPE_UNSPECIFIED HandlerType = 0
 	// HANDLER_TYPE_AGGREGATE is the type of handler that implements
-	// [dogma.AggregateMessageHandler].
+	// [github.com/dogmatiq/dogma.AggregateMessageHandler].
 	HandlerType_HANDLER_TYPE_AGGREGATE HandlerType = 1
 	// HANDLER_TYPE_PROCESS is the type of handler that implements
-	// [dogma.ProcessMessageHandler].
+	// [github.com/dogmatiq/dogma.ProcessMessageHandler].
 	HandlerType_HANDLER_TYPE_PROCESS HandlerType = 2
 	// HANDLER_TYPE_INTEGRATION is the type of handler that implements
-	// [dogma.IntegrationMessageHandler].
+	// [github.com/dogmatiq/dogma.IntegrationMessageHandler].
 	HandlerType_HANDLER_TYPE_INTEGRATION HandlerType = 3
 	// HANDLER_TYPE_PROJECTION is the type of handler that implements
-	// [dogma.ProjectionMessageHandler].
+	// [github.com/dogmatiq/dogma.ProjectionMessageHandler].
 	HandlerType_HANDLER_TYPE_PROJECTION HandlerType = 4
 )
 

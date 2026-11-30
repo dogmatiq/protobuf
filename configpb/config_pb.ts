@@ -241,7 +241,8 @@ export const RouteSchema: GenMessage<Route> = /*@__PURE__*/
 
 /**
  * MessageKind is an enumeration of the kinds of message, represented by the
- * [dogma.Command], [dogma.Event], and [dogma.Deadline] interfaces.
+ * [github.com/dogmatiq/dogma.Command], [github.com/dogmatiq/dogma.Event], and
+ * [github.com/dogmatiq/dogma.Deadline] interfaces.
  *
  * @generated from enum dogma.config.v1alpha1.MessageKind
  */
@@ -255,14 +256,15 @@ export enum MessageKind {
 
   /**
    * MESSAGE_KIND_COMMAND is the kind of message that implements
-   * [dogma.Command].
+   * [github.com/dogmatiq/dogma.Command].
    *
    * @generated from enum value: MESSAGE_KIND_COMMAND = 1;
    */
   COMMAND = 1,
 
   /**
-   * MESSAGE_KIND_EVENT is the kind of message that implements [dogma.Event].
+   * MESSAGE_KIND_EVENT is the kind of message that implements
+   * [github.com/dogmatiq/dogma.Event].
    *
    * @generated from enum value: MESSAGE_KIND_EVENT = 2;
    */
@@ -270,7 +272,7 @@ export enum MessageKind {
 
   /**
    * MESSAGE_KIND_DEADLINE is the kind of message that implements
-   * [dogma.Deadline].
+   * [github.com/dogmatiq/dogma.Deadline].
    *
    * @generated from enum value: MESSAGE_KIND_DEADLINE = 3;
    */
@@ -299,7 +301,7 @@ export enum HandlerType {
 
   /**
    * HANDLER_TYPE_AGGREGATE is the type of handler that implements
-   * [dogma.AggregateMessageHandler].
+   * [github.com/dogmatiq/dogma.AggregateMessageHandler].
    *
    * @generated from enum value: HANDLER_TYPE_AGGREGATE = 1;
    */
@@ -307,7 +309,7 @@ export enum HandlerType {
 
   /**
    * HANDLER_TYPE_PROCESS is the type of handler that implements
-   * [dogma.ProcessMessageHandler].
+   * [github.com/dogmatiq/dogma.ProcessMessageHandler].
    *
    * @generated from enum value: HANDLER_TYPE_PROCESS = 2;
    */
@@ -315,7 +317,7 @@ export enum HandlerType {
 
   /**
    * HANDLER_TYPE_INTEGRATION is the type of handler that implements
-   * [dogma.IntegrationMessageHandler].
+   * [github.com/dogmatiq/dogma.IntegrationMessageHandler].
    *
    * @generated from enum value: HANDLER_TYPE_INTEGRATION = 3;
    */
@@ -323,7 +325,7 @@ export enum HandlerType {
 
   /**
    * HANDLER_TYPE_PROJECTION is the type of handler that implements
-   * [dogma.ProjectionMessageHandler].
+   * [github.com/dogmatiq/dogma.ProjectionMessageHandler].
    *
    * @generated from enum value: HANDLER_TYPE_PROJECTION = 4;
    */
