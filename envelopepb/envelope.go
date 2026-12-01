@@ -145,7 +145,7 @@ func (x *Source) validate() error {
 	}
 
 	if id := x.GetInstanceId(); id != "" {
-		if err := validateApplicationChosenID(id); err != nil {
+		if err := validateApplicationDefinedID(id); err != nil {
 			return fmt.Errorf("invalid instance ID: %w", err)
 		}
 	}
@@ -224,7 +224,7 @@ func (x *Body) Validate(header *Header) error {
 	}
 
 	if key := x.GetIdempotencyKey(); key != "" {
-		if err := validateApplicationChosenID(key); err != nil {
+		if err := validateApplicationDefinedID(key); err != nil {
 			return fmt.Errorf("invalid idempotency key: %w", err)
 		}
 	}
@@ -259,18 +259,18 @@ func (x *Body) Validate(header *Header) error {
 	return nil
 }
 
-// maxApplicationChosenIDLength is the maximum length of an aggregate or process
+// maxApplicationDefinedIDLength is the maximum length of an aggregate or process
 // instance ID, or an idempotency key, in bytes.
-const maxApplicationChosenIDLength = 1024
+const maxApplicationDefinedIDLength = 1024
 
-// validateApplicationChosenID returns an error if id is not a valid aggregate or
+// validateApplicationDefinedID returns an error if id is not a valid aggregate or
 // process instance ID, or idempotency key.
 //
 // A valid ID is between 1 and 1024 bytes of valid UTF-8, and does not contain
 // the NUL character (U+0000). See ADR-39 in the Dogma repository.
-func validateApplicationChosenID(id string) error {
-	if len(id) == 0 || len(id) > maxApplicationChosenIDLength {
-		return fmt.Errorf("must be between 1 and %d bytes", maxApplicationChosenIDLength)
+func validateApplicationDefinedID(id string) error {
+	if len(id) == 0 || len(id) > maxApplicationDefinedIDLength {
+		return fmt.Errorf("must be between 1 and %d bytes", maxApplicationDefinedIDLength)
 	}
 
 	if !utf8.ValidString(id) {

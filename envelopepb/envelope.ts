@@ -139,7 +139,7 @@ function validateSource(x: Source | undefined): void {
 
   if (x.instanceId !== "") {
     check("invalid instance ID", () =>
-      validateApplicationChosenID(x.instanceId),
+      validateApplicationDefinedID(x.instanceId),
     );
   }
 }
@@ -165,7 +165,7 @@ export function validateBody(
 
   if (x.idempotencyKey !== "") {
     check("invalid idempotency key", () =>
-      validateApplicationChosenID(x.idempotencyKey),
+      validateApplicationDefinedID(x.idempotencyKey),
     );
   }
 
@@ -231,18 +231,18 @@ function validateTimestamp(x: Timestamp | undefined): void {
 
 // The maximum length of an aggregate or process instance ID, or an idempotency
 // key, in bytes, when encoded as UTF-8.
-const MAX_APPLICATION_CHOSEN_ID_LENGTH = 1024;
+const MAX_APPLICATION_DEFINED_ID_LENGTH = 1024;
 
-// validateApplicationChosenID throws an error if id is not a valid aggregate or
+// validateApplicationDefinedID throws an error if id is not a valid aggregate or
 // process instance ID, or idempotency key.
 //
 // A valid ID is between 1 and 1024 bytes of valid UTF-8, and does not contain
 // the NUL character (U+0000). See ADR-39 in the Dogma repository.
-function validateApplicationChosenID(id: string): void {
+function validateApplicationDefinedID(id: string): void {
   const size = new TextEncoder().encode(id).length;
-  if (size === 0 || size > MAX_APPLICATION_CHOSEN_ID_LENGTH) {
+  if (size === 0 || size > MAX_APPLICATION_DEFINED_ID_LENGTH) {
     throw new Error(
-      `must be between 1 and ${MAX_APPLICATION_CHOSEN_ID_LENGTH} bytes`,
+      `must be between 1 and ${MAX_APPLICATION_DEFINED_ID_LENGTH} bytes`,
     );
   }
 
