@@ -341,7 +341,8 @@ type Source_builder struct {
 	// the message.
 	//
 	// It is empty if the message was not produced by an aggregate or process
-	// handler.
+	// handler. Otherwise, it MUST be between 1 and 1024 bytes of valid UTF-8,
+	// and MUST NOT contain the NUL character (U+0000).
 	InstanceId string
 }
 
@@ -815,7 +816,9 @@ type Body_builder struct {
 	// across retries.
 	//
 	// It is the zero-value if the message is not a command, or if the producer
-	// of the message did not provide an idempotency key.
+	// of the message did not provide an idempotency key. Otherwise, it MUST be
+	// between 1 and 1024 bytes of valid UTF-8, and MUST NOT contain the NUL
+	// character (U+0000).
 	IdempotencyKey string
 	// CreatedAt is the time at which the envelope was created.
 	//

@@ -16,9 +16,18 @@ func TestIdentity_Validate(t *testing.T) {
 	t.Run("when the identity is valid", func(t *testing.T) {
 		t.Parallel()
 
-		subject := New("<name>", uuidpb.Generate())
-		if err := subject.Validate(); err != nil {
-			t.Fatal(err)
+		for _, name := range []string{
+			"name",
+			"Name",
+			"name-1.2_3/<x>",
+			"名前",
+			"Ωmega",
+			strings.Repeat("a", 255),
+		} {
+			subject := New(name, uuidpb.Generate())
+			if err := subject.Validate(); err != nil {
+				t.Fatalf("%q: %s", name, err)
+			}
 		}
 	})
 
@@ -47,9 +56,65 @@ func TestIdentity_Validate(t *testing.T) {
 				"invalid name: must be between 1 and 255 bytes",
 			},
 			{
+				"not valid UTF-8",
+				NewIdentityBuilder().
+					WithName("name-\xff").
+					WithKey(uuidpb.Generate()).
+					Build(),
+				"invalid name: must be valid UTF-8",
+			},
+			{
+				"starts with a digit",
+				NewIdentityBuilder().
+					WithName("1name").
+					WithKey(uuidpb.Generate()).
+					Build(),
+				"invalid name: must start with a letter",
+			},
+			{
+				"starts with a symbol",
+				NewIdentityBuilder().
+					WithName("-name").
+					WithKey(uuidpb.Generate()).
+					Build(),
+				"invalid name: must start with a letter",
+			},
+			{
+				"dot",
+				NewIdentityBuilder().
+					WithName(".").
+					WithKey(uuidpb.Generate()).
+					Build(),
+				"invalid name: must start with a letter",
+			},
+			{
+				"dot-dot",
+				NewIdentityBuilder().
+					WithName("..").
+					WithKey(uuidpb.Generate()).
+					Build(),
+				"invalid name: must start with a letter",
+			},
+			{
+				"contains whitespace",
+				NewIdentityBuilder().
+					WithName("handler name").
+					WithKey(uuidpb.Generate()).
+					Build(),
+				"invalid name: must contain only printable, non-whitespace characters",
+			},
+			{
+				"contains a non-printable character",
+				NewIdentityBuilder().
+					WithName("name\x07").
+					WithKey(uuidpb.Generate()).
+					Build(),
+				"invalid name: must contain only printable, non-whitespace characters",
+			},
+			{
 				"invalid key",
 				NewIdentityBuilder().
-					WithName("<name>").
+					WithName("name").
 					WithKey(&uuidpb.UUID{}).
 					Build(),
 				"invalid key: UUID must use version 4 or 5",
@@ -96,7 +161,7 @@ func TestIdentity_ParseAndMustParse(t *testing.T) {
 			t.Parallel()
 
 			actual, err := Parse(
-				"<name>",
+				"name",
 				"a967a8b9-3f9c-4918-9a41-19577be5fec5",
 			)
 			if err != nil {
@@ -104,7 +169,7 @@ func TestIdentity_ParseAndMustParse(t *testing.T) {
 			}
 
 			expect := NewIdentityBuilder().
-				WithName("<name>").
+				WithName("name").
 				WithKey(uuidpb.
 					NewUUIDBuilder().
 					WithUpper(0xa967a8b93f9c4918).
@@ -121,12 +186,12 @@ func TestIdentity_ParseAndMustParse(t *testing.T) {
 			t.Parallel()
 
 			actual := MustParse(
-				"<name>",
+				"name",
 				"a967a8b9-3f9c-4918-9a41-19577be5fec5",
 			)
 
 			expect := NewIdentityBuilder().
-				WithName("<name>").
+				WithName("name").
 				WithKey(uuidpb.
 					NewUUIDBuilder().
 					WithUpper(0xa967a8b93f9c4918).
@@ -163,13 +228,13 @@ func TestIdentity_ParseAndMustParse(t *testing.T) {
 			},
 			{
 				"malformed key",
-				"<name>",
+				"name",
 				"not-a-uuid",
 				"invalid key: invalid UUID format, expected 36 characters",
 			},
 			{
 				"invalid key",
-				"<name>",
+				"name",
 				"00000000-0000-0000-0000-000000000000",
 				"invalid key: UUID must use version 4 or 5",
 			},
@@ -214,7 +279,7 @@ func TestIdentity_MarshalText(t *testing.T) {
 		t.Parallel()
 
 		subject := New(
-			"<name>",
+			"name",
 			uuidpb.
 				NewUUIDBuilder().
 				WithUpper(0xa967a8b93f9c4918).
@@ -227,7 +292,7 @@ func TestIdentity_MarshalText(t *testing.T) {
 			t.Fatal(err)
 		}
 
-		want := "a967a8b9-3f9c-4918-9a41-19577be5fec5 <name>"
+		want := "a967a8b9-3f9c-4918-9a41-19577be5fec5 name"
 		if string(text) != want {
 			t.Fatalf("got %q, want %q", text, want)
 		}
@@ -248,7 +313,7 @@ func TestIdentity_MarshalText(t *testing.T) {
 }
 
 func TestIdentity_MarshalText_OnlyAllocatesTheResultAndUUIDText(t *testing.T) {
-	subject := New("<name>", uuidpb.Generate())
+	subject := New("name", uuidpb.Generate())
 
 	allocs := testing.AllocsPerRun(100, func() {
 		subject.MarshalText()
@@ -266,13 +331,13 @@ func TestIdentity_UnmarshalText(t *testing.T) {
 		t.Parallel()
 
 		var subject Identity
-		err := subject.UnmarshalText([]byte("a967a8b9-3f9c-4918-9a41-19577be5fec5 <name>"))
+		err := subject.UnmarshalText([]byte("a967a8b9-3f9c-4918-9a41-19577be5fec5 name"))
 		if err != nil {
 			t.Fatal(err)
 		}
 
 		expect := New(
-			"<name>",
+			"name",
 			uuidpb.
 				NewUUIDBuilder().
 				WithUpper(0xa967a8b93f9c4918).
@@ -294,7 +359,7 @@ func TestIdentity_UnmarshalText(t *testing.T) {
 		}{
 			{"too short", "abc"},
 			{"missing space after UUID", "a967a8b9-3f9c-4918-9a41-19577be5fec5x"},
-			{"malformed UUID", "not-a-valid-uuid-at-all-nope-nope!! <name>"},
+			{"malformed UUID", "not-a-valid-uuid-at-all-nope-nope!! name"},
 			{"empty name", "a967a8b9-3f9c-4918-9a41-19577be5fec5 "},
 		}
 
@@ -312,8 +377,8 @@ func TestIdentity_UnmarshalText(t *testing.T) {
 }
 
 func TestIdentity_UnmarshalText_OnlyAllocatesTheNameAndKey(t *testing.T) {
-	text := []byte("a967a8b9-3f9c-4918-9a41-19577be5fec5 <name>")
-	subject := New("<name>", uuidpb.Generate())
+	text := []byte("a967a8b9-3f9c-4918-9a41-19577be5fec5 name")
+	subject := New("name", uuidpb.Generate())
 
 	allocs := testing.AllocsPerRun(100, func() {
 		subject.UnmarshalText(text)

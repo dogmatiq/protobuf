@@ -4,6 +4,8 @@ import (
 	"errors"
 	"fmt"
 	"slices"
+	"unicode"
+	"unicode/utf8"
 
 	uuidpb "github.com/dogmatiq/protobuf/uuidpb"
 )
@@ -53,19 +55,48 @@ func MustParse(name, key string) *Identity {
 	return x
 }
 
+// maxNameLength is the maximum length of an identity name, in bytes.
+const maxNameLength = 255
+
 // Validate returns an error if x is invalid.
 //
-// It does not perform UTF-8 validation on the name. This should be validated by
-// the engine when the identity is configured.
+// A valid name is between 1 and [maxNameLength] bytes of valid UTF-8, starts
+// with a letter, as defined by [unicode.IsLetter], and contains only printable,
+// non-whitespace characters. See ADR-20 and ADR-40 in the Dogma repository.
+//
+// A valid key is a version 4 or 5 UUID.
 func (x *Identity) Validate() error {
-	name := x.GetName()
-
-	if len(name) == 0 || len(name) > 255 {
-		return errors.New("invalid name: must be between 1 and 255 bytes")
+	if err := validateName(x.GetName()); err != nil {
+		return fmt.Errorf("invalid name: %w", err)
 	}
 
 	if err := x.GetKey().Validate(); err != nil {
 		return fmt.Errorf("invalid key: %w", err)
+	}
+
+	return nil
+}
+
+// validateName returns an error if n is not a valid identity name.
+//
+// See [Identity.Validate] for the rules that a name must follow.
+func validateName(n string) error {
+	if len(n) == 0 || len(n) > maxNameLength {
+		return fmt.Errorf("must be between 1 and %d bytes", maxNameLength)
+	}
+
+	if !utf8.ValidString(n) {
+		return errors.New("must be valid UTF-8")
+	}
+
+	if r, _ := utf8.DecodeRuneInString(n); !unicode.IsLetter(r) {
+		return errors.New("must start with a letter")
+	}
+
+	for _, r := range n {
+		if unicode.IsSpace(r) || !unicode.IsPrint(r) {
+			return errors.New("must contain only printable, non-whitespace characters")
+		}
 	}
 
 	return nil

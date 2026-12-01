@@ -4,6 +4,8 @@ import (
 	"errors"
 	"fmt"
 	"iter"
+	"strings"
+	"unicode/utf8"
 
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/anypb"
@@ -142,6 +144,12 @@ func (x *Source) validate() error {
 		return errors.New("invalid instance ID: must not be specified without a handler")
 	}
 
+	if id := x.GetInstanceId(); id != "" {
+		if err := validateApplicationChosenID(id); err != nil {
+			return fmt.Errorf("invalid instance ID: %w", err)
+		}
+	}
+
 	return nil
 }
 
@@ -215,6 +223,12 @@ func (x *Body) Validate(header *Header) error {
 		return fmt.Errorf("invalid message ID (%s): %w", x.GetMessageId(), err)
 	}
 
+	if key := x.GetIdempotencyKey(); key != "" {
+		if err := validateApplicationChosenID(key); err != nil {
+			return fmt.Errorf("invalid idempotency key: %w", err)
+		}
+	}
+
 	if err := x.GetCreatedAt().CheckValid(); err != nil {
 		return fmt.Errorf("invalid created-at time: %w", err)
 	}
@@ -240,6 +254,31 @@ func (x *Body) Validate(header *Header) error {
 
 	if err := validateAnyValues("baggage", x.GetBaggage()); err != nil {
 		return err
+	}
+
+	return nil
+}
+
+// maxApplicationChosenIDLength is the maximum length of an aggregate or process
+// instance ID, or an idempotency key, in bytes.
+const maxApplicationChosenIDLength = 1024
+
+// validateApplicationChosenID returns an error if id is not a valid aggregate or
+// process instance ID, or idempotency key.
+//
+// A valid ID is between 1 and 1024 bytes of valid UTF-8, and does not contain
+// the NUL character (U+0000). See ADR-39 in the Dogma repository.
+func validateApplicationChosenID(id string) error {
+	if len(id) == 0 || len(id) > maxApplicationChosenIDLength {
+		return fmt.Errorf("must be between 1 and %d bytes", maxApplicationChosenIDLength)
+	}
+
+	if !utf8.ValidString(id) {
+		return errors.New("must be valid UTF-8")
+	}
+
+	if strings.ContainsRune(id, 0) {
+		return errors.New("must not contain NUL characters")
 	}
 
 	return nil
