@@ -6,6 +6,7 @@ import (
 	. "github.com/dogmatiq/protobuf/metricsgrpc"
 	"github.com/dogmatiq/protobuf/uuidpb"
 	"google.golang.org/protobuf/proto"
+	"google.golang.org/protobuf/reflect/protoregistry"
 )
 
 func TestMetric(t *testing.T) {
@@ -213,5 +214,49 @@ func TestWatchMetricsResponse_Sample_MetricInterface(t *testing.T) {
 				t.Fatalf("unexpected metric: %v", got)
 			}
 		})
+	})
+}
+
+func TestWatchMetricsResponse_Sample_SetMetricInterface(t *testing.T) {
+	t.Run("it sets each type of metric", func(t *testing.T) {
+		fields := (&WatchMetricsResponse_Sample{}).
+			ProtoReflect().
+			Descriptor().
+			Oneofs().
+			ByName("metric").
+			Fields()
+
+		for i := range fields.Len() {
+			field := fields.Get(i)
+
+			t.Run(string(field.Message().Name()), func(t *testing.T) {
+				mt, err := protoregistry.GlobalTypes.FindMessageByName(field.Message().FullName())
+				if err != nil {
+					t.Fatal(err)
+				}
+
+				want := mt.New().Interface().(Metric)
+
+				sample := &WatchMetricsResponse_Sample{}
+				sample.SetMetricInterface(want)
+
+				if got := sample.MetricInterface(); got != want {
+					t.Fatalf("unexpected metric: got %v, want %v", got, want)
+				}
+			})
+		}
+	})
+
+	t.Run("it replaces the metric that the sample holds", func(t *testing.T) {
+		sample := WatchMetricsResponse_Sample_builder{
+			QueueCommandsReady: &QueueCommandsReady{},
+		}.Build()
+
+		want := &QueueDeadlinesReady{}
+		sample.SetMetricInterface(want)
+
+		if got := sample.MetricInterface(); got != want {
+			t.Fatalf("unexpected metric: got %v, want %v", got, want)
+		}
 	})
 }

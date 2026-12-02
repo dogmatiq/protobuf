@@ -11,6 +11,13 @@ The format is based on [Keep a Changelog], and this project adheres to
 [semantic versioning]: https://semver.org/spec/v2.0.0.html
 [bc]: https://github.com/dogmatiq/.github/blob/main/VERSIONING.md#changelogs
 
+## [Unreleased]
+
+### Added
+
+- Added `WatchMetricsResponse_Sample.SetMetricInterface()`, which sets a
+  sample's metric from a `Metric` of any type.
+
 ## [0.15.2] - 2026-12-01
 
 ### Fixed

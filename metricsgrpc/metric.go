@@ -1,6 +1,11 @@
 package metricsgrpc
 
-import "google.golang.org/protobuf/proto"
+import (
+	"fmt"
+
+	"google.golang.org/protobuf/proto"
+	"google.golang.org/protobuf/reflect/protoreflect"
+)
 
 // Metric is the message of one metric, which holds a subject and a state.
 type Metric interface {
@@ -55,6 +60,29 @@ func (x *WatchMetricsResponse_Sample) MetricInterface() Metric {
 		asMetric, // QueueDeadlinesScheduled
 		func() Metric { return nil },
 	)
+}
+
+// SetMetricInterface sets the sample's metric to m, replacing any metric that it
+// holds.
+//
+// It panics if m is not one of the metrics in this package.
+func (x *WatchMetricsResponse_Sample) SetMetricInterface(m Metric) {
+	metric := m.ProtoReflect()
+	sample := x.ProtoReflect()
+	fields := sample.Descriptor().Oneofs().ByName("metric").Fields()
+
+	// The sample has one field for each type of metric. Set the field whose
+	// message type is m's type.
+	for i := range fields.Len() {
+		field := fields.Get(i)
+
+		if field.Message().FullName() == metric.Descriptor().FullName() {
+			sample.Set(field, protoreflect.ValueOfMessage(metric))
+			return
+		}
+	}
+
+	panic(fmt.Sprintf("%s is not a metric", metric.Descriptor().FullName()))
 }
 
 // asMetric returns m as a [Metric].
