@@ -1,8 +1,12 @@
 package metricsgrpc
 
-import "google.golang.org/protobuf/proto"
+import (
+	"google.golang.org/protobuf/proto"
+)
 
 // Metric is the message of one metric, which holds a subject and a state.
+//
+// Only the metric types in this package implement Metric.
 type Metric interface {
 	proto.Message
 
@@ -18,6 +22,9 @@ type Metric interface {
 	// MarkAsTombstone replaces the metric's state, including any value, with a
 	// tombstone.
 	MarkAsTombstone()
+
+	// setInSample sets the metric of s to the metric.
+	setInSample(s *WatchMetricsResponse_Sample)
 }
 
 // MetricInterface returns whichever metric the sample holds, as a [Metric].
@@ -55,6 +62,12 @@ func (x *WatchMetricsResponse_Sample) MetricInterface() Metric {
 		asMetric, // QueueDeadlinesScheduled
 		func() Metric { return nil },
 	)
+}
+
+// SetMetricInterface sets the sample's metric to m, replacing any metric that
+// the sample already holds.
+func (x *WatchMetricsResponse_Sample) SetMetricInterface(m Metric) {
+	m.setInSample(x)
 }
 
 // asMetric returns m as a [Metric].
