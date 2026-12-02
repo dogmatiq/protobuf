@@ -24,6 +24,17 @@ The format is based on [Keep a Changelog], and this project adheres to
   idempotency key unless it's between 1 and 1024 bytes of valid UTF-8 with no
   NUL characters, as required by [Dogma ADR-39]. Both remain optional.
 
+## [0.16.0] - 2026-12-02
+
+### Added
+
+- Added `WatchMetricsResponse_Sample.SetMetricInterface()`, which sets a
+  sample's metric from a `Metric` of any type.
+
+### Changed
+
+- **[BC]** Only the metric types in `metricsgrpc` can implement `Metric`.
+
 ## [0.15.2] - 2026-12-01
 
 ### Fixed
@@ -381,6 +392,7 @@ change.
 [0.15.0]: https://github.com/dogmatiq/protobuf/releases/tag/v0.15.0
 [0.15.1]: https://github.com/dogmatiq/protobuf/releases/tag/v0.15.1
 [0.15.2]: https://github.com/dogmatiq/protobuf/releases/tag/v0.15.2
+[0.16.0]: https://github.com/dogmatiq/protobuf/releases/tag/v0.16.0
 [dogma adr-20]: https://github.com/dogmatiq/dogma/blob/main/docs/adr/0020-identifier-constraints.md
 [dogma adr-39]: https://github.com/dogmatiq/dogma/blob/main/docs/adr/0039-application-defined-id-constraints.md
 [dogma adr-40]: https://github.com/dogmatiq/dogma/blob/main/docs/adr/0040-identity-names-start-with-a-letter.md
