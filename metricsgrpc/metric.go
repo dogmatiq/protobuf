@@ -64,8 +64,8 @@ func (x *WatchMetricsResponse_Sample) MetricInterface() Metric {
 	)
 }
 
-// SetMetricInterface sets the sample's metric to m, replacing any metric that it
-// holds.
+// SetMetricInterface sets the sample's metric to m, replacing any metric that
+// the sample already holds.
 func (x *WatchMetricsResponse_Sample) SetMetricInterface(m Metric) {
 	m.setInSample(x)
 }
