@@ -51,6 +51,24 @@ func TestEnvelope_Validate(t *testing.T) {
 				}),
 			},
 			{
+				"with maximum-length source instance ID",
+				newEnvelope(func(e *Envelope) {
+					e.GetHeader().GetSource().SetInstanceId(strings.Repeat("x", 1024))
+				}),
+			},
+			{
+				"with idempotency key",
+				newEnvelope(func(e *Envelope) {
+					e.GetBody().SetIdempotencyKey("idempotency-key")
+				}),
+			},
+			{
+				"with maximum-length idempotency key",
+				newEnvelope(func(e *Envelope) {
+					e.GetBody().SetIdempotencyKey(strings.Repeat("x", 1024))
+				}),
+			},
+			{
 				"without extensions",
 				newEnvelope(func(e *Envelope) {
 					e.GetBody().SetExtensions(nil)
@@ -152,6 +170,48 @@ func TestEnvelope_Validate(t *testing.T) {
 					e.GetHeader().GetSource().SetHandler(nil)
 				}),
 				"invalid header: invalid source: invalid instance ID: must not be specified without a handler",
+			},
+			{
+				"source instance ID too long",
+				newEnvelope(func(e *Envelope) {
+					e.GetHeader().GetSource().SetInstanceId(strings.Repeat("x", 1025))
+				}),
+				"invalid header: invalid source: invalid instance ID: must be between 1 and 1024 bytes",
+			},
+			{
+				"source instance ID not valid UTF-8",
+				newEnvelope(func(e *Envelope) {
+					e.GetHeader().GetSource().SetInstanceId("instance-\xff")
+				}),
+				"invalid header: invalid source: invalid instance ID: must be valid UTF-8",
+			},
+			{
+				"source instance ID contains NUL",
+				newEnvelope(func(e *Envelope) {
+					e.GetHeader().GetSource().SetInstanceId("instance-\x00")
+				}),
+				"invalid header: invalid source: invalid instance ID: must not contain NUL characters",
+			},
+			{
+				"idempotency key too long",
+				newEnvelope(func(e *Envelope) {
+					e.GetBody().SetIdempotencyKey(strings.Repeat("x", 1025))
+				}),
+				"invalid body: invalid idempotency key: must be between 1 and 1024 bytes",
+			},
+			{
+				"idempotency key not valid UTF-8",
+				newEnvelope(func(e *Envelope) {
+					e.GetBody().SetIdempotencyKey("key-\xff")
+				}),
+				"invalid body: invalid idempotency key: must be valid UTF-8",
+			},
+			{
+				"idempotency key contains NUL",
+				newEnvelope(func(e *Envelope) {
+					e.GetBody().SetIdempotencyKey("key-\x00")
+				}),
+				"invalid body: invalid idempotency key: must not contain NUL characters",
 			},
 			{
 				"scheduled-for time without source handler",
@@ -625,9 +685,9 @@ func newEnvelope(modifiers ...func(*Envelope)) *envelopepb.Envelope {
 				WithCausationId(uuidpb.Generate()).
 				WithCorrelationId(uuidpb.Generate()).
 				WithSource(NewSourceBuilder().
-					WithSite(identitypb.New("<site-name>", uuidpb.Generate())).
-					WithApplication(identitypb.New("<app-name>", uuidpb.Generate())).
-					WithHandler(identitypb.New("<handler-name>", uuidpb.Generate())).
+					WithSite(identitypb.New("site-name", uuidpb.Generate())).
+					WithApplication(identitypb.New("app-name", uuidpb.Generate())).
+					WithHandler(identitypb.New("handler-name", uuidpb.Generate())).
 					WithInstanceId("<instance>").
 					Build()).
 				Build(),

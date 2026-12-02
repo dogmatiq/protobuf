@@ -110,7 +110,8 @@ export type Source = Message$1<"dogma.protobuf.v1.Source"> & {
    * the message.
    *
    * It is empty if the message was not produced by an aggregate or process
-   * handler.
+   * handler. Otherwise, it MUST be between 1 and 1024 bytes of valid UTF-8,
+   * and MUST NOT contain the NUL character (U+0000).
    *
    * @generated from field: string instance_id = 4 [features.field_presence = IMPLICIT];
    */
@@ -253,7 +254,9 @@ export type Body = Message$1<"dogma.protobuf.v1.Body"> & {
    * across retries.
    *
    * It is the zero-value if the message is not a command, or if the producer
-   * of the message did not provide an idempotency key.
+   * of the message did not provide an idempotency key. Otherwise, it MUST be
+   * between 1 and 1024 bytes of valid UTF-8, and MUST NOT contain the NUL
+   * character (U+0000).
    *
    * @generated from field: string idempotency_key = 2 [features.field_presence = IMPLICIT];
    */

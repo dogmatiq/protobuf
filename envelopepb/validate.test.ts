@@ -24,9 +24,9 @@ function newEnvelope(modify: (e: Envelope) => void = () => {}): Envelope {
       causationId: generateUUID(),
       correlationId: generateUUID(),
       source: {
-        site: { name: "<site-name>", key: generateUUID() },
-        application: { name: "<app-name>", key: generateUUID() },
-        handler: { name: "<handler-name>", key: generateUUID() },
+        site: { name: "site-name", key: generateUUID() },
+        application: { name: "app-name", key: generateUUID() },
+        handler: { name: "handler-name", key: generateUUID() },
         instanceId: "<instance>",
       },
     },
@@ -78,6 +78,18 @@ describe("validateEnvelope", () => {
         e.header!.source!.instanceId = "";
         e.body!.scheduledFor = undefined;
       },
+    ],
+    [
+      "with a maximum-length source instance ID",
+      (e) => (e.header!.source!.instanceId = "x".repeat(1024)),
+    ],
+    [
+      "with an idempotency key",
+      (e) => (e.body!.idempotencyKey = "idempotency-key"),
+    ],
+    [
+      "with a maximum-length idempotency key",
+      (e) => (e.body!.idempotencyKey = "x".repeat(1024)),
     ],
     ["without extensions", (e) => (e.body!.extensions = [])],
     [
@@ -136,6 +148,41 @@ describe("validateEnvelope", () => {
       "with a source instance ID but no handler",
       (e) => (e.header!.source!.handler = undefined),
       "invalid header: invalid source: invalid instance ID: must not be specified without a handler",
+    ],
+    [
+      "with a source instance ID that is too long",
+      (e) => (e.header!.source!.instanceId = "x".repeat(1025)),
+      "invalid header: invalid source: invalid instance ID: must be between 1 and 1024 bytes",
+    ],
+    [
+      "with a source instance ID that is too long when encoded as UTF-8",
+      (e) => (e.header!.source!.instanceId = "✓".repeat(342)),
+      "invalid header: invalid source: invalid instance ID: must be between 1 and 1024 bytes",
+    ],
+    [
+      "with a source instance ID that is not valid UTF-8",
+      (e) => (e.header!.source!.instanceId = "instance-\uD800"),
+      "invalid header: invalid source: invalid instance ID: must be valid UTF-8",
+    ],
+    [
+      "with a source instance ID that contains NUL",
+      (e) => (e.header!.source!.instanceId = "instance-\0"),
+      "invalid header: invalid source: invalid instance ID: must not contain NUL characters",
+    ],
+    [
+      "with an idempotency key that is too long",
+      (e) => (e.body!.idempotencyKey = "x".repeat(1025)),
+      "invalid body: invalid idempotency key: must be between 1 and 1024 bytes",
+    ],
+    [
+      "with an idempotency key that is not valid UTF-8",
+      (e) => (e.body!.idempotencyKey = "key-\uDC00"),
+      "invalid body: invalid idempotency key: must be valid UTF-8",
+    ],
+    [
+      "with an idempotency key that contains NUL",
+      (e) => (e.body!.idempotencyKey = "key-\0"),
+      "invalid body: invalid idempotency key: must not contain NUL characters",
     ],
     [
       "with a scheduled-for time but no source handler",

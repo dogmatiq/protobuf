@@ -136,6 +136,12 @@ function validateSource(x: Source | undefined): void {
       "invalid instance ID: must not be specified without a handler",
     );
   }
+
+  if (x.instanceId !== "") {
+    check("invalid instance ID", () =>
+      validateApplicationDefinedID(x.instanceId),
+    );
+  }
 }
 
 /**
@@ -156,6 +162,13 @@ export function validateBody(
   }
 
   checkUUID("invalid message ID", x.messageId);
+
+  if (x.idempotencyKey !== "") {
+    check("invalid idempotency key", () =>
+      validateApplicationDefinedID(x.idempotencyKey),
+    );
+  }
+
   check("invalid created-at time", () => validateTimestamp(x.createdAt));
 
   if (x.scheduledFor) {
@@ -213,6 +226,32 @@ function validateTimestamp(x: Timestamp | undefined): void {
 
   if (x.nanos < 0 || x.nanos > 999_999_999) {
     throw new Error("nanos must be between 0 and 999,999,999");
+  }
+}
+
+// The maximum length of an aggregate or process instance ID, or an idempotency
+// key, in bytes, when encoded as UTF-8.
+const MAX_APPLICATION_DEFINED_ID_LENGTH = 1024;
+
+// validateApplicationDefinedID throws an error if id is not a valid aggregate or
+// process instance ID, or idempotency key.
+//
+// A valid ID is between 1 and 1024 bytes of valid UTF-8, and does not contain
+// the NUL character (U+0000). See ADR-39 in the Dogma repository.
+function validateApplicationDefinedID(id: string): void {
+  const size = new TextEncoder().encode(id).length;
+  if (size === 0 || size > MAX_APPLICATION_DEFINED_ID_LENGTH) {
+    throw new Error(
+      `must be between 1 and ${MAX_APPLICATION_DEFINED_ID_LENGTH} bytes`,
+    );
+  }
+
+  if (/\p{Surrogate}/u.test(id)) {
+    throw new Error("must be valid UTF-8");
+  }
+
+  if (id.includes("\0")) {
+    throw new Error("must not contain NUL characters");
   }
 }
 

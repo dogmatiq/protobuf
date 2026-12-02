@@ -11,6 +11,19 @@ The format is based on [Keep a Changelog], and this project adheres to
 [semantic versioning]: https://semver.org/spec/v2.0.0.html
 [bc]: https://github.com/dogmatiq/.github/blob/main/VERSIONING.md#changelogs
 
+## [Unreleased]
+
+### Changed
+
+- **[BC]** `Identity.Validate()` and `validateIdentity()` now reject names that
+  don't start with a letter, as defined by Go's `unicode.IsLetter()`, as
+  required by [Dogma ADR-40]. They also reject names that aren't valid UTF-8,
+  as required by [Dogma ADR-20], and names that contain whitespace or
+  non-printable characters.
+- **[BC]** Envelope validation now rejects a source instance ID or an
+  idempotency key unless it's between 1 and 1024 bytes of valid UTF-8 with no
+  NUL characters, as required by [Dogma ADR-39]. Both remain optional.
+
 ## [0.16.0] - 2026-12-02
 
 ### Added
@@ -380,6 +393,9 @@ change.
 [0.15.1]: https://github.com/dogmatiq/protobuf/releases/tag/v0.15.1
 [0.15.2]: https://github.com/dogmatiq/protobuf/releases/tag/v0.15.2
 [0.16.0]: https://github.com/dogmatiq/protobuf/releases/tag/v0.16.0
+[dogma adr-20]: https://github.com/dogmatiq/dogma/blob/main/docs/adr/0020-identifier-constraints.md
+[dogma adr-39]: https://github.com/dogmatiq/dogma/blob/main/docs/adr/0039-application-defined-id-constraints.md
+[dogma adr-40]: https://github.com/dogmatiq/dogma/blob/main/docs/adr/0040-identity-names-start-with-a-letter.md
 
 <!-- version template
 ## [0.0.1] - YYYY-MM-DD

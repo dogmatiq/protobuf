@@ -95,7 +95,9 @@ type Identity_builder struct {
 
 	// Name is the entity's human-readable name.
 	//
-	// The name MUST be between 1 and 255 bytes when encoded as UTF-8.
+	// The name MUST be between 1 and 255 bytes of valid UTF-8. It MUST start
+	// with a letter, as defined by Go's unicode.IsLetter(), and MUST contain only
+	// printable, non-whitespace characters.
 	//
 	// The name should be unique enough to allow a human to identify the entity
 	// without ambiguity. There is no hard requirement for uniqueness.
