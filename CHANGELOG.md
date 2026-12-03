@@ -29,8 +29,6 @@ The format is based on [Keep a Changelog], and this project adheres to
 - **[BC]** Envelope validation now rejects a source instance ID or an
   idempotency key unless it's between 1 and 1024 bytes of valid UTF-8 with no
   NUL characters, as required by [Dogma ADR-39]. Both remain optional.
-- **[BC]** Renumbered the fields of `configpb.Application` and of the
-  `EngineAPI` and `MetricsAPI` preambles, so that their numbers are in order.
 
 ### Removed
 
