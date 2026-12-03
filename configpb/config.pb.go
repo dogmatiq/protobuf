@@ -264,9 +264,9 @@ func (x ConcurrencyPreference) Number() protoreflect.EnumNumber {
 type Application struct {
 	state                   protoimpl.MessageState `protogen:"opaque.v1"`
 	xxx_hidden_Identity     *identitypb.Identity   `protobuf:"bytes,1,opt,name=identity"`
-	xxx_hidden_GoType       string                 `protobuf:"bytes,3,opt,name=go_type,json=goType"`
-	xxx_hidden_Handlers     *[]*Handler            `protobuf:"bytes,4,rep,name=handlers"`
-	xxx_hidden_MessageTypes *[]*MessageType        `protobuf:"bytes,5,rep,name=message_types,json=messageTypes"`
+	xxx_hidden_GoType       string                 `protobuf:"bytes,2,opt,name=go_type,json=goType"`
+	xxx_hidden_Handlers     *[]*Handler            `protobuf:"bytes,3,rep,name=handlers"`
+	xxx_hidden_MessageTypes *[]*MessageType        `protobuf:"bytes,4,rep,name=message_types,json=messageTypes"`
 	unknownFields           protoimpl.UnknownFields
 	sizeCache               protoimpl.SizeCache
 }
@@ -825,9 +825,9 @@ const file_github_com_dogmatiq_protobuf_configpb_config_proto_rawDesc = "" +
 	"2github.com/dogmatiq/protobuf/configpb/config.proto\x12\x15dogma.config.v1alpha1\x1a6github.com/dogmatiq/protobuf/identitypb/identity.proto\x1a.github.com/dogmatiq/protobuf/uuidpb/uuid.proto\"\xeb\x01\n" +
 	"\vApplication\x127\n" +
 	"\bidentity\x18\x01 \x01(\v2\x1b.dogma.protobuf.v1.IdentityR\bidentity\x12\x1e\n" +
-	"\ago_type\x18\x03 \x01(\tB\x05\xaa\x01\x02\b\x02R\x06goType\x12:\n" +
-	"\bhandlers\x18\x04 \x03(\v2\x1e.dogma.config.v1alpha1.HandlerR\bhandlers\x12G\n" +
-	"\rmessage_types\x18\x05 \x03(\v2\".dogma.config.v1alpha1.MessageTypeR\fmessageTypes\"\xd1\x03\n" +
+	"\ago_type\x18\x02 \x01(\tB\x05\xaa\x01\x02\b\x02R\x06goType\x12:\n" +
+	"\bhandlers\x18\x03 \x03(\v2\x1e.dogma.config.v1alpha1.HandlerR\bhandlers\x12G\n" +
+	"\rmessage_types\x18\x04 \x03(\v2\".dogma.config.v1alpha1.MessageTypeR\fmessageTypes\"\xd1\x03\n" +
 	"\aHandler\x127\n" +
 	"\bidentity\x18\x01 \x01(\v2\x1b.dogma.protobuf.v1.IdentityR\bidentity\x12\x1e\n" +
 	"\ago_type\x18\x02 \x01(\tB\x05\xaa\x01\x02\b\x02R\x06goType\x12=\n" +

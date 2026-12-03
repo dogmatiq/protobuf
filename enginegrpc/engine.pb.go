@@ -527,12 +527,12 @@ type WatchEngineResponse_Preamble struct {
 	xxx_hidden_Implementation     *WatchEngineResponse_Preamble_Implementation `protobuf:"bytes,3,opt,name=implementation"`
 	xxx_hidden_Site               *identitypb.Identity                         `protobuf:"bytes,4,opt,name=site"`
 	xxx_hidden_Application        *configpb.Application                        `protobuf:"bytes,5,opt,name=application"`
-	xxx_hidden_ApplicationVersion string                                       `protobuf:"bytes,11,opt,name=application_version,json=applicationVersion"`
-	xxx_hidden_HeartbeatInterval  *durationpb.Duration                         `protobuf:"bytes,6,opt,name=heartbeat_interval,json=heartbeatInterval"`
-	xxx_hidden_Cluster            *WatchEngineResponse_Preamble_Cluster        `protobuf:"bytes,7,opt,name=cluster"`
-	xxx_hidden_QueueModel         *QueueModel                                  `protobuf:"bytes,8,opt,name=queue_model,json=queueModel"`
-	xxx_hidden_EventStreamModel   *EventStreamModel                            `protobuf:"bytes,9,opt,name=event_stream_model,json=eventStreamModel"`
-	xxx_hidden_Projections        *WatchEngineResponse_Preamble_Projections    `protobuf:"bytes,10,opt,name=projections"`
+	xxx_hidden_ApplicationVersion string                                       `protobuf:"bytes,6,opt,name=application_version,json=applicationVersion"`
+	xxx_hidden_HeartbeatInterval  *durationpb.Duration                         `protobuf:"bytes,7,opt,name=heartbeat_interval,json=heartbeatInterval"`
+	xxx_hidden_Cluster            *WatchEngineResponse_Preamble_Cluster        `protobuf:"bytes,8,opt,name=cluster"`
+	xxx_hidden_QueueModel         *QueueModel                                  `protobuf:"bytes,9,opt,name=queue_model,json=queueModel"`
+	xxx_hidden_EventStreamModel   *EventStreamModel                            `protobuf:"bytes,10,opt,name=event_stream_model,json=eventStreamModel"`
+	xxx_hidden_Projections        *WatchEngineResponse_Preamble_Projections    `protobuf:"bytes,11,opt,name=projections"`
 	unknownFields                 protoimpl.UnknownFields
 	sizeCache                     protoimpl.SizeCache
 }
@@ -1369,14 +1369,14 @@ const file_github_com_dogmatiq_protobuf_enginegrpc_engine_proto_rawDesc = "" +
 	"\x0eimplementation\x18\x03 \x01(\v2B.dogma.engine.v1alpha1.WatchEngineResponse.Preamble.ImplementationR\x0eimplementation\x12/\n" +
 	"\x04site\x18\x04 \x01(\v2\x1b.dogma.protobuf.v1.IdentityR\x04site\x12D\n" +
 	"\vapplication\x18\x05 \x01(\v2\".dogma.config.v1alpha1.ApplicationR\vapplication\x126\n" +
-	"\x13application_version\x18\v \x01(\tB\x05\xaa\x01\x02\b\x02R\x12applicationVersion\x12H\n" +
-	"\x12heartbeat_interval\x18\x06 \x01(\v2\x19.google.protobuf.DurationR\x11heartbeatInterval\x12U\n" +
-	"\acluster\x18\a \x01(\v2;.dogma.engine.v1alpha1.WatchEngineResponse.Preamble.ClusterR\acluster\x12B\n" +
-	"\vqueue_model\x18\b \x01(\v2!.dogma.engine.v1alpha1.QueueModelR\n" +
+	"\x13application_version\x18\x06 \x01(\tB\x05\xaa\x01\x02\b\x02R\x12applicationVersion\x12H\n" +
+	"\x12heartbeat_interval\x18\a \x01(\v2\x19.google.protobuf.DurationR\x11heartbeatInterval\x12U\n" +
+	"\acluster\x18\b \x01(\v2;.dogma.engine.v1alpha1.WatchEngineResponse.Preamble.ClusterR\acluster\x12B\n" +
+	"\vqueue_model\x18\t \x01(\v2!.dogma.engine.v1alpha1.QueueModelR\n" +
 	"queueModel\x12U\n" +
-	"\x12event_stream_model\x18\t \x01(\v2'.dogma.engine.v1alpha1.EventStreamModelR\x10eventStreamModel\x12a\n" +
-	"\vprojections\x18\n" +
-	" \x01(\v2?.dogma.engine.v1alpha1.WatchEngineResponse.Preamble.ProjectionsR\vprojections\x1aL\n" +
+	"\x12event_stream_model\x18\n" +
+	" \x01(\v2'.dogma.engine.v1alpha1.EventStreamModelR\x10eventStreamModel\x12a\n" +
+	"\vprojections\x18\v \x01(\v2?.dogma.engine.v1alpha1.WatchEngineResponse.Preamble.ProjectionsR\vprojections\x1aL\n" +
 	"\x0eImplementation\x12\x19\n" +
 	"\x04name\x18\x01 \x01(\tB\x05\xaa\x01\x02\b\x02R\x04name\x12\x1f\n" +
 	"\aversion\x18\x02 \x01(\tB\x05\xaa\x01\x02\b\x02R\aversion\x1a\xd6\x01\n" +

@@ -112,12 +112,12 @@ message WatchMetricsResponse {
     //
     // Its format is up to the application, so a client can tell whether two
     // versions are the same, but not which is newer.
-    string application_version = 5 [features.field_presence = IMPLICIT];
+    string application_version = 4 [features.field_presence = IMPLICIT];
 
     // SupportedMetrics is the list of the metrics that this call reports. Each
     // entry is the full name of one metric's Protocol Buffers message, such as
     // "dogma.metrics.v1alpha1.QueueCommandsReady". Each name appears once.
-    repeated string supported_metrics = 4;
+    repeated string supported_metrics = 5;
   }
 
   // Sample holds the state of one metric for one subject. The state is either a

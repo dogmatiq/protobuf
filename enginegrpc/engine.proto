@@ -126,7 +126,7 @@ message WatchEngineResponse {
     //
     // Its format is up to the application, so a client can tell whether two
     // versions are the same, but not which is newer.
-    string application_version = 11 [features.field_presence = IMPLICIT];
+    string application_version = 6 [features.field_presence = IMPLICIT];
 
     // HeartbeatInterval is how long the engine aims to wait between two of the
     // heartbeats that it sends on this response stream. It is greater than
@@ -134,21 +134,21 @@ message WatchEngineResponse {
     //
     // These heartbeats may or may not be the same as any heartbeats that the
     // nodes of a cluster send to each other.
-    google.protobuf.Duration heartbeat_interval = 6;
+    google.protobuf.Duration heartbeat_interval = 7;
 
     // Cluster describes the engine's cluster. It is present only if the engine
     // runs as a cluster.
-    Cluster cluster = 7;
+    Cluster cluster = 8;
 
     // QueueModel is the model by which the engine uses queues.
-    QueueModel queue_model = 8;
+    QueueModel queue_model = 9;
 
     // EventStreamModel is the model by which the engine uses event streams.
-    EventStreamModel event_stream_model = 9;
+    EventStreamModel event_stream_model = 10;
 
     // Projections says which messages about projections the engine sends on
     // this response stream.
-    Projections projections = 10;
+    Projections projections = 11;
   }
 
   // Heartbeat reports that the engine has sent a heartbeat, which is a signal

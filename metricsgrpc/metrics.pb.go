@@ -301,8 +301,8 @@ type WatchMetricsResponse_Preamble struct {
 	xxx_hidden_Id                 *uuidpb.UUID           `protobuf:"bytes,1,opt,name=id"`
 	xxx_hidden_ClusterId          *uuidpb.UUID           `protobuf:"bytes,2,opt,name=cluster_id,json=clusterId"`
 	xxx_hidden_Application        *configpb.Application  `protobuf:"bytes,3,opt,name=application"`
-	xxx_hidden_ApplicationVersion string                 `protobuf:"bytes,5,opt,name=application_version,json=applicationVersion"`
-	xxx_hidden_SupportedMetrics   []string               `protobuf:"bytes,4,rep,name=supported_metrics,json=supportedMetrics"`
+	xxx_hidden_ApplicationVersion string                 `protobuf:"bytes,4,opt,name=application_version,json=applicationVersion"`
+	xxx_hidden_SupportedMetrics   []string               `protobuf:"bytes,5,rep,name=supported_metrics,json=supportedMetrics"`
 	unknownFields                 protoimpl.UnknownFields
 	sizeCache                     protoimpl.SizeCache
 }
@@ -1758,8 +1758,8 @@ const file_github_com_dogmatiq_protobuf_metricsgrpc_metrics_proto_rawDesc = "" +
 	"\n" +
 	"cluster_id\x18\x02 \x01(\v2\x17.dogma.protobuf.v1.UUIDR\tclusterId\x12D\n" +
 	"\vapplication\x18\x03 \x01(\v2\".dogma.config.v1alpha1.ApplicationR\vapplication\x126\n" +
-	"\x13application_version\x18\x05 \x01(\tB\x05\xaa\x01\x02\b\x02R\x12applicationVersion\x12+\n" +
-	"\x11supported_metrics\x18\x04 \x03(\tR\x10supportedMetrics\x1a\xbf\x16\n" +
+	"\x13application_version\x18\x04 \x01(\tB\x05\xaa\x01\x02\b\x02R\x12applicationVersion\x12+\n" +
+	"\x11supported_metrics\x18\x05 \x03(\tR\x10supportedMetrics\x1a\xbf\x16\n" +
 	"\x06Sample\x12!\n" +
 	"\brevision\x18\x01 \x01(\fB\x05\xaa\x01\x02\b\x02R\brevision\x12\x96\x01\n" +
 	"(aggregate_instance_event_stream_bindings\x18\x02 \x01(\v2<.dogma.metrics.v1alpha1.AggregateInstanceEventStreamBindingsH\x00R$aggregateInstanceEventStreamBindings\x12[\n" +
