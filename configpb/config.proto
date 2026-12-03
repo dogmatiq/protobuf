@@ -99,24 +99,16 @@ message Application {
   // Identity is the application's identity.
   dogma.protobuf.v1.Identity identity = 1;
 
-  // Version is the version of the application, such as its release number or
-  // the commit that it was built from. It is empty if the engine doesn't know
-  // it.
-  //
-  // Its format is up to the application, so a client can tell whether two
-  // versions are the same, but not which is newer.
-  string version = 2 [features.field_presence = IMPLICIT];
-
   // GoType is the fully-qualified name of the Go type that provides the
   // application's implementation.
-  string go_type = 3 [features.field_presence = IMPLICIT];
+  string go_type = 2 [features.field_presence = IMPLICIT];
 
   // Handlers is the set of handlers within the application.
-  repeated Handler handlers = 4;
+  repeated Handler handlers = 3;
 
   // MessageTypes is the set of message types that the application's handlers
   // produce or consume. Each message type appears once.
-  repeated MessageType message_types = 5;
+  repeated MessageType message_types = 4;
 }
 
 // Handler is a message handler within an application.

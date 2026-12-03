@@ -26,7 +26,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file github.com/dogmatiq/protobuf/enginegrpc/engine.proto.
  */
 export const file_github_com_dogmatiq_protobuf_enginegrpc_engine: GenFile = /*@__PURE__*/
-  fileDesc("CjRnaXRodWIuY29tL2RvZ21hdGlxL3Byb3RvYnVmL2VuZ2luZWdycGMvZW5naW5lLnByb3RvEhVkb2dtYS5lbmdpbmUudjFhbHBoYTEiFAoSV2F0Y2hFbmdpbmVSZXF1ZXN0IuUNChNXYXRjaEVuZ2luZVJlc3BvbnNlEkcKCHByZWFtYmxlGAEgASgLMjMuZG9nbWEuZW5naW5lLnYxYWxwaGExLldhdGNoRW5naW5lUmVzcG9uc2UuUHJlYW1ibGVIABJJCgloZWFydGJlYXQYAiABKAsyNC5kb2dtYS5lbmdpbmUudjFhbHBoYTEuV2F0Y2hFbmdpbmVSZXNwb25zZS5IZWFydGJlYXRIABJFChJsaXZlX2NsdXN0ZXJfbm9kZXMYAyABKAsyJy5kb2dtYS5lbmdpbmUudjFhbHBoYTEuTGl2ZUNsdXN0ZXJOb2Rlc0gAEkQKEWNsdXN0ZXJfd29ya2xvYWRzGAQgASgLMicuZG9nbWEuZW5naW5lLnYxYWxwaGExLkNsdXN0ZXJXb3JrbG9hZHNIABJbCh1wcm9qZWN0aW9uX2NvbXBhY3Rpb25fc3RhcnRlZBgFIAEoCzIyLmRvZ21hLmVuZ2luZS52MWFscGhhMS5Qcm9qZWN0aW9uQ29tcGFjdGlvblN0YXJ0ZWRIABJXChtwcm9qZWN0aW9uX2NvbXBhY3Rpb25fZW5kZWQYBiABKAsyMC5kb2dtYS5lbmdpbmUudjFhbHBoYTEuUHJvamVjdGlvbkNvbXBhY3Rpb25FbmRlZEgAElEKGHByb2plY3Rpb25fcmVzZXRfc3RhcnRlZBgHIAEoCzItLmRvZ21hLmVuZ2luZS52MWFscGhhMS5Qcm9qZWN0aW9uUmVzZXRTdGFydGVkSAASTQoWcHJvamVjdGlvbl9yZXNldF9lbmRlZBgIIAEoCzIrLmRvZ21hLmVuZ2luZS52MWFscGhhMS5Qcm9qZWN0aW9uUmVzZXRFbmRlZEgAGp4HCghQcmVhbWJsZRIjCgJpZBgBIAEoCzIXLmRvZ21hLnByb3RvYnVmLnYxLlVVSUQSGgoLZGVzY3JpcHRpb24YAiABKAlCBaoBAggCEloKDmltcGxlbWVudGF0aW9uGAMgASgLMkIuZG9nbWEuZW5naW5lLnYxYWxwaGExLldhdGNoRW5naW5lUmVzcG9uc2UuUHJlYW1ibGUuSW1wbGVtZW50YXRpb24SKQoEc2l0ZRgEIAEoCzIbLmRvZ21hLnByb3RvYnVmLnYxLklkZW50aXR5EjcKC2FwcGxpY2F0aW9uGAUgASgLMiIuZG9nbWEuY29uZmlnLnYxYWxwaGExLkFwcGxpY2F0aW9uEjUKEmhlYXJ0YmVhdF9pbnRlcnZhbBgGIAEoCzIZLmdvb2dsZS5wcm90b2J1Zi5EdXJhdGlvbhJMCgdjbHVzdGVyGAcgASgLMjsuZG9nbWEuZW5naW5lLnYxYWxwaGExLldhdGNoRW5naW5lUmVzcG9uc2UuUHJlYW1ibGUuQ2x1c3RlchI2CgtxdWV1ZV9tb2RlbBgIIAEoCzIhLmRvZ21hLmVuZ2luZS52MWFscGhhMS5RdWV1ZU1vZGVsEkMKEmV2ZW50X3N0cmVhbV9tb2RlbBgJIAEoCzInLmRvZ21hLmVuZ2luZS52MWFscGhhMS5FdmVudFN0cmVhbU1vZGVsElQKC3Byb2plY3Rpb25zGAogASgLMj8uZG9nbWEuZW5naW5lLnYxYWxwaGExLldhdGNoRW5naW5lUmVzcG9uc2UuUHJlYW1ibGUuUHJvamVjdGlvbnMaPQoOSW1wbGVtZW50YXRpb24SEwoEbmFtZRgBIAEoCUIFqgECCAISFgoHdmVyc2lvbhgCIAEoCUIFqgECCAIapwEKB0NsdXN0ZXISIwoCaWQYASABKAsyFy5kb2dtYS5wcm90b2J1Zi52MS5VVUlEEjIKBW1vZGVsGAIgASgLMiMuZG9nbWEuZW5naW5lLnYxYWxwaGExLkNsdXN0ZXJNb2RlbBIhChJyZXBvcnRzX2xpdmVfbm9kZXMYAyABKAhCBaoBAggCEiAKEXJlcG9ydHNfd29ya2xvYWRzGAQgASgIQgWqAQIIAhpQCgtQcm9qZWN0aW9ucxIiChNyZXBvcnRzX2NvbXBhY3Rpb25zGAEgASgIQgWqAQIIAhIdCg5yZXBvcnRzX3Jlc2V0cxgCIAEoCEIFqgECCAIaqAEKCUhlYXJ0YmVhdBIrCgdzZW50X2F0GAEgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIwCgpleHBpcmVzX2F0GAIgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcEgAEjIKDWV4cGlyZXNfYWZ0ZXIYAyABKAsyGS5nb29nbGUucHJvdG9idWYuRHVyYXRpb25IAEIICgZleHBpcnlCCQoHcGF5bG9hZDJzCglFbmdpbmVBUEkSZgoLV2F0Y2hFbmdpbmUSKS5kb2dtYS5lbmdpbmUudjFhbHBoYTEuV2F0Y2hFbmdpbmVSZXF1ZXN0GiouZG9nbWEuZW5naW5lLnYxYWxwaGExLldhdGNoRW5naW5lUmVzcG9uc2UwAUIpWidnaXRodWIuY29tL2RvZ21hdGlxL3Byb3RvYnVmL2VuZ2luZWdycGNiCGVkaXRpb25zcOkH", [file_google_protobuf_duration, file_google_protobuf_timestamp, file_github_com_dogmatiq_protobuf_configpb_config, file_github_com_dogmatiq_protobuf_enginegrpc_cluster, file_github_com_dogmatiq_protobuf_enginegrpc_eventstream, file_github_com_dogmatiq_protobuf_enginegrpc_projection, file_github_com_dogmatiq_protobuf_enginegrpc_queue, file_github_com_dogmatiq_protobuf_identitypb_identity, file_github_com_dogmatiq_protobuf_uuidpb_uuid]);
+  fileDesc("CjRnaXRodWIuY29tL2RvZ21hdGlxL3Byb3RvYnVmL2VuZ2luZWdycGMvZW5naW5lLnByb3RvEhVkb2dtYS5lbmdpbmUudjFhbHBoYTEiFAoSV2F0Y2hFbmdpbmVSZXF1ZXN0IokOChNXYXRjaEVuZ2luZVJlc3BvbnNlEkcKCHByZWFtYmxlGAEgASgLMjMuZG9nbWEuZW5naW5lLnYxYWxwaGExLldhdGNoRW5naW5lUmVzcG9uc2UuUHJlYW1ibGVIABJJCgloZWFydGJlYXQYAiABKAsyNC5kb2dtYS5lbmdpbmUudjFhbHBoYTEuV2F0Y2hFbmdpbmVSZXNwb25zZS5IZWFydGJlYXRIABJFChJsaXZlX2NsdXN0ZXJfbm9kZXMYAyABKAsyJy5kb2dtYS5lbmdpbmUudjFhbHBoYTEuTGl2ZUNsdXN0ZXJOb2Rlc0gAEkQKEWNsdXN0ZXJfd29ya2xvYWRzGAQgASgLMicuZG9nbWEuZW5naW5lLnYxYWxwaGExLkNsdXN0ZXJXb3JrbG9hZHNIABJbCh1wcm9qZWN0aW9uX2NvbXBhY3Rpb25fc3RhcnRlZBgFIAEoCzIyLmRvZ21hLmVuZ2luZS52MWFscGhhMS5Qcm9qZWN0aW9uQ29tcGFjdGlvblN0YXJ0ZWRIABJXChtwcm9qZWN0aW9uX2NvbXBhY3Rpb25fZW5kZWQYBiABKAsyMC5kb2dtYS5lbmdpbmUudjFhbHBoYTEuUHJvamVjdGlvbkNvbXBhY3Rpb25FbmRlZEgAElEKGHByb2plY3Rpb25fcmVzZXRfc3RhcnRlZBgHIAEoCzItLmRvZ21hLmVuZ2luZS52MWFscGhhMS5Qcm9qZWN0aW9uUmVzZXRTdGFydGVkSAASTQoWcHJvamVjdGlvbl9yZXNldF9lbmRlZBgIIAEoCzIrLmRvZ21hLmVuZ2luZS52MWFscGhhMS5Qcm9qZWN0aW9uUmVzZXRFbmRlZEgAGsIHCghQcmVhbWJsZRIjCgJpZBgBIAEoCzIXLmRvZ21hLnByb3RvYnVmLnYxLlVVSUQSGgoLZGVzY3JpcHRpb24YAiABKAlCBaoBAggCEloKDmltcGxlbWVudGF0aW9uGAMgASgLMkIuZG9nbWEuZW5naW5lLnYxYWxwaGExLldhdGNoRW5naW5lUmVzcG9uc2UuUHJlYW1ibGUuSW1wbGVtZW50YXRpb24SKQoEc2l0ZRgEIAEoCzIbLmRvZ21hLnByb3RvYnVmLnYxLklkZW50aXR5EjcKC2FwcGxpY2F0aW9uGAUgASgLMiIuZG9nbWEuY29uZmlnLnYxYWxwaGExLkFwcGxpY2F0aW9uEiIKE2FwcGxpY2F0aW9uX3ZlcnNpb24YBiABKAlCBaoBAggCEjUKEmhlYXJ0YmVhdF9pbnRlcnZhbBgHIAEoCzIZLmdvb2dsZS5wcm90b2J1Zi5EdXJhdGlvbhJMCgdjbHVzdGVyGAggASgLMjsuZG9nbWEuZW5naW5lLnYxYWxwaGExLldhdGNoRW5naW5lUmVzcG9uc2UuUHJlYW1ibGUuQ2x1c3RlchI2CgtxdWV1ZV9tb2RlbBgJIAEoCzIhLmRvZ21hLmVuZ2luZS52MWFscGhhMS5RdWV1ZU1vZGVsEkMKEmV2ZW50X3N0cmVhbV9tb2RlbBgKIAEoCzInLmRvZ21hLmVuZ2luZS52MWFscGhhMS5FdmVudFN0cmVhbU1vZGVsElQKC3Byb2plY3Rpb25zGAsgASgLMj8uZG9nbWEuZW5naW5lLnYxYWxwaGExLldhdGNoRW5naW5lUmVzcG9uc2UuUHJlYW1ibGUuUHJvamVjdGlvbnMaPQoOSW1wbGVtZW50YXRpb24SEwoEbmFtZRgBIAEoCUIFqgECCAISFgoHdmVyc2lvbhgCIAEoCUIFqgECCAIapwEKB0NsdXN0ZXISIwoCaWQYASABKAsyFy5kb2dtYS5wcm90b2J1Zi52MS5VVUlEEjIKBW1vZGVsGAIgASgLMiMuZG9nbWEuZW5naW5lLnYxYWxwaGExLkNsdXN0ZXJNb2RlbBIhChJyZXBvcnRzX2xpdmVfbm9kZXMYAyABKAhCBaoBAggCEiAKEXJlcG9ydHNfd29ya2xvYWRzGAQgASgIQgWqAQIIAhpQCgtQcm9qZWN0aW9ucxIiChNyZXBvcnRzX2NvbXBhY3Rpb25zGAEgASgIQgWqAQIIAhIdCg5yZXBvcnRzX3Jlc2V0cxgCIAEoCEIFqgECCAIaqAEKCUhlYXJ0YmVhdBIrCgdzZW50X2F0GAEgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIwCgpleHBpcmVzX2F0GAIgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcEgAEjIKDWV4cGlyZXNfYWZ0ZXIYAyABKAsyGS5nb29nbGUucHJvdG9idWYuRHVyYXRpb25IAEIICgZleHBpcnlCCQoHcGF5bG9hZDJzCglFbmdpbmVBUEkSZgoLV2F0Y2hFbmdpbmUSKS5kb2dtYS5lbmdpbmUudjFhbHBoYTEuV2F0Y2hFbmdpbmVSZXF1ZXN0GiouZG9nbWEuZW5naW5lLnYxYWxwaGExLldhdGNoRW5naW5lUmVzcG9uc2UwAUIpWidnaXRodWIuY29tL2RvZ21hdGlxL3Byb3RvYnVmL2VuZ2luZWdycGNiCGVkaXRpb25zcOkH", [file_google_protobuf_duration, file_google_protobuf_timestamp, file_github_com_dogmatiq_protobuf_configpb_config, file_github_com_dogmatiq_protobuf_enginegrpc_cluster, file_github_com_dogmatiq_protobuf_enginegrpc_eventstream, file_github_com_dogmatiq_protobuf_enginegrpc_projection, file_github_com_dogmatiq_protobuf_enginegrpc_queue, file_github_com_dogmatiq_protobuf_identitypb_identity, file_github_com_dogmatiq_protobuf_uuidpb_uuid]);
 
 /**
  * WatchEngineRequest is the input to the EngineAPI.WatchEngine method.
@@ -167,12 +167,24 @@ export type WatchEngineResponse_Preamble = Message<"dogma.engine.v1alpha1.WatchE
   site?: Identity | undefined;
 
   /**
-   * Application describes the application that the engine runs, in the
-   * version that it runs. It is required.
+   * Application describes the configuration of the application that the
+   * engine runs. It is required.
    *
    * @generated from field: dogma.config.v1alpha1.Application application = 5;
    */
   application?: Application | undefined;
+
+  /**
+   * ApplicationVersion is the version of the application that the engine
+   * runs, such as its release number or the commit that it was built from.
+   * It is empty if the engine doesn't know it.
+   *
+   * Its format is up to the application, so a client can tell whether two
+   * versions are the same, but not which is newer.
+   *
+   * @generated from field: string application_version = 6 [features.field_presence = IMPLICIT];
+   */
+  applicationVersion: string;
 
   /**
    * HeartbeatInterval is how long the engine aims to wait between two of the
@@ -182,7 +194,7 @@ export type WatchEngineResponse_Preamble = Message<"dogma.engine.v1alpha1.WatchE
    * These heartbeats may or may not be the same as any heartbeats that the
    * nodes of a cluster send to each other.
    *
-   * @generated from field: google.protobuf.Duration heartbeat_interval = 6;
+   * @generated from field: google.protobuf.Duration heartbeat_interval = 7;
    */
   heartbeatInterval?: Duration | undefined;
 
@@ -190,21 +202,21 @@ export type WatchEngineResponse_Preamble = Message<"dogma.engine.v1alpha1.WatchE
    * Cluster describes the engine's cluster. It is present only if the engine
    * runs as a cluster.
    *
-   * @generated from field: dogma.engine.v1alpha1.WatchEngineResponse.Preamble.Cluster cluster = 7;
+   * @generated from field: dogma.engine.v1alpha1.WatchEngineResponse.Preamble.Cluster cluster = 8;
    */
   cluster?: WatchEngineResponse_Preamble_Cluster | undefined;
 
   /**
    * QueueModel is the model by which the engine uses queues.
    *
-   * @generated from field: dogma.engine.v1alpha1.QueueModel queue_model = 8;
+   * @generated from field: dogma.engine.v1alpha1.QueueModel queue_model = 9;
    */
   queueModel?: QueueModel | undefined;
 
   /**
    * EventStreamModel is the model by which the engine uses event streams.
    *
-   * @generated from field: dogma.engine.v1alpha1.EventStreamModel event_stream_model = 9;
+   * @generated from field: dogma.engine.v1alpha1.EventStreamModel event_stream_model = 10;
    */
   eventStreamModel?: EventStreamModel | undefined;
 
@@ -212,7 +224,7 @@ export type WatchEngineResponse_Preamble = Message<"dogma.engine.v1alpha1.WatchE
    * Projections says which messages about projections the engine sends on
    * this response stream.
    *
-   * @generated from field: dogma.engine.v1alpha1.WatchEngineResponse.Preamble.Projections projections = 10;
+   * @generated from field: dogma.engine.v1alpha1.WatchEngineResponse.Preamble.Projections projections = 11;
    */
   projections?: WatchEngineResponse_Preamble_Projections | undefined;
 };
