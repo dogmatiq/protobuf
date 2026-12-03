@@ -116,9 +116,17 @@ message WatchEngineResponse {
     // produces. It is present only if the engine is configured with a site.
     dogma.protobuf.v1.Identity site = 4;
 
-    // Application describes the application that the engine runs, in the
-    // version that it runs. It is required.
+    // Application describes the configuration of the application that the
+    // engine runs. It is required.
     dogma.config.v1alpha1.Application application = 5;
+
+    // ApplicationVersion is the version of the application that the engine
+    // runs, such as its release number or the commit that it was built from.
+    // It is empty if the engine doesn't know it.
+    //
+    // Its format is up to the application, so a client can tell whether two
+    // versions are the same, but not which is newer.
+    string application_version = 11 [features.field_presence = IMPLICIT];
 
     // HeartbeatInterval is how long the engine aims to wait between two of the
     // heartbeats that it sends on this response stream. It is greater than

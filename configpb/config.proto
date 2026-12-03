@@ -99,13 +99,7 @@ message Application {
   // Identity is the application's identity.
   dogma.protobuf.v1.Identity identity = 1;
 
-  // Version is the version of the application, such as its release number or
-  // the commit that it was built from. It is empty if the engine doesn't know
-  // it.
-  //
-  // Its format is up to the application, so a client can tell whether two
-  // versions are the same, but not which is newer.
-  string version = 2 [features.field_presence = IMPLICIT];
+  reserved 2;
 
   // GoType is the fully-qualified name of the Go type that provides the
   // application's implementation.

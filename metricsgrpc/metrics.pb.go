@@ -297,13 +297,14 @@ func (*watchMetricsResponse_Sample_) isWatchMetricsResponse_Payload() {}
 // Preamble identifies the engine that serves the call, and lists the metrics
 // that the call reports.
 type WatchMetricsResponse_Preamble struct {
-	state                       protoimpl.MessageState `protogen:"opaque.v1"`
-	xxx_hidden_Id               *uuidpb.UUID           `protobuf:"bytes,1,opt,name=id"`
-	xxx_hidden_ClusterId        *uuidpb.UUID           `protobuf:"bytes,2,opt,name=cluster_id,json=clusterId"`
-	xxx_hidden_Application      *configpb.Application  `protobuf:"bytes,3,opt,name=application"`
-	xxx_hidden_SupportedMetrics []string               `protobuf:"bytes,4,rep,name=supported_metrics,json=supportedMetrics"`
-	unknownFields               protoimpl.UnknownFields
-	sizeCache                   protoimpl.SizeCache
+	state                         protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_Id                 *uuidpb.UUID           `protobuf:"bytes,1,opt,name=id"`
+	xxx_hidden_ClusterId          *uuidpb.UUID           `protobuf:"bytes,2,opt,name=cluster_id,json=clusterId"`
+	xxx_hidden_Application        *configpb.Application  `protobuf:"bytes,3,opt,name=application"`
+	xxx_hidden_ApplicationVersion string                 `protobuf:"bytes,5,opt,name=application_version,json=applicationVersion"`
+	xxx_hidden_SupportedMetrics   []string               `protobuf:"bytes,4,rep,name=supported_metrics,json=supportedMetrics"`
+	unknownFields                 protoimpl.UnknownFields
+	sizeCache                     protoimpl.SizeCache
 }
 
 func (x *WatchMetricsResponse_Preamble) Reset() {
@@ -352,6 +353,13 @@ func (x *WatchMetricsResponse_Preamble) GetApplication() *configpb.Application {
 	return nil
 }
 
+func (x *WatchMetricsResponse_Preamble) GetApplicationVersion() string {
+	if x != nil {
+		return x.xxx_hidden_ApplicationVersion
+	}
+	return ""
+}
+
 func (x *WatchMetricsResponse_Preamble) GetSupportedMetrics() []string {
 	if x != nil {
 		return x.xxx_hidden_SupportedMetrics
@@ -369,6 +377,10 @@ func (x *WatchMetricsResponse_Preamble) SetClusterId(v *uuidpb.UUID) {
 
 func (x *WatchMetricsResponse_Preamble) SetApplication(v *configpb.Application) {
 	x.xxx_hidden_Application = v
+}
+
+func (x *WatchMetricsResponse_Preamble) SetApplicationVersion(v string) {
+	x.xxx_hidden_ApplicationVersion = v
 }
 
 func (x *WatchMetricsResponse_Preamble) SetSupportedMetrics(v []string) {
@@ -421,9 +433,16 @@ type WatchMetricsResponse_Preamble_builder struct {
 	// engine runs as a cluster. Nodes of the same cluster give the same cluster
 	// ID, in every API that they serve.
 	ClusterId *uuidpb.UUID
-	// Application describes the application that the engine runs, in the
-	// version that it runs.
+	// Application describes the configuration of the application that the
+	// engine runs.
 	Application *configpb.Application
+	// ApplicationVersion is the version of the application that the engine
+	// runs, such as its release number or the commit that it was built from.
+	// It is empty if the engine doesn't know it.
+	//
+	// Its format is up to the application, so a client can tell whether two
+	// versions are the same, but not which is newer.
+	ApplicationVersion string
 	// SupportedMetrics is the list of the metrics that this call reports. Each
 	// entry is the full name of one metric's Protocol Buffers message, such as
 	// "dogma.metrics.v1alpha1.QueueCommandsReady". Each name appears once.
@@ -437,6 +456,7 @@ func (b0 WatchMetricsResponse_Preamble_builder) Build() *WatchMetricsResponse_Pr
 	x.xxx_hidden_Id = b.Id
 	x.xxx_hidden_ClusterId = b.ClusterId
 	x.xxx_hidden_Application = b.Application
+	x.xxx_hidden_ApplicationVersion = b.ApplicationVersion
 	x.xxx_hidden_SupportedMetrics = b.SupportedMetrics
 	return m0
 }
@@ -1729,15 +1749,16 @@ const file_github_com_dogmatiq_protobuf_metricsgrpc_metrics_proto_rawDesc = "" +
 	"\n" +
 	"6github.com/dogmatiq/protobuf/metricsgrpc/metrics.proto\x12\x16dogma.metrics.v1alpha1\x1a2github.com/dogmatiq/protobuf/configpb/config.proto\x1aAgithub.com/dogmatiq/protobuf/metricsgrpc/sample_eventstream.proto\x1a=github.com/dogmatiq/protobuf/metricsgrpc/sample_handler.proto\x1a;github.com/dogmatiq/protobuf/metricsgrpc/sample_queue.proto\x1a.github.com/dogmatiq/protobuf/uuidpb/uuid.proto\"\x19\n" +
 	"\x17WatchNodeMetricsRequest\"\x1c\n" +
-	"\x1aWatchClusterMetricsRequest\"\xe8\x19\n" +
+	"\x1aWatchClusterMetricsRequest\"\xa0\x1a\n" +
 	"\x14WatchMetricsResponse\x12S\n" +
 	"\bpreamble\x18\x01 \x01(\v25.dogma.metrics.v1alpha1.WatchMetricsResponse.PreambleH\x00R\bpreamble\x12M\n" +
-	"\x06sample\x18\x02 \x01(\v23.dogma.metrics.v1alpha1.WatchMetricsResponse.SampleH\x00R\x06sample\x1a\xde\x01\n" +
+	"\x06sample\x18\x02 \x01(\v23.dogma.metrics.v1alpha1.WatchMetricsResponse.SampleH\x00R\x06sample\x1a\x96\x02\n" +
 	"\bPreamble\x12'\n" +
 	"\x02id\x18\x01 \x01(\v2\x17.dogma.protobuf.v1.UUIDR\x02id\x126\n" +
 	"\n" +
 	"cluster_id\x18\x02 \x01(\v2\x17.dogma.protobuf.v1.UUIDR\tclusterId\x12D\n" +
-	"\vapplication\x18\x03 \x01(\v2\".dogma.config.v1alpha1.ApplicationR\vapplication\x12+\n" +
+	"\vapplication\x18\x03 \x01(\v2\".dogma.config.v1alpha1.ApplicationR\vapplication\x126\n" +
+	"\x13application_version\x18\x05 \x01(\tB\x05\xaa\x01\x02\b\x02R\x12applicationVersion\x12+\n" +
 	"\x11supported_metrics\x18\x04 \x03(\tR\x10supportedMetrics\x1a\xbf\x16\n" +
 	"\x06Sample\x12!\n" +
 	"\brevision\x18\x01 \x01(\fB\x05\xaa\x01\x02\b\x02R\brevision\x12\x96\x01\n" +

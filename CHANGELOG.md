@@ -13,6 +13,12 @@ The format is based on [Keep a Changelog], and this project adheres to
 
 ## [Unreleased]
 
+### Added
+
+- Added `application_version` to the `EngineAPI` and `MetricsAPI` preambles.
+  It's the version of the application that the node runs, which can differ
+  between the nodes of one cluster during a deployment.
+
 ### Changed
 
 - **[BC]** `Identity.Validate()` and `validateIdentity()` now reject names that
@@ -23,6 +29,12 @@ The format is based on [Keep a Changelog], and this project adheres to
 - **[BC]** Envelope validation now rejects a source instance ID or an
   idempotency key unless it's between 1 and 1024 bytes of valid UTF-8 with no
   NUL characters, as required by [Dogma ADR-39]. Both remain optional.
+
+### Removed
+
+- **[BC]** Removed `version` from `configpb.Application`. Use the
+  `application_version` field of the `EngineAPI` and `MetricsAPI` preambles
+  instead.
 
 ## [0.16.0] - 2026-12-02
 
