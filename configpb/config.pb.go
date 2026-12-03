@@ -822,12 +822,12 @@ var File_github_com_dogmatiq_protobuf_configpb_config_proto protoreflect.FileDes
 
 const file_github_com_dogmatiq_protobuf_configpb_config_proto_rawDesc = "" +
 	"\n" +
-	"2github.com/dogmatiq/protobuf/configpb/config.proto\x12\x15dogma.config.v1alpha1\x1a6github.com/dogmatiq/protobuf/identitypb/identity.proto\x1a.github.com/dogmatiq/protobuf/uuidpb/uuid.proto\"\xf1\x01\n" +
+	"2github.com/dogmatiq/protobuf/configpb/config.proto\x12\x15dogma.config.v1alpha1\x1a6github.com/dogmatiq/protobuf/identitypb/identity.proto\x1a.github.com/dogmatiq/protobuf/uuidpb/uuid.proto\"\xeb\x01\n" +
 	"\vApplication\x127\n" +
 	"\bidentity\x18\x01 \x01(\v2\x1b.dogma.protobuf.v1.IdentityR\bidentity\x12\x1e\n" +
 	"\ago_type\x18\x03 \x01(\tB\x05\xaa\x01\x02\b\x02R\x06goType\x12:\n" +
 	"\bhandlers\x18\x04 \x03(\v2\x1e.dogma.config.v1alpha1.HandlerR\bhandlers\x12G\n" +
-	"\rmessage_types\x18\x05 \x03(\v2\".dogma.config.v1alpha1.MessageTypeR\fmessageTypesJ\x04\b\x02\x10\x03\"\xd1\x03\n" +
+	"\rmessage_types\x18\x05 \x03(\v2\".dogma.config.v1alpha1.MessageTypeR\fmessageTypes\"\xd1\x03\n" +
 	"\aHandler\x127\n" +
 	"\bidentity\x18\x01 \x01(\v2\x1b.dogma.protobuf.v1.IdentityR\bidentity\x12\x1e\n" +
 	"\ago_type\x18\x02 \x01(\tB\x05\xaa\x01\x02\b\x02R\x06goType\x12=\n" +

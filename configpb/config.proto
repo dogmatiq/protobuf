@@ -99,8 +99,6 @@ message Application {
   // Identity is the application's identity.
   dogma.protobuf.v1.Identity identity = 1;
 
-  reserved 2;
-
   // GoType is the fully-qualified name of the Go type that provides the
   // application's implementation.
   string go_type = 3 [features.field_presence = IMPLICIT];
