@@ -1,0 +1,153 @@
+#!/usr/bin/env bash
+#
+# check-protobuf-breaking --- Fails if the .proto files in the working tree are
+# not backward compatible with each baseline: the branch a change is merged
+# into, and the latest stable release in the supported major version line.
+#
+# Usage: check-protobuf-breaking <import-path> <rules> <branch> <release-line>
+#
+#   import-path   The virtual import path of the repository's .proto files,
+#                 such as "github.com/dogmatiq/protobuf".
+#   rules         A comma-separated list of Buf breaking-change rule
+#                 categories or IDs, such as "FILE".
+#   branch        The target branch to compare against, such as "main".
+#   release-line  The major version line whose latest stable release (a tag
+#                 such as v1.2.3, without a pre-release suffix) is compared
+#                 against, such as "v1". Until that line has a stable release,
+#                 only the branch is compared against.
+#
+# Baselines are fetched from the "origin" remote, so the check works in a
+# shallow clone, such as the one made by actions/checkout. A baseline that is
+# configured but can't be fetched is an error, not a skipped check.
+#
+# Buf is run via the project's tool manager (tool-exec buf). It doesn't need a
+# Buf Schema Registry account or token, and nothing is uploaded.
+#
+# The .proto files import each other by virtual paths, such as
+# "github.com/dogmatiq/protobuf/uuidpb/uuid.proto", while the files themselves
+# live in package directories at the repository root. Each revision is
+# therefore copied into a temporary directory under its import path, so that
+# Buf resolves the imports the same way protoc does.
+set -euo pipefail
+
+if [ $# -ne 4 ]; then
+    echo "usage: $0 <import-path> <rules> <branch> <release-line>" >&2
+    exit 2
+fi
+
+import_path="$1"
+rules="$2"
+branch="$3"
+release_line="$4"
+
+if ! [[ "$release_line" =~ ^v[0-9]+$ ]]; then
+    echo "error: the release line must be a major version, such as v1, not '$release_line'" >&2
+    exit 2
+fi
+
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+
+error_format=text
+if [ "${GITHUB_ACTIONS:-}" = "true" ]; then
+    error_format=github-actions
+fi
+
+config=$(jq -cn --arg rules "$rules" '{version: "v2", breaking: {use: ($rules | split(","))}}')
+
+# materialize copies the .proto files at <sha> into <dir>/<import-path>.
+materialize() {
+    local sha="$1"
+    local dir="$2"
+
+    mkdir -p "$dir/$import_path"
+    git archive "$sha" -- ':(glob)**/*.proto' | tar -x -C "$dir/$import_path"
+}
+
+# check compares the working tree against the .proto files at <sha>.
+check() {
+    local name="$1"
+    local sha="$2"
+    local dir="$work/baseline-$(echo "$name" | tr -c 'A-Za-z0-9.\n' '-')"
+
+    echo "--- checking compatibility with $name ($sha)"
+    materialize "$sha" "$dir"
+
+    # Buf reports the temporary copies; rewrite those paths to the files in the
+    # repository, so that errors (and GitHub annotations) point at them.
+    if tool-exec buf breaking "$work/current" \
+        --config "$config" \
+        --against "$dir" \
+        --against-config "$config" \
+        --error-format "$error_format" 2>&1 |
+        sed "s|$work/current/$import_path/||g"; then
+        echo "--- compatible with $name"
+    else
+        echo "--- NOT compatible with $name" >&2
+        failed=true
+    fi
+}
+
+# Copy the working tree's .proto files, including any that are not yet
+# committed, so that the check can be run before committing.
+mkdir -p "$work/current/$import_path"
+git ls-files -z --cached --others --exclude-standard -- ':(glob)**/*.proto' |
+    while IFS= read -r -d '' file; do
+        if [ -f "$file" ]; then
+            mkdir -p "$work/current/$import_path/$(dirname "$file")"
+            cp "$file" "$work/current/$import_path/$file"
+        fi
+    done
+
+failed=false
+head=$(git rev-parse HEAD)
+
+# The target branch.
+if ! git fetch --quiet --no-tags --depth=1 origin "refs/heads/$branch"; then
+    echo "error: unable to fetch the '$branch' branch from origin, which is required as a compatibility baseline" >&2
+    exit 1
+fi
+check "branch $branch" "$(git rev-parse FETCH_HEAD)"
+
+# The latest stable release in the supported major version line. A release
+# tag's own CI run compares against the release before it.
+if ! refs=$(git ls-remote --tags origin "refs/tags/$release_line.*"); then
+    echo "error: unable to list the $release_line.x release tags on origin" >&2
+    exit 1
+fi
+
+release=$(
+    echo "$refs" |
+        awk -v head="$head" '
+            # Peeled annotated tags end in ^{} and give the tagged commit.
+            { ref = $2; sub(/^refs\/tags\//, "", ref); sub(/\^\{\}$/, "", ref) }
+            $1 == head { skip[ref] = 1 }
+            { tags[ref] = 1 }
+            END { for (t in tags) if (!(t in skip)) print t }
+        ' |
+        grep -E "^$release_line\.[0-9]+\.[0-9]+$" |
+        sort -V |
+        tail -n 1 ||
+        true
+)
+
+if [ -z "$release" ]; then
+    echo "--- no stable $release_line.x release yet, only checking compatibility with branch $branch"
+else
+    if ! git fetch --quiet --no-tags --depth=1 origin "refs/tags/$release"; then
+        echo "error: unable to fetch the $release tag from origin, which is required as a compatibility baseline" >&2
+        exit 1
+    fi
+    check "release $release" "$(git rev-parse 'FETCH_HEAD^{commit}')"
+fi
+
+if $failed; then
+    cat >&2 <<MSG
+
+The .proto files contain changes that break backward compatibility (Buf rules:
+$rules). Existing clients and servers, and code generated from the published
+schema, would break. Make the change in a backward-compatible way instead, such
+as by adding a new field or RPC rather than changing an existing one.
+MSG
+    exit 1
+fi
