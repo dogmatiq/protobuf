@@ -11,7 +11,13 @@ The format is based on [Keep a Changelog], and this project adheres to
 [semantic versioning]: https://semver.org/spec/v2.0.0.html
 [bc]: https://github.com/dogmatiq/.github/blob/main/VERSIONING.md#changelogs
 
-## [Unreleased]
+## [0.17.0] - 2026-12-04
+
+### Added
+
+- Added `application_version` to the `EngineAPI` and `MetricsAPI` preambles.
+  It's the version of the application that the node runs, which can differ
+  between the nodes of one cluster during a deployment.
 
 ### Changed
 
@@ -23,6 +29,12 @@ The format is based on [Keep a Changelog], and this project adheres to
 - **[BC]** Envelope validation now rejects a source instance ID or an
   idempotency key unless it's between 1 and 1024 bytes of valid UTF-8 with no
   NUL characters, as required by [Dogma ADR-39]. Both remain optional.
+
+### Removed
+
+- **[BC]** Removed `version` from `configpb.Application`. Use the
+  `application_version` field of the `EngineAPI` and `MetricsAPI` preambles
+  instead.
 
 ## [0.16.0] - 2026-12-02
 
@@ -396,6 +408,7 @@ change.
 [dogma adr-20]: https://github.com/dogmatiq/dogma/blob/main/docs/adr/0020-identifier-constraints.md
 [dogma adr-39]: https://github.com/dogmatiq/dogma/blob/main/docs/adr/0039-application-defined-id-constraints.md
 [dogma adr-40]: https://github.com/dogmatiq/dogma/blob/main/docs/adr/0040-identity-names-start-with-a-letter.md
+[0.17.0]: https://github.com/dogmatiq/protobuf/releases/tag/v0.17.0
 
 <!-- version template
 ## [0.0.1] - YYYY-MM-DD

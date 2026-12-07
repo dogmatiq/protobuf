@@ -404,6 +404,7 @@ func (b *WatchMetricsResponse_PreambleBuilder) From(x *WatchMetricsResponse_Prea
 	if x.HasApplication() {
 		b.prototype.SetApplication(x.GetApplication())
 	}
+	b.prototype.SetApplicationVersion(x.GetApplicationVersion())
 	b.prototype.SetSupportedMetrics(x.GetSupportedMetrics())
 	return b
 }
@@ -423,6 +424,7 @@ func (b *WatchMetricsResponse_PreambleBuilder) Build() *WatchMetricsResponse_Pre
 	if b.prototype.HasApplication() {
 		m.SetApplication(b.prototype.GetApplication())
 	}
+	m.SetApplicationVersion(b.prototype.GetApplicationVersion())
 	m.SetSupportedMetrics(b.prototype.GetSupportedMetrics())
 	return m
 }
@@ -445,6 +447,13 @@ func (b *WatchMetricsResponse_PreambleBuilder) WithClusterId(v *uuidpb.UUID) *Wa
 // then returns b.
 func (b *WatchMetricsResponse_PreambleBuilder) WithApplication(v *configpb.Application) *WatchMetricsResponse_PreambleBuilder {
 	b.prototype.SetApplication(v)
+	return b
+}
+
+// WithApplicationVersion configures the builder to set the ApplicationVersion field to v,
+// then returns b.
+func (b *WatchMetricsResponse_PreambleBuilder) WithApplicationVersion(v string) *WatchMetricsResponse_PreambleBuilder {
+	b.prototype.SetApplicationVersion(v)
 	return b
 }
 

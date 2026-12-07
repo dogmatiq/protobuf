@@ -299,6 +299,7 @@ func (b *WatchEngineResponse_PreambleBuilder) From(x *WatchEngineResponse_Preamb
 	if x.HasApplication() {
 		b.prototype.SetApplication(x.GetApplication())
 	}
+	b.prototype.SetApplicationVersion(x.GetApplicationVersion())
 	if x.HasHeartbeatInterval() {
 		b.prototype.SetHeartbeatInterval(x.GetHeartbeatInterval())
 	}
@@ -336,6 +337,7 @@ func (b *WatchEngineResponse_PreambleBuilder) Build() *WatchEngineResponse_Pream
 	if b.prototype.HasApplication() {
 		m.SetApplication(b.prototype.GetApplication())
 	}
+	m.SetApplicationVersion(b.prototype.GetApplicationVersion())
 	if b.prototype.HasHeartbeatInterval() {
 		m.SetHeartbeatInterval(b.prototype.GetHeartbeatInterval())
 	}
@@ -386,6 +388,13 @@ func (b *WatchEngineResponse_PreambleBuilder) WithSite(v *identitypb.Identity) *
 // then returns b.
 func (b *WatchEngineResponse_PreambleBuilder) WithApplication(v *configpb.Application) *WatchEngineResponse_PreambleBuilder {
 	b.prototype.SetApplication(v)
+	return b
+}
+
+// WithApplicationVersion configures the builder to set the ApplicationVersion field to v,
+// then returns b.
+func (b *WatchEngineResponse_PreambleBuilder) WithApplicationVersion(v string) *WatchEngineResponse_PreambleBuilder {
+	b.prototype.SetApplicationVersion(v)
 	return b
 }
 

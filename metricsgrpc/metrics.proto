@@ -102,14 +102,22 @@ message WatchMetricsResponse {
     // ID, in every API that they serve.
     dogma.protobuf.v1.UUID cluster_id = 2;
 
-    // Application describes the application that the engine runs, in the
-    // version that it runs.
+    // Application describes the configuration of the application that the
+    // engine runs.
     dogma.config.v1alpha1.Application application = 3;
+
+    // ApplicationVersion is the version of the application that the engine
+    // runs, such as its release number or the commit that it was built from.
+    // It is empty if the engine doesn't know it.
+    //
+    // Its format is up to the application, so a client can tell whether two
+    // versions are the same, but not which is newer.
+    string application_version = 4 [features.field_presence = IMPLICIT];
 
     // SupportedMetrics is the list of the metrics that this call reports. Each
     // entry is the full name of one metric's Protocol Buffers message, such as
     // "dogma.metrics.v1alpha1.QueueCommandsReady". Each name appears once.
-    repeated string supported_metrics = 4;
+    repeated string supported_metrics = 5;
   }
 
   // Sample holds the state of one metric for one subject. The state is either a

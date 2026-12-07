@@ -521,19 +521,20 @@ func (*watchEngineResponse_ProjectionResetEnded) isWatchEngineResponse_Payload()
 // The nodes of one cluster may describe themselves differently, for example
 // while a new version of the application is deployed.
 type WatchEngineResponse_Preamble struct {
-	state                        protoimpl.MessageState                       `protogen:"opaque.v1"`
-	xxx_hidden_Id                *uuidpb.UUID                                 `protobuf:"bytes,1,opt,name=id"`
-	xxx_hidden_Description       string                                       `protobuf:"bytes,2,opt,name=description"`
-	xxx_hidden_Implementation    *WatchEngineResponse_Preamble_Implementation `protobuf:"bytes,3,opt,name=implementation"`
-	xxx_hidden_Site              *identitypb.Identity                         `protobuf:"bytes,4,opt,name=site"`
-	xxx_hidden_Application       *configpb.Application                        `protobuf:"bytes,5,opt,name=application"`
-	xxx_hidden_HeartbeatInterval *durationpb.Duration                         `protobuf:"bytes,6,opt,name=heartbeat_interval,json=heartbeatInterval"`
-	xxx_hidden_Cluster           *WatchEngineResponse_Preamble_Cluster        `protobuf:"bytes,7,opt,name=cluster"`
-	xxx_hidden_QueueModel        *QueueModel                                  `protobuf:"bytes,8,opt,name=queue_model,json=queueModel"`
-	xxx_hidden_EventStreamModel  *EventStreamModel                            `protobuf:"bytes,9,opt,name=event_stream_model,json=eventStreamModel"`
-	xxx_hidden_Projections       *WatchEngineResponse_Preamble_Projections    `protobuf:"bytes,10,opt,name=projections"`
-	unknownFields                protoimpl.UnknownFields
-	sizeCache                    protoimpl.SizeCache
+	state                         protoimpl.MessageState                       `protogen:"opaque.v1"`
+	xxx_hidden_Id                 *uuidpb.UUID                                 `protobuf:"bytes,1,opt,name=id"`
+	xxx_hidden_Description        string                                       `protobuf:"bytes,2,opt,name=description"`
+	xxx_hidden_Implementation     *WatchEngineResponse_Preamble_Implementation `protobuf:"bytes,3,opt,name=implementation"`
+	xxx_hidden_Site               *identitypb.Identity                         `protobuf:"bytes,4,opt,name=site"`
+	xxx_hidden_Application        *configpb.Application                        `protobuf:"bytes,5,opt,name=application"`
+	xxx_hidden_ApplicationVersion string                                       `protobuf:"bytes,6,opt,name=application_version,json=applicationVersion"`
+	xxx_hidden_HeartbeatInterval  *durationpb.Duration                         `protobuf:"bytes,7,opt,name=heartbeat_interval,json=heartbeatInterval"`
+	xxx_hidden_Cluster            *WatchEngineResponse_Preamble_Cluster        `protobuf:"bytes,8,opt,name=cluster"`
+	xxx_hidden_QueueModel         *QueueModel                                  `protobuf:"bytes,9,opt,name=queue_model,json=queueModel"`
+	xxx_hidden_EventStreamModel   *EventStreamModel                            `protobuf:"bytes,10,opt,name=event_stream_model,json=eventStreamModel"`
+	xxx_hidden_Projections        *WatchEngineResponse_Preamble_Projections    `protobuf:"bytes,11,opt,name=projections"`
+	unknownFields                 protoimpl.UnknownFields
+	sizeCache                     protoimpl.SizeCache
 }
 
 func (x *WatchEngineResponse_Preamble) Reset() {
@@ -596,6 +597,13 @@ func (x *WatchEngineResponse_Preamble) GetApplication() *configpb.Application {
 	return nil
 }
 
+func (x *WatchEngineResponse_Preamble) GetApplicationVersion() string {
+	if x != nil {
+		return x.xxx_hidden_ApplicationVersion
+	}
+	return ""
+}
+
 func (x *WatchEngineResponse_Preamble) GetHeartbeatInterval() *durationpb.Duration {
 	if x != nil {
 		return x.xxx_hidden_HeartbeatInterval
@@ -649,6 +657,10 @@ func (x *WatchEngineResponse_Preamble) SetSite(v *identitypb.Identity) {
 
 func (x *WatchEngineResponse_Preamble) SetApplication(v *configpb.Application) {
 	x.xxx_hidden_Application = v
+}
+
+func (x *WatchEngineResponse_Preamble) SetApplicationVersion(v string) {
+	x.xxx_hidden_ApplicationVersion = v
 }
 
 func (x *WatchEngineResponse_Preamble) SetHeartbeatInterval(v *durationpb.Duration) {
@@ -789,9 +801,16 @@ type WatchEngineResponse_Preamble_builder struct {
 	// engine records as the site of the source of each message that it
 	// produces. It is present only if the engine is configured with a site.
 	Site *identitypb.Identity
-	// Application describes the application that the engine runs, in the
-	// version that it runs. It is required.
+	// Application describes the configuration of the application that the
+	// engine runs. It is required.
 	Application *configpb.Application
+	// ApplicationVersion is the version of the application that the engine
+	// runs, such as its release number or the commit that it was built from.
+	// It is empty if the engine doesn't know it.
+	//
+	// Its format is up to the application, so a client can tell whether two
+	// versions are the same, but not which is newer.
+	ApplicationVersion string
 	// HeartbeatInterval is how long the engine aims to wait between two of the
 	// heartbeats that it sends on this response stream. It is greater than
 	// zero. It is present only if the engine heartbeats.
@@ -820,6 +839,7 @@ func (b0 WatchEngineResponse_Preamble_builder) Build() *WatchEngineResponse_Prea
 	x.xxx_hidden_Implementation = b.Implementation
 	x.xxx_hidden_Site = b.Site
 	x.xxx_hidden_Application = b.Application
+	x.xxx_hidden_ApplicationVersion = b.ApplicationVersion
 	x.xxx_hidden_HeartbeatInterval = b.HeartbeatInterval
 	x.xxx_hidden_Cluster = b.Cluster
 	x.xxx_hidden_QueueModel = b.QueueModel
@@ -1333,7 +1353,7 @@ var File_github_com_dogmatiq_protobuf_enginegrpc_engine_proto protoreflect.FileD
 const file_github_com_dogmatiq_protobuf_enginegrpc_engine_proto_rawDesc = "" +
 	"\n" +
 	"4github.com/dogmatiq/protobuf/enginegrpc/engine.proto\x12\x15dogma.engine.v1alpha1\x1a\x1egoogle/protobuf/duration.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a2github.com/dogmatiq/protobuf/configpb/config.proto\x1a5github.com/dogmatiq/protobuf/enginegrpc/cluster.proto\x1a9github.com/dogmatiq/protobuf/enginegrpc/eventstream.proto\x1a8github.com/dogmatiq/protobuf/enginegrpc/projection.proto\x1a3github.com/dogmatiq/protobuf/enginegrpc/queue.proto\x1a6github.com/dogmatiq/protobuf/identitypb/identity.proto\x1a.github.com/dogmatiq/protobuf/uuidpb/uuid.proto\"\x14\n" +
-	"\x12WatchEngineRequest\"\x81\x11\n" +
+	"\x12WatchEngineRequest\"\xb9\x11\n" +
 	"\x13WatchEngineResponse\x12Q\n" +
 	"\bpreamble\x18\x01 \x01(\v23.dogma.engine.v1alpha1.WatchEngineResponse.PreambleH\x00R\bpreamble\x12T\n" +
 	"\theartbeat\x18\x02 \x01(\v24.dogma.engine.v1alpha1.WatchEngineResponse.HeartbeatH\x00R\theartbeat\x12W\n" +
@@ -1342,20 +1362,21 @@ const file_github_com_dogmatiq_protobuf_enginegrpc_engine_proto_rawDesc = "" +
 	"\x1dprojection_compaction_started\x18\x05 \x01(\v22.dogma.engine.v1alpha1.ProjectionCompactionStartedH\x00R\x1bprojectionCompactionStarted\x12r\n" +
 	"\x1bprojection_compaction_ended\x18\x06 \x01(\v20.dogma.engine.v1alpha1.ProjectionCompactionEndedH\x00R\x19projectionCompactionEnded\x12i\n" +
 	"\x18projection_reset_started\x18\a \x01(\v2-.dogma.engine.v1alpha1.ProjectionResetStartedH\x00R\x16projectionResetStarted\x12c\n" +
-	"\x16projection_reset_ended\x18\b \x01(\v2+.dogma.engine.v1alpha1.ProjectionResetEndedH\x00R\x14projectionResetEnded\x1a\xfa\b\n" +
+	"\x16projection_reset_ended\x18\b \x01(\v2+.dogma.engine.v1alpha1.ProjectionResetEndedH\x00R\x14projectionResetEnded\x1a\xb2\t\n" +
 	"\bPreamble\x12'\n" +
 	"\x02id\x18\x01 \x01(\v2\x17.dogma.protobuf.v1.UUIDR\x02id\x12'\n" +
 	"\vdescription\x18\x02 \x01(\tB\x05\xaa\x01\x02\b\x02R\vdescription\x12j\n" +
 	"\x0eimplementation\x18\x03 \x01(\v2B.dogma.engine.v1alpha1.WatchEngineResponse.Preamble.ImplementationR\x0eimplementation\x12/\n" +
 	"\x04site\x18\x04 \x01(\v2\x1b.dogma.protobuf.v1.IdentityR\x04site\x12D\n" +
-	"\vapplication\x18\x05 \x01(\v2\".dogma.config.v1alpha1.ApplicationR\vapplication\x12H\n" +
-	"\x12heartbeat_interval\x18\x06 \x01(\v2\x19.google.protobuf.DurationR\x11heartbeatInterval\x12U\n" +
-	"\acluster\x18\a \x01(\v2;.dogma.engine.v1alpha1.WatchEngineResponse.Preamble.ClusterR\acluster\x12B\n" +
-	"\vqueue_model\x18\b \x01(\v2!.dogma.engine.v1alpha1.QueueModelR\n" +
+	"\vapplication\x18\x05 \x01(\v2\".dogma.config.v1alpha1.ApplicationR\vapplication\x126\n" +
+	"\x13application_version\x18\x06 \x01(\tB\x05\xaa\x01\x02\b\x02R\x12applicationVersion\x12H\n" +
+	"\x12heartbeat_interval\x18\a \x01(\v2\x19.google.protobuf.DurationR\x11heartbeatInterval\x12U\n" +
+	"\acluster\x18\b \x01(\v2;.dogma.engine.v1alpha1.WatchEngineResponse.Preamble.ClusterR\acluster\x12B\n" +
+	"\vqueue_model\x18\t \x01(\v2!.dogma.engine.v1alpha1.QueueModelR\n" +
 	"queueModel\x12U\n" +
-	"\x12event_stream_model\x18\t \x01(\v2'.dogma.engine.v1alpha1.EventStreamModelR\x10eventStreamModel\x12a\n" +
-	"\vprojections\x18\n" +
-	" \x01(\v2?.dogma.engine.v1alpha1.WatchEngineResponse.Preamble.ProjectionsR\vprojections\x1aL\n" +
+	"\x12event_stream_model\x18\n" +
+	" \x01(\v2'.dogma.engine.v1alpha1.EventStreamModelR\x10eventStreamModel\x12a\n" +
+	"\vprojections\x18\v \x01(\v2?.dogma.engine.v1alpha1.WatchEngineResponse.Preamble.ProjectionsR\vprojections\x1aL\n" +
 	"\x0eImplementation\x12\x19\n" +
 	"\x04name\x18\x01 \x01(\tB\x05\xaa\x01\x02\b\x02R\x04name\x12\x1f\n" +
 	"\aversion\x18\x02 \x01(\tB\x05\xaa\x01\x02\b\x02R\aversion\x1a\xd6\x01\n" +
